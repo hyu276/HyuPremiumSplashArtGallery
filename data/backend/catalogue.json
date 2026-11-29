@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-11-29T12:06:34.156Z",
+  "generatedAt": "2026-11-29T12:07:49.129Z",
   "items": [
     {
       "id": "herzlove-2",
@@ -26488,22 +26488,10 @@
       "category": "Natalya",
       "rank": "SSS",
       "rankOrder": 5,
-      "credit": "Kerrie",
+      "credit": "Sol",
       "universes": [],
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mong-uoc-linh-anh-0123323d95af-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mong-uoc-linh-anh-0123323d95af-1600.webp",
-      "tags": [],
-      "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-11-29T11:08:15.601Z",
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/mong-uoc-linh-anh-fd72e8219c7b4606.jpg",
-        "width": 2560,
-        "height": 1429,
-        "bytes": 321380,
-        "mimeType": "image/jpeg",
-        "sha256": "fd72e8219c7b4606368de93ee22cde6a6aafcd504d4e7923976e1fd39cc757d9"
-      },
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mong-uoc-linh-anh-0123323d95af-640.webp",
@@ -26526,7 +26514,19 @@
           "bytes": 79818,
           "mimeType": "image/webp"
         }
-      }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/mong-uoc-linh-anh-fd72e8219c7b4606.jpg",
+        "width": 2560,
+        "height": 1429,
+        "bytes": 321380,
+        "mimeType": "image/jpeg",
+        "sha256": "fd72e8219c7b4606368de93ee22cde6a6aafcd504d4e7923976e1fd39cc757d9"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-11-29T12:07:35.152Z"
     },
     {
       "id": "hoa-phuong-cong-chua",
