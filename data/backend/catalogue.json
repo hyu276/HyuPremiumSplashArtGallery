@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-11-29T11:29:18.325Z",
+  "generatedAt": "2026-11-29T11:30:58.384Z",
   "items": [
     {
       "id": "herzlove-2",
@@ -19146,13 +19146,10 @@
       "category": "Krixi",
       "rank": "S",
       "rankOrder": 1,
-      "credit": "Toturo",
+      "credit": "Nihilus",
+      "universes": [],
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ban-nga-ta-ac-d80d8af49518-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ban-nga-ta-ac-d80d8af49518-1600.webp",
-      "tags": [],
-      "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-09-04T09:05:32.151Z",
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ban-nga-ta-ac-d80d8af49518-640.webp",
@@ -19176,7 +19173,6 @@
           "mimeType": "image/webp"
         }
       },
-      "universes": [],
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/ban-nga-ta-ac-57e1239d18fa4f70.jpg",
         "width": 2752,
@@ -19184,7 +19180,11 @@
         "bytes": 617713,
         "mimeType": "image/jpeg",
         "sha256": "57e1239d18fa4f70f86678699887fa45b61eaec8392f2699c862a00d697e5700"
-      }
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-11-29T11:29:38.704Z"
     },
     {
       "id": "tuoi-hong-tho-ngay",
