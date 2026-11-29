@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-11-29T11:44:12.480Z",
+  "generatedAt": "2026-11-29T11:50:35.306Z",
   "items": [
     {
       "id": "herzlove-2",
@@ -9466,6 +9466,53 @@
           "width": 1600,
           "height": 893,
           "bytes": 128630,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
+      "id": "ai-thong-linh-thien-ha",
+      "name": "Đại thống lĩnh thiên hà",
+      "description": "",
+      "category": "Capheny",
+      "rank": "SS",
+      "rankOrder": 3,
+      "credit": "Yokyn",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ai-thong-linh-thien-ha-7b2a5a20d2bf-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ai-thong-linh-thien-ha-7b2a5a20d2bf-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-11-29T11:47:49.457Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/ai-thong-linh-thien-ha-6d2de0af6908602c.jpg",
+        "width": 1888,
+        "height": 1056,
+        "bytes": 308460,
+        "mimeType": "image/jpeg",
+        "sha256": "6d2de0af6908602c0525b90733e1dd30b37770828a3391ef9267db3be3390b7e"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ai-thong-linh-thien-ha-7b2a5a20d2bf-640.webp",
+          "width": 640,
+          "height": 358,
+          "bytes": 24566,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ai-thong-linh-thien-ha-7b2a5a20d2bf-960.webp",
+          "width": 960,
+          "height": 537,
+          "bytes": 44314,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ai-thong-linh-thien-ha-7b2a5a20d2bf-1600.webp",
+          "width": 1600,
+          "height": 895,
+          "bytes": 87440,
           "mimeType": "image/webp"
         }
       }
@@ -21691,6 +21738,53 @@
       }
     },
     {
+      "id": "me-min-em-ram",
+      "name": "Mẹ mìn đêm rằm",
+      "description": "",
+      "category": "Liliana",
+      "rank": "SSS",
+      "rankOrder": 5,
+      "credit": "Yokyn",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/me-min-em-ram-7333d9ae4a38-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/me-min-em-ram-7333d9ae4a38-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-11-29T11:45:21.767Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/me-min-em-ram-04f1281ae5df2b68.jpg",
+        "width": 1888,
+        "height": 1056,
+        "bytes": 298737,
+        "mimeType": "image/jpeg",
+        "sha256": "04f1281ae5df2b6825ca39eabd2ae58d75f3c59a4b4af60e4e69148e7aedc049"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/me-min-em-ram-7333d9ae4a38-640.webp",
+          "width": 640,
+          "height": 358,
+          "bytes": 23900,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/me-min-em-ram-7333d9ae4a38-960.webp",
+          "width": 960,
+          "height": 537,
+          "bytes": 43408,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/me-min-em-ram-7333d9ae4a38-1600.webp",
+          "width": 1600,
+          "height": 895,
+          "bytes": 88514,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
       "id": "quoc-su-thai-mau",
       "name": "Quốc sư Thái Mẫu",
       "description": "",
@@ -23405,6 +23499,53 @@
         "bytes": 733956,
         "mimeType": "image/jpeg",
         "sha256": "4583764ec273c0a015ef917e330a886f591843946c96d6b3005c0d25de984a18"
+      }
+    },
+    {
+      "id": "u-van-cong-vu",
+      "name": "U vân công vũ",
+      "description": "",
+      "category": "Marja",
+      "rank": "SS",
+      "rankOrder": 3,
+      "credit": "Yokyn",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/u-van-cong-vu-989a30cf9dc9-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/u-van-cong-vu-989a30cf9dc9-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-11-29T11:48:55.149Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/u-van-cong-vu-63831adf39c3daa4.jpg",
+        "width": 1888,
+        "height": 1056,
+        "bytes": 312275,
+        "mimeType": "image/jpeg",
+        "sha256": "63831adf39c3daa43a4075cba98ffde17acb467a1befee7f5943cf0b0a057187"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/u-van-cong-vu-989a30cf9dc9-640.webp",
+          "width": 640,
+          "height": 358,
+          "bytes": 23306,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/u-van-cong-vu-989a30cf9dc9-960.webp",
+          "width": 960,
+          "height": 537,
+          "bytes": 42908,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/u-van-cong-vu-989a30cf9dc9-1600.webp",
+          "width": 1600,
+          "height": 895,
+          "bytes": 88766,
+          "mimeType": "image/webp"
+        }
       }
     },
     {
@@ -34772,6 +34913,53 @@
           "width": 1600,
           "height": 893,
           "bytes": 113588,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
+      "id": "vi-me-em-bat-chia-tay",
+      "name": "Vì mẹ em bắt chia tay",
+      "description": "",
+      "category": "Violet",
+      "rank": "SSS",
+      "rankOrder": 5,
+      "credit": "Yokyn",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/vi-me-em-bat-chia-tay-9887cca38ffd-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/vi-me-em-bat-chia-tay-9887cca38ffd-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-11-29T11:47:25.495Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/vi-me-em-bat-chia-tay-0aafbf05b71a3ba1.jpg",
+        "width": 1888,
+        "height": 1056,
+        "bytes": 313885,
+        "mimeType": "image/jpeg",
+        "sha256": "0aafbf05b71a3ba15f107b49260b88d3a43cc572b629a9d08e831f6d85172dee"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/vi-me-em-bat-chia-tay-9887cca38ffd-640.webp",
+          "width": 640,
+          "height": 358,
+          "bytes": 25072,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/vi-me-em-bat-chia-tay-9887cca38ffd-960.webp",
+          "width": 960,
+          "height": 537,
+          "bytes": 45498,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/vi-me-em-bat-chia-tay-9887cca38ffd-1600.webp",
+          "width": 1600,
+          "height": 895,
+          "bytes": 92518,
           "mimeType": "image/webp"
         }
       }
