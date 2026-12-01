@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-01T15:59:32.651Z",
+  "generatedAt": "2026-12-01T16:01:56.353Z",
   "items": [
     {
       "id": "herzlove-2",
@@ -11514,6 +11514,53 @@
       }
     },
     {
+      "id": "tieu-thu-ngay-giang-sinh",
+      "name": "Tiểu thư ngày giáng sinh",
+      "description": "",
+      "category": "Dolia",
+      "rank": "SS",
+      "rankOrder": 3,
+      "credit": "Hika",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tieu-thu-ngay-giang-sinh-c1e0bd3bc5e6-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tieu-thu-ngay-giang-sinh-c1e0bd3bc5e6-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-01T16:00:26.377Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/tieu-thu-ngay-giang-sinh-0cfe2482d933aab9.jpg",
+        "width": 1934,
+        "height": 1080,
+        "bytes": 2056311,
+        "mimeType": "image/jpeg",
+        "sha256": "0cfe2482d933aab92581b7421a4aa358a6189ca6b9be5b47f31351355ce026af"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tieu-thu-ngay-giang-sinh-c1e0bd3bc5e6-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 23386,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tieu-thu-ngay-giang-sinh-c1e0bd3bc5e6-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 41872,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tieu-thu-ngay-giang-sinh-c1e0bd3bc5e6-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 84790,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
       "id": "wave",
       "name": "WAVE",
       "description": "",
@@ -15147,6 +15194,53 @@
         "bytes": 2053518,
         "mimeType": "image/jpeg",
         "sha256": "92d3954b3346c4e2050da45e59013b996491c55f280dcbcb066444883486efdf"
+      }
+    },
+    {
+      "id": "cam-tu-hong-van",
+      "name": "Cấm tú hồng vân",
+      "description": "",
+      "category": "Goverra",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Hika",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cam-tu-hong-van-549007ce769e-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cam-tu-hong-van-549007ce769e-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-01T16:00:44.312Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/cam-tu-hong-van-b9a6478934fe0b4d.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 582730,
+        "mimeType": "image/jpeg",
+        "sha256": "b9a6478934fe0b4d5bdffe35b16568dc1a0a86a4930a6e1be75dbcea518885da"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cam-tu-hong-van-549007ce769e-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 18350,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cam-tu-hong-van-549007ce769e-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 37672,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cam-tu-hong-van-549007ce769e-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 88518,
+          "mimeType": "image/webp"
+        }
       }
     },
     {
