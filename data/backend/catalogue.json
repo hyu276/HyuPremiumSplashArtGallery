@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-01T16:14:18.834Z",
+  "generatedAt": "2026-12-01T16:20:56.809Z",
   "items": [
     {
       "id": "herzlove-2",
@@ -141,6 +141,53 @@
         "bytes": 7219859,
         "mimeType": "image/png",
         "sha256": "d6fb30937af875d101e30ed37617450fb9bae8959645d9e71821ef4433ea4dc5"
+      }
+    },
+    {
+      "id": "giang-sinh-ngot-ngao",
+      "name": "Giáng sinh ngọt ngào",
+      "description": "",
+      "category": "Alice",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Nhie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giang-sinh-ngot-ngao-8f1eaf2d9813-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giang-sinh-ngot-ngao-8f1eaf2d9813-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-01T16:17:32.571Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/giang-sinh-ngot-ngao-999fd2f58b7951ff.png",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 6257532,
+        "mimeType": "image/png",
+        "sha256": "999fd2f58b7951ff1da4bcb9ff454ccf93b40518e307f6d268d861e55b965996"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giang-sinh-ngot-ngao-8f1eaf2d9813-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 24608,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giang-sinh-ngot-ngao-8f1eaf2d9813-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 44600,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giang-sinh-ngot-ngao-8f1eaf2d9813-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 91136,
+          "mimeType": "image/webp"
+        }
       }
     },
     {
@@ -2755,6 +2802,53 @@
           "width": 1600,
           "height": 893,
           "bytes": 107002,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
+      "id": "astral-idol",
+      "name": "Astral Idol",
+      "description": "",
+      "category": "Aya",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Bee",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/astral-idol-dae98f8f4f41-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/astral-idol-dae98f8f4f41-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-01T16:16:08.720Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/astral-idol-4482828e4918cc7f.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 481002,
+        "mimeType": "image/jpeg",
+        "sha256": "4482828e4918cc7f9b0cf106360dff0f10e518b220d15871a7334df09fe8c609"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/astral-idol-dae98f8f4f41-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 18004,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/astral-idol-dae98f8f4f41-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 34124,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/astral-idol-dae98f8f4f41-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 72852,
           "mimeType": "image/webp"
         }
       }
@@ -23867,6 +23961,53 @@
       }
     },
     {
+      "id": "hoa-hong-ngoc-quy",
+      "name": "Hoa hồng ngọc quý",
+      "description": "",
+      "category": "Marja",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Nhie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-hong-ngoc-quy-cb24ab9d8355-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-hong-ngoc-quy-cb24ab9d8355-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-01T16:17:02.935Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/hoa-hong-ngoc-quy-b0907fd25e1ad97c.png",
+        "width": 1888,
+        "height": 1056,
+        "bytes": 3320307,
+        "mimeType": "image/png",
+        "sha256": "b0907fd25e1ad97c2f0c4d58264c66da8aa491cf3c4a0cbf40ebed9f15ef2b30"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-hong-ngoc-quy-cb24ab9d8355-640.webp",
+          "width": 640,
+          "height": 358,
+          "bytes": 20272,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-hong-ngoc-quy-cb24ab9d8355-960.webp",
+          "width": 960,
+          "height": 537,
+          "bytes": 39910,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-hong-ngoc-quy-cb24ab9d8355-1600.webp",
+          "width": 1600,
+          "height": 895,
+          "bytes": 85234,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
       "id": "huyet-iep-minh-su",
       "name": "Huyết điệp minh sứ",
       "description": "",
@@ -26645,6 +26786,53 @@
           "width": 1600,
           "height": 893,
           "bytes": 85724,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
+      "id": "nu-hai-tac",
+      "name": "Nữ hải tặc",
+      "description": "",
+      "category": "Natalya",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Nhie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nu-hai-tac-c44a2abeff7b-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nu-hai-tac-c44a2abeff7b-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-01T16:16:37.980Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/nu-hai-tac-7b6b96deba1bde27.png",
+        "width": 1888,
+        "height": 1056,
+        "bytes": 3308266,
+        "mimeType": "image/png",
+        "sha256": "7b6b96deba1bde271f87f3a19fd6823ee396a45bc987ebc01aa6bb21e9a390c8"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nu-hai-tac-c44a2abeff7b-640.webp",
+          "width": 640,
+          "height": 358,
+          "bytes": 23178,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nu-hai-tac-c44a2abeff7b-960.webp",
+          "width": 960,
+          "height": 537,
+          "bytes": 42944,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nu-hai-tac-c44a2abeff7b-1600.webp",
+          "width": 1600,
+          "height": 895,
+          "bytes": 89466,
           "mimeType": "image/webp"
         }
       }
@@ -36226,6 +36414,53 @@
           "width": 1600,
           "height": 895,
           "bytes": 99204,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
+      "id": "mon-qua-cua-anh",
+      "name": "Món quà của anh",
+      "description": "",
+      "category": "Violet",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Nhie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mon-qua-cua-anh-2ff837ddf45f-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mon-qua-cua-anh-2ff837ddf45f-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-01T16:17:36.404Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/mon-qua-cua-anh-b8c2e9a64aedacf9.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 517300,
+        "mimeType": "image/jpeg",
+        "sha256": "b8c2e9a64aedacf9efe50a122acc347cc53cd7b996be5df388bb13e7e23d5075"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mon-qua-cua-anh-2ff837ddf45f-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 19506,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mon-qua-cua-anh-2ff837ddf45f-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 37360,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mon-qua-cua-anh-2ff837ddf45f-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 82876,
           "mimeType": "image/webp"
         }
       }
