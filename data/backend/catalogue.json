@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-01T16:01:56.353Z",
+  "generatedAt": "2026-12-01T16:07:21.792Z",
   "items": [
     {
       "id": "herzlove-2",
@@ -4800,6 +4800,53 @@
         "bytes": 444726,
         "mimeType": "image/jpeg",
         "sha256": "b617994bc1c5de339271f1b71fa9341d1906ca03f0e19670e8c0c01a358cff3d"
+      }
+    },
+    {
+      "id": "thien-thuong-thuong-tien",
+      "name": "Thiên thượng thượng tiên",
+      "description": "",
+      "category": "Azzen'ka",
+      "rank": "SS",
+      "rankOrder": 3,
+      "credit": "Yokyn",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thien-thuong-thuong-tien-68732d07ec28-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thien-thuong-thuong-tien-68732d07ec28-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-01T16:05:35.731Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/thien-thuong-thuong-tien-07ecd6eea5444ca2.jpg",
+        "width": 1888,
+        "height": 1056,
+        "bytes": 306898,
+        "mimeType": "image/jpeg",
+        "sha256": "07ecd6eea5444ca21c9a2f534570229a90f46b69e33e9f7c13a0c77a633669fc"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thien-thuong-thuong-tien-68732d07ec28-640.webp",
+          "width": 640,
+          "height": 358,
+          "bytes": 24014,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thien-thuong-thuong-tien-68732d07ec28-960.webp",
+          "width": 960,
+          "height": 537,
+          "bytes": 43488,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thien-thuong-thuong-tien-68732d07ec28-1600.webp",
+          "width": 1600,
+          "height": 895,
+          "bytes": 89652,
+          "mimeType": "image/webp"
+        }
       }
     },
     {
@@ -15385,6 +15432,53 @@
       }
     },
     {
+      "id": "bai-tay-cuoi",
+      "name": "Bài tẩy cuối",
+      "description": "",
+      "category": "Goverra",
+      "rank": "SS",
+      "rankOrder": 3,
+      "credit": "Laicute",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bai-tay-cuoi-0cf97b4dd043-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bai-tay-cuoi-0cf97b4dd043-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-01T16:02:14.484Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/bai-tay-cuoi-6a891fd5c2266515.jpg",
+        "width": 1888,
+        "height": 1056,
+        "bytes": 163764,
+        "mimeType": "image/jpeg",
+        "sha256": "6a891fd5c2266515a1a9484bdde2bdef97a18e3a07871cc28b7882c62eabd775"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bai-tay-cuoi-0cf97b4dd043-640.webp",
+          "width": 640,
+          "height": 358,
+          "bytes": 17226,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bai-tay-cuoi-0cf97b4dd043-960.webp",
+          "width": 960,
+          "height": 537,
+          "bytes": 32876,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bai-tay-cuoi-0cf97b4dd043-1600.webp",
+          "width": 1600,
+          "height": 895,
+          "bytes": 70798,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
       "id": "vu-nu-kagura",
       "name": "Vu Nữ Kagura",
       "description": "",
@@ -18798,6 +18892,53 @@
       }
     },
     {
+      "id": "u-hon-tham-oan",
+      "name": "U hồn thầm oán",
+      "description": "",
+      "category": "Kahlii",
+      "rank": "S",
+      "rankOrder": 1,
+      "credit": "Yokyn",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/u-hon-tham-oan-f610e378dc02-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/u-hon-tham-oan-f610e378dc02-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-01T16:04:34.914Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/u-hon-tham-oan-fc4b23fa13891478.jpg",
+        "width": 1888,
+        "height": 1056,
+        "bytes": 298030,
+        "mimeType": "image/jpeg",
+        "sha256": "fc4b23fa138914786d5df424436077be528990672a4d599d464704f9571bb2e7"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/u-hon-tham-oan-f610e378dc02-640.webp",
+          "width": 640,
+          "height": 358,
+          "bytes": 21358,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/u-hon-tham-oan-f610e378dc02-960.webp",
+          "width": 960,
+          "height": 537,
+          "bytes": 38638,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/u-hon-tham-oan-f610e378dc02-1600.webp",
+          "width": 1600,
+          "height": 895,
+          "bytes": 77744,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
       "id": "buc-tu-2",
       "name": "Bức tử",
       "description": "",
@@ -22067,6 +22208,53 @@
       }
     },
     {
+      "id": "kimono-hang-hieu",
+      "name": "Kimono: Hàng hiệu",
+      "description": "",
+      "category": "Liliana",
+      "rank": "SS",
+      "rankOrder": 3,
+      "credit": "Yokyn",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/kimono-hang-hieu-47798ffa8552-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/kimono-hang-hieu-47798ffa8552-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-01T16:04:19.800Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/kimono-hang-hieu-a8274ca2d7cd8e09.jpg",
+        "width": 1888,
+        "height": 1056,
+        "bytes": 411634,
+        "mimeType": "image/jpeg",
+        "sha256": "a8274ca2d7cd8e09f79ad6afd33d216dd68c58a7a113f33b317cd14932a84a4b"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/kimono-hang-hieu-47798ffa8552-640.webp",
+          "width": 640,
+          "height": 358,
+          "bytes": 33874,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/kimono-hang-hieu-47798ffa8552-960.webp",
+          "width": 960,
+          "height": 537,
+          "bytes": 65240,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/kimono-hang-hieu-47798ffa8552-1600.webp",
+          "width": 1600,
+          "height": 895,
+          "bytes": 133298,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
       "id": "meo-tam-the",
       "name": "Mèo tam thể",
       "description": "",
@@ -24871,6 +25059,53 @@
       }
     },
     {
+      "id": "hoa-roi-cua-phat-2",
+      "name": "Hoa rơi cửa phật",
+      "description": "",
+      "category": "Mina",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Yokyn",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-roi-cua-phat-2-cad791119fc4-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-roi-cua-phat-2-cad791119fc4-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-01T16:04:05.016Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/hoa-roi-cua-phat-2-c614c7cf66184e66.jpg",
+        "width": 1888,
+        "height": 1056,
+        "bytes": 314737,
+        "mimeType": "image/jpeg",
+        "sha256": "c614c7cf66184e6618aa28507074c06c9668aadb13dec3e169ff0533c81470fb"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-roi-cua-phat-2-cad791119fc4-640.webp",
+          "width": 640,
+          "height": 358,
+          "bytes": 25814,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-roi-cua-phat-2-cad791119fc4-960.webp",
+          "width": 960,
+          "height": 537,
+          "bytes": 47264,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-roi-cua-phat-2-cad791119fc4-1600.webp",
+          "width": 1600,
+          "height": 895,
+          "bytes": 95956,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
       "id": "tiec-bai-bien-4",
       "name": "Tiệc bãi biển",
       "description": "",
@@ -25846,6 +26081,53 @@
           "width": 1600,
           "height": 893,
           "bytes": 122780,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
+      "id": "co-tien-gach-ong",
+      "name": "Cô tiên gạch ống",
+      "description": "",
+      "category": "Natalya",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Yokyn",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/co-tien-gach-ong-e5e6a9fa13d3-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/co-tien-gach-ong-e5e6a9fa13d3-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": true,
+      "updatedAt": "2026-12-01T16:03:41.876Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/co-tien-gach-ong-e70e23bc0077e437.jpg",
+        "width": 1888,
+        "height": 1056,
+        "bytes": 322480,
+        "mimeType": "image/jpeg",
+        "sha256": "e70e23bc0077e4377da9656102dfb6e6c51b993e9c5e8314643048bfbe9ebfb1"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/co-tien-gach-ong-e5e6a9fa13d3-640.webp",
+          "width": 640,
+          "height": 358,
+          "bytes": 27770,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/co-tien-gach-ong-e5e6a9fa13d3-960.webp",
+          "width": 960,
+          "height": 537,
+          "bytes": 50090,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/co-tien-gach-ong-e5e6a9fa13d3-1600.webp",
+          "width": 1600,
+          "height": 895,
+          "bytes": 97180,
           "mimeType": "image/webp"
         }
       }
@@ -28517,6 +28799,53 @@
           "width": 1600,
           "height": 895,
           "bytes": 113882,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
+      "id": "thanh-am-thien-uong",
+      "name": "Thanh âm thiên đường",
+      "description": "",
+      "category": "Sephera",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Laicute",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-am-thien-uong-f1b9564857d7-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-am-thien-uong-f1b9564857d7-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-01T16:02:36.117Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/thanh-am-thien-uong-364f25e429174000.jpg",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 414747,
+        "mimeType": "image/jpeg",
+        "sha256": "364f25e429174000924c246562e65bd4e9a8d259b01e78f0a27085755b5c44fe"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-am-thien-uong-f1b9564857d7-640.webp",
+          "width": 640,
+          "height": 360,
+          "bytes": 29626,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-am-thien-uong-f1b9564857d7-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 59542,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-am-thien-uong-f1b9564857d7-1600.webp",
+          "width": 1600,
+          "height": 900,
+          "bytes": 130982,
           "mimeType": "image/webp"
         }
       }
@@ -35288,6 +35617,53 @@
         "bytes": 447435,
         "mimeType": "image/jpeg",
         "sha256": "b8ed6d2b1a3dfca1a07aa3a980c7e1c4bd5a90885e7dd996c0d433e3be2754e8"
+      }
+    },
+    {
+      "id": "hoa-roi-cua-phat",
+      "name": "Hoa rơi cửa phật",
+      "description": "",
+      "category": "Violet",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Yokyn",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-roi-cua-phat-a028e91bb126-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-roi-cua-phat-a028e91bb126-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-01T16:03:03.202Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/hoa-roi-cua-phat-67be97a4b825a1e2.jpg",
+        "width": 1888,
+        "height": 1056,
+        "bytes": 319027,
+        "mimeType": "image/jpeg",
+        "sha256": "67be97a4b825a1e2dabb15ddb395cc5f6a18e292fa745055be5cb1c3f61f352d"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-roi-cua-phat-a028e91bb126-640.webp",
+          "width": 640,
+          "height": 358,
+          "bytes": 26414,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-roi-cua-phat-a028e91bb126-960.webp",
+          "width": 960,
+          "height": 537,
+          "bytes": 47780,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-roi-cua-phat-a028e91bb126-1600.webp",
+          "width": 1600,
+          "height": 895,
+          "bytes": 99204,
+          "mimeType": "image/webp"
+        }
       }
     },
     {
