@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-01T17:02:52.415Z",
+  "generatedAt": "2026-12-01T17:37:41.550Z",
   "items": [
     {
       "id": "quet-sach",
@@ -6966,6 +6966,53 @@
       }
     },
     {
+      "id": "hoa-nguc",
+      "name": "Hỏa ngục",
+      "description": "",
+      "category": "Bolt Baron",
+      "rank": "S",
+      "rankOrder": 1,
+      "credit": "Hyu",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-nguc-143d14b1c67c-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-nguc-143d14b1c67c-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-01T17:35:00.322Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/hoa-nguc-fdb2eb6b9405ba15.png",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 6204020,
+        "mimeType": "image/png",
+        "sha256": "fdb2eb6b9405ba1533e4fcc9ea88303be49aa4004cb440e2694eaf8aa3e6e23a"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-nguc-143d14b1c67c-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 24128,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-nguc-143d14b1c67c-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 45756,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-nguc-143d14b1c67c-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 97892,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
       "id": "hoc-vien-anh-hung-3",
       "name": "Học viện anh hùng",
       "description": "",
@@ -7582,6 +7629,53 @@
           "width": 1600,
           "height": 893,
           "bytes": 133934,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
+      "id": "ky-su-tram-khong-gian",
+      "name": "Kỹ sư trạm không gian",
+      "description": "",
+      "category": "Bolt Baron",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Hyu",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ky-su-tram-khong-gian-311605217ef9-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ky-su-tram-khong-gian-311605217ef9-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-01T17:35:16.861Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/ky-su-tram-khong-gian-95102f9369fe132a.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 586453,
+        "mimeType": "image/jpeg",
+        "sha256": "95102f9369fe132afdc600afac1a7bc5f7dd81b4a0a74a72db66e84352a28695"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ky-su-tram-khong-gian-311605217ef9-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 23632,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ky-su-tram-khong-gian-311605217ef9-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 43888,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ky-su-tram-khong-gian-311605217ef9-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 93998,
           "mimeType": "image/webp"
         }
       }
@@ -8434,6 +8528,100 @@
       }
     },
     {
+      "id": "canh-tuat-thuan-tuong",
+      "name": "Canh Tuất Thuẫn Tướng",
+      "description": "",
+      "category": "Bolt Baron",
+      "rank": "SS+",
+      "rankOrder": 4,
+      "credit": "Hyu",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/canh-tuat-thuan-tuong-b2778125c628-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/canh-tuat-thuan-tuong-b2778125c628-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-01T17:36:35.777Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/canh-tuat-thuan-tuong-b903d51be9fc3f48.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 771081,
+        "mimeType": "image/jpeg",
+        "sha256": "b903d51be9fc3f487eaf7fc4337b1712128ed370b65480e2d71537943fdc0f08"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/canh-tuat-thuan-tuong-b2778125c628-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 31056,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/canh-tuat-thuan-tuong-b2778125c628-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 61118,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/canh-tuat-thuan-tuong-b2778125c628-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 139644,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
+      "id": "inh-mui-thien-gia",
+      "name": "Đinh Mùi Thiên Giả",
+      "description": "",
+      "category": "Bolt Baron",
+      "rank": "SS+",
+      "rankOrder": 4,
+      "credit": "Hyu",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/inh-mui-thien-gia-754bf74d8c2c-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/inh-mui-thien-gia-754bf74d8c2c-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-01T17:36:22.936Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/inh-mui-thien-gia-8d5c7b3439117fd8.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 818815,
+        "mimeType": "image/jpeg",
+        "sha256": "8d5c7b3439117fd825195392d261bdd9d64d3df8c604cc3eba62494cb6d2cf31"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/inh-mui-thien-gia-754bf74d8c2c-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 30526,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/inh-mui-thien-gia-754bf74d8c2c-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 61648,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/inh-mui-thien-gia-754bf74d8c2c-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 142300,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
       "id": "thien-mui-ngu-linh",
       "name": "Thiên Mùi Ngự Linh",
       "description": "",
@@ -8476,6 +8664,53 @@
           "width": 1600,
           "height": 893,
           "bytes": 144528,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
+      "id": "au-phap-tro-tan",
+      "name": "Đấu pháp tro tàn",
+      "description": "",
+      "category": "Bolt Baron",
+      "rank": "SSS",
+      "rankOrder": 5,
+      "credit": "Hyu",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/au-phap-tro-tan-74e54a1ef1ff-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/au-phap-tro-tan-74e54a1ef1ff-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-01T17:35:29.621Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/au-phap-tro-tan-84b3db901c169d81.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 474826,
+        "mimeType": "image/jpeg",
+        "sha256": "84b3db901c169d8185f751b66aac385f57cac32f6ccf9f4925e1a6c14ac882e0"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/au-phap-tro-tan-74e54a1ef1ff-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 15696,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/au-phap-tro-tan-74e54a1ef1ff-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 29878,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/au-phap-tro-tan-74e54a1ef1ff-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 66190,
           "mimeType": "image/webp"
         }
       }
