@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-02T05:23:09.983Z",
+  "generatedAt": "2026-12-02T05:25:08.563Z",
   "items": [
     {
       "id": "quet-sach",
@@ -16430,7 +16430,7 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/dj-toi-thuong-fea02c9b757d-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/dj-toi-thuong-fea02c9b757d-1600.webp",
       "tags": [],
-      "hidden": true,
+      "hidden": false,
       "isVietnameseSkin": false,
       "updatedAt": "2026-11-23T06:18:04.561Z",
       "expanded": {
@@ -16619,8 +16619,8 @@
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/huyet-anh-thien-nhan-04150f5781b7-1600.webp",
       "tags": [],
       "hidden": false,
-      "isVietnameseSkin": true,
-      "updatedAt": "2026-12-02T05:21:43.424Z",
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-02T05:23:03.696Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/huyet-anh-thien-nhan-3c4d006802667046.png",
         "width": 2752,
@@ -17956,7 +17956,7 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/dj-toi-thuong-2-695593f0bc38-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/dj-toi-thuong-2-695593f0bc38-1600.webp",
       "tags": [],
-      "hidden": true,
+      "hidden": false,
       "isVietnameseSkin": false,
       "updatedAt": "2026-11-23T06:18:16.908Z",
       "expanded": {
@@ -33409,6 +33409,53 @@
       }
     },
     {
+      "id": "phong-xuan-tuyet-mai",
+      "name": "Phong xuân tuyết mai",
+      "description": "",
+      "category": "Tel'Annas",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Sol",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/phong-xuan-tuyet-mai-6beee3002c64-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/phong-xuan-tuyet-mai-6beee3002c64-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/phong-xuan-tuyet-mai-6beee3002c64-640.webp",
+          "width": 640,
+          "height": 358,
+          "bytes": 27494,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/phong-xuan-tuyet-mai-6beee3002c64-960.webp",
+          "width": 960,
+          "height": 537,
+          "bytes": 49870,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/phong-xuan-tuyet-mai-6beee3002c64-1600.webp",
+          "width": 1600,
+          "height": 895,
+          "bytes": 101450,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/phong-xuan-tuyet-mai-6eb84ae29c528f0e.jpg",
+        "width": 1888,
+        "height": 1056,
+        "bytes": 337748,
+        "mimeType": "image/jpeg",
+        "sha256": "6eb84ae29c528f0ed5f428ba17c316750b487427136294e55553fe67f7014747"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-02T05:23:30.863Z"
+    },
+    {
       "id": "ve-binh-chom-sao",
       "name": "Vệ binh chòm sao",
       "description": "",
@@ -36404,53 +36451,6 @@
       }
     },
     {
-      "id": "phong-xuan-tuyet-mai",
-      "name": "Phong xuân tuyết mai",
-      "description": "",
-      "category": "Veera",
-      "rank": "S+",
-      "rankOrder": 2,
-      "credit": "Sol",
-      "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/phong-xuan-tuyet-mai-6beee3002c64-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/phong-xuan-tuyet-mai-6beee3002c64-1600.webp",
-      "tags": [],
-      "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-01T16:09:21.571Z",
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/phong-xuan-tuyet-mai-6eb84ae29c528f0e.jpg",
-        "width": 1888,
-        "height": 1056,
-        "bytes": 337748,
-        "mimeType": "image/jpeg",
-        "sha256": "6eb84ae29c528f0ed5f428ba17c316750b487427136294e55553fe67f7014747"
-      },
-      "variants": {
-        "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/phong-xuan-tuyet-mai-6beee3002c64-640.webp",
-          "width": 640,
-          "height": 358,
-          "bytes": 27494,
-          "mimeType": "image/webp"
-        },
-        "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/phong-xuan-tuyet-mai-6beee3002c64-960.webp",
-          "width": 960,
-          "height": 537,
-          "bytes": 49870,
-          "mimeType": "image/webp"
-        },
-        "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/phong-xuan-tuyet-mai-6beee3002c64-1600.webp",
-          "width": 1600,
-          "height": 895,
-          "bytes": 101450,
-          "mimeType": "image/webp"
-        }
-      }
-    },
-    {
       "id": "sieu-cuop-giat",
       "name": "Siêu cướp giật",
       "description": "",
@@ -36499,7 +36499,7 @@
     },
     {
       "id": "that-ai-noi-duc-vong",
-      "name": "Thất đại nội: Dục vọng",
+      "name": "Thất đại tội: Dục vọng",
       "description": "",
       "category": "Veera",
       "rank": "S+",
@@ -36508,18 +36508,6 @@
       "universes": [],
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/that-ai-noi-duc-vong-ff4d58571fab-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/that-ai-noi-duc-vong-ff4d58571fab-1600.webp",
-      "tags": [],
-      "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-01T16:09:10.005Z",
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/that-ai-noi-duc-vong-8b18a46bf8ec2600.jpg",
-        "width": 1888,
-        "height": 1056,
-        "bytes": 239620,
-        "mimeType": "image/jpeg",
-        "sha256": "8b18a46bf8ec2600b740e9545ea42e93432c398a33e37936ae22817dae8eea25"
-      },
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/that-ai-noi-duc-vong-ff4d58571fab-640.webp",
@@ -36542,7 +36530,19 @@
           "bytes": 64048,
           "mimeType": "image/webp"
         }
-      }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/that-ai-noi-duc-vong-8b18a46bf8ec2600.jpg",
+        "width": 1888,
+        "height": 1056,
+        "bytes": 239620,
+        "mimeType": "image/jpeg",
+        "sha256": "8b18a46bf8ec2600b740e9545ea42e93432c398a33e37936ae22817dae8eea25"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-02T05:23:13.499Z"
     },
     {
       "id": "tiec-bai-bien-3",
