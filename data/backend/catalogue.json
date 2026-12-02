@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-02T05:25:08.563Z",
+  "generatedAt": "2026-12-02T05:50:22.645Z",
   "items": [
     {
       "id": "quet-sach",
@@ -6768,6 +6768,53 @@
       }
     },
     {
+      "id": "chien-than-giai-tich",
+      "name": "Chiến thần Giải Tích",
+      "description": "",
+      "category": "Bolt Baron",
+      "rank": "A",
+      "rankOrder": 0,
+      "credit": "Hyu",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chien-than-giai-tich-0a2f1008dcc3-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chien-than-giai-tich-0a2f1008dcc3-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": true,
+      "updatedAt": "2026-12-02T05:47:44.908Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/chien-than-giai-tich-a077d78be116047f.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 760237,
+        "mimeType": "image/jpeg",
+        "sha256": "a077d78be116047f6619050d32da4568e249fa4d43a8f5284fdf29a4530cddfc"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chien-than-giai-tich-0a2f1008dcc3-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 37728,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chien-than-giai-tich-0a2f1008dcc3-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 69514,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chien-than-giai-tich-0a2f1008dcc3-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 149322,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
       "id": "loi-quan-ai-tuong",
       "name": "Lôi quân đại tướng",
       "description": "",
@@ -6776,40 +6823,40 @@
       "rankOrder": 0,
       "credit": "Hyu",
       "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/loi-quan-ai-tuong-36957af18c05-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/loi-quan-ai-tuong-36957af18c05-1600.webp",
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/loi-quan-ai-tuong-6f4dbfa69f7e-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/loi-quan-ai-tuong-6f4dbfa69f7e-1600.webp",
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-11-17T17:29:06.685Z",
+      "updatedAt": "2026-12-02T05:48:00.272Z",
       "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/loi-quan-ai-tuong-7a07a7e82dffa159.jpg",
-        "width": 2560,
-        "height": 1429,
-        "bytes": 479245,
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/loi-quan-ai-tuong-fd727b1da2033007.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 547371,
         "mimeType": "image/jpeg",
-        "sha256": "7a07a7e82dffa1596fb2154853648de49b3772e06eb55e77a0f8236af3034ab8"
+        "sha256": "fd727b1da20330077d96a60b8b05acaf1bb4fb2ac2f57971f6ad2e765698a498"
       },
       "variants": {
         "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/loi-quan-ai-tuong-36957af18c05-640.webp",
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/loi-quan-ai-tuong-6f4dbfa69f7e-640.webp",
           "width": 640,
           "height": 357,
-          "bytes": 27278,
+          "bytes": 26506,
           "mimeType": "image/webp"
         },
         "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/loi-quan-ai-tuong-36957af18c05-960.webp",
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/loi-quan-ai-tuong-6f4dbfa69f7e-960.webp",
           "width": 960,
           "height": 536,
-          "bytes": 50876,
+          "bytes": 48868,
           "mimeType": "image/webp"
         },
         "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/loi-quan-ai-tuong-36957af18c05-1600.webp",
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/loi-quan-ai-tuong-6f4dbfa69f7e-1600.webp",
           "width": 1600,
           "height": 893,
-          "bytes": 101628,
+          "bytes": 101130,
           "mimeType": "image/webp"
         }
       }
@@ -7115,40 +7162,40 @@
       "rankOrder": 1,
       "credit": "Hyu",
       "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoc-vien-anh-hung-3-6c139beabd41-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoc-vien-anh-hung-3-6c139beabd41-1600.webp",
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoc-vien-anh-hung-3-d9b48e4dfc5e-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoc-vien-anh-hung-3-d9b48e4dfc5e-1600.webp",
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-11-17T17:39:07.347Z",
+      "updatedAt": "2026-12-02T05:48:10.076Z",
       "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/hoc-vien-anh-hung-3-39786d999f885dfd.jpg",
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/hoc-vien-anh-hung-3-bdfd504446f82ed1.jpg",
         "width": 2752,
         "height": 1536,
-        "bytes": 559065,
+        "bytes": 511779,
         "mimeType": "image/jpeg",
-        "sha256": "39786d999f885dfd211cc5c5effe9ec5bdf5e9732ecd3ec9bb1d4cc86a804dc9"
+        "sha256": "bdfd504446f82ed16cbe6a8968a47320a185e8f9757777c678333a1ef5710724"
       },
       "variants": {
         "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoc-vien-anh-hung-3-6c139beabd41-640.webp",
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoc-vien-anh-hung-3-d9b48e4dfc5e-640.webp",
           "width": 640,
           "height": 357,
-          "bytes": 30142,
+          "bytes": 25910,
           "mimeType": "image/webp"
         },
         "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoc-vien-anh-hung-3-6c139beabd41-960.webp",
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoc-vien-anh-hung-3-d9b48e4dfc5e-960.webp",
           "width": 960,
           "height": 536,
-          "bytes": 55428,
+          "bytes": 46358,
           "mimeType": "image/webp"
         },
         "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoc-vien-anh-hung-3-6c139beabd41-1600.webp",
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoc-vien-anh-hung-3-d9b48e4dfc5e-1600.webp",
           "width": 1600,
           "height": 893,
-          "bytes": 115932,
+          "bytes": 96210,
           "mimeType": "image/webp"
         }
       }
@@ -8112,40 +8159,40 @@
       "rankOrder": 2,
       "credit": "Hyu",
       "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thay-ta-diet-yeu-30623c82f95c-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thay-ta-diet-yeu-30623c82f95c-1600.webp",
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thay-ta-diet-yeu-56bb207f1bc5-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thay-ta-diet-yeu-56bb207f1bc5-1600.webp",
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-11-19T11:39:22.003Z",
+      "updatedAt": "2026-12-02T05:48:34.482Z",
       "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/thay-ta-diet-yeu-85bbb5a3288e71f4.jpg",
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/thay-ta-diet-yeu-8606edf649f16be7.jpg",
         "width": 2752,
         "height": 1536,
-        "bytes": 541874,
+        "bytes": 612001,
         "mimeType": "image/jpeg",
-        "sha256": "85bbb5a3288e71f456401751d68d67a8e9a053e4c82e922e096f2576a259f188"
+        "sha256": "8606edf649f16be74c76635462de8d1414d04bc6f3410aa18a269cac5f5c4fb9"
       },
       "variants": {
         "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thay-ta-diet-yeu-30623c82f95c-640.webp",
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thay-ta-diet-yeu-56bb207f1bc5-640.webp",
           "width": 640,
           "height": 357,
-          "bytes": 24898,
+          "bytes": 24158,
           "mimeType": "image/webp"
         },
         "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thay-ta-diet-yeu-30623c82f95c-960.webp",
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thay-ta-diet-yeu-56bb207f1bc5-960.webp",
           "width": 960,
           "height": 536,
-          "bytes": 46902,
+          "bytes": 46396,
           "mimeType": "image/webp"
         },
         "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thay-ta-diet-yeu-30623c82f95c-1600.webp",
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thay-ta-diet-yeu-56bb207f1bc5-1600.webp",
           "width": 1600,
           "height": 893,
-          "bytes": 104274,
+          "bytes": 104722,
           "mimeType": "image/webp"
         }
       }
