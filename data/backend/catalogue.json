@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-03T13:49:01.940Z",
+  "generatedAt": "2026-12-03T16:14:01.442Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -9803,7 +9803,7 @@
       "category": "Bonnie",
       "rank": "SSS",
       "rankOrder": 5,
-      "credit": "Phạm Hằng",
+      "credit": "Nihilus",
       "skinline": "Thứ Nguyên Vệ Thần",
       "universes": [],
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thu-nguyen-ve-than-3-9c8f4d6b1d74-1600.webp",
@@ -14293,6 +14293,53 @@
         "bytes": 517761,
         "mimeType": "image/jpeg",
         "sha256": "6c09cba483a71945873db6e2224d73552f192ed85221d98a54e99ae499dadafd"
+      }
+    },
+    {
+      "id": "chinh-phat-vu-tru",
+      "name": "Chinh phạt vũ trụ",
+      "description": "",
+      "category": "Edras",
+      "rank": "SSS",
+      "rankOrder": 5,
+      "credit": "Magnus",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chinh-phat-vu-tru-ef20ea046a44-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chinh-phat-vu-tru-ef20ea046a44-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-03T16:12:41.398Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/chinh-phat-vu-tru-9137d413c5a30d5f.jpg",
+        "width": 2560,
+        "height": 1442,
+        "bytes": 438529,
+        "mimeType": "image/jpeg",
+        "sha256": "9137d413c5a30d5f45857a86c848f4722e969fe725628d61bf5d5f5dcc728267"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chinh-phat-vu-tru-ef20ea046a44-640.webp",
+          "width": 640,
+          "height": 361,
+          "bytes": 24876,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chinh-phat-vu-tru-ef20ea046a44-960.webp",
+          "width": 960,
+          "height": 541,
+          "bytes": 45792,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chinh-phat-vu-tru-ef20ea046a44-1600.webp",
+          "width": 1600,
+          "height": 901,
+          "bytes": 94860,
+          "mimeType": "image/webp"
+        }
       }
     },
     {
@@ -29752,6 +29799,53 @@
       }
     },
     {
+      "id": "neon-sac-so",
+      "name": "Neon sặc sỡ",
+      "description": "",
+      "category": "Natalya",
+      "rank": "S",
+      "rankOrder": 1,
+      "credit": "Senere",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/neon-sac-so-7ee322a5d16c-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/neon-sac-so-7ee322a5d16c-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-03T16:12:17.927Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/neon-sac-so-7442a8b566c2b237.jpg",
+        "width": 2560,
+        "height": 1429,
+        "bytes": 367803,
+        "mimeType": "image/jpeg",
+        "sha256": "7442a8b566c2b237aba6240d9143e71eb210629278dc1c0de516d45d21d46250"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/neon-sac-so-7ee322a5d16c-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 24492,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/neon-sac-so-7ee322a5d16c-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 44756,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/neon-sac-so-7ee322a5d16c-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 93764,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
       "id": "chu-tiem-banh",
       "name": "Chủ tiệm bánh",
       "description": "",
@@ -33897,7 +33991,7 @@
       "category": "Sinestrea",
       "rank": "SSS",
       "rankOrder": 5,
-      "credit": "Phạm Hằng",
+      "credit": "Nihilus",
       "isVietnameseSkin": false,
       "updatedAt": "2026-08-25T16:22:24.138711+00:00",
       "variants": {
@@ -35381,6 +35475,53 @@
       "hidden": false,
       "isVietnameseSkin": false,
       "updatedAt": "2026-10-10T06:04:52.232Z"
+    },
+    {
+      "id": "tho-san-rung-xanh",
+      "name": "Thợ săn rừng xanh",
+      "description": "",
+      "category": "Tel'Annas",
+      "rank": "S",
+      "rankOrder": 1,
+      "credit": "Senere",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tho-san-rung-xanh-7af9040b48ea-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tho-san-rung-xanh-7af9040b48ea-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-03T16:12:00.863Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/tho-san-rung-xanh-c149b47eafbd11ce.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 681497,
+        "mimeType": "image/jpeg",
+        "sha256": "c149b47eafbd11cec793327a01a8ee9e44fdae6ebebe32c807c0862951f9922e"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tho-san-rung-xanh-7af9040b48ea-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 29036,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tho-san-rung-xanh-7af9040b48ea-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 57126,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tho-san-rung-xanh-7af9040b48ea-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 124006,
+          "mimeType": "image/webp"
+        }
+      }
     },
     {
       "id": "linh-vu-tien",
@@ -44354,8 +44495,8 @@
     "Magnus",
     "Nhie",
     "Nihilus",
-    "Phạm Hằng",
     "Raphena",
+    "Senere",
     "Shinrin",
     "Sol",
     "Thắng",
@@ -44497,8 +44638,8 @@
       "Magnus",
       "Nhie",
       "Nihilus",
-      "Phạm Hằng",
       "Raphena",
+      "Senere",
       "Shinrin",
       "Sol",
       "Thắng",
