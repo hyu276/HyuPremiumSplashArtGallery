@@ -9,6 +9,7 @@ import './mobile-artwork-type.css';
 import './mobile-gallery-filters.css';
 import './motion.css';
 import './title-fit-motion-compat.css';
+import './home-demo.css';
 
 const hyuSans = Roboto({
   subsets: ['latin', 'vietnamese'],
