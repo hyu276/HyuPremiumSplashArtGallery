@@ -81,6 +81,7 @@ export type ArchiveQueryParams = {
 export type FacetCount = {
   name: string;
   count: number;
+  badgeUrl?: string;
 };
 
 export type FilterFacetData = {
@@ -396,6 +397,7 @@ export function buildFilterFacets(catalogue: Catalogue): FilterFacetData {
   const categoryCounts = new Map<string, number>();
   const rankCounts = new Map<string, number>();
   const rankOrderMap = new Map<string, number>();
+  const rankBadgeMap = new Map<string, string>();
   const creditCounts = new Map<string, number>();
   const universeCounts = new Map<string, number>();
   let vietnameseCount = 0;
@@ -405,6 +407,9 @@ export function buildFilterFacets(catalogue: Catalogue): FilterFacetData {
     rankCounts.set(item.rank, (rankCounts.get(item.rank) || 0) + 1);
     if (!rankOrderMap.has(item.rank) || item.rankOrder > (rankOrderMap.get(item.rank) || 0)) {
       rankOrderMap.set(item.rank, item.rankOrder);
+    }
+    if (item.rankBadge && !rankBadgeMap.has(item.rank)) {
+      rankBadgeMap.set(item.rank, item.rankBadge);
     }
     creditCounts.set(item.credit, (creditCounts.get(item.credit) || 0) + 1);
     for (const uni of item.universes) {
@@ -422,7 +427,7 @@ export function buildFilterFacets(catalogue: Catalogue): FilterFacetData {
     .slice(0, 6);
 
   const ranks = [...rankCounts.entries()]
-    .map(([name, count]) => ({ name, count }))
+    .map(([name, count]) => ({ name, count, badgeUrl: rankBadgeMap.get(name) }))
     .sort((a, b) => (rankOrderMap.get(b.name) || 0) - (rankOrderMap.get(a.name) || 0));
 
   const credits = [...creditCounts.entries()]

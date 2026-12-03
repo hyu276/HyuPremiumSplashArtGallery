@@ -1,9 +1,8 @@
-﻿'use client';
+'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ArtworkCard from '@/components/ArtworkCard';
 import {
-  normSearchText,
   type ArchiveSortOption,
   type Artwork,
   type FilterFacetData
@@ -29,7 +28,12 @@ type CharacterLibraryClientProps = {
   facets: FilterFacetData;
 };
 
-type DropdownKey = 'champion' | 'rank' | 'credit' | 'universe' | 'sort';
+type DropdownKey = 'rank';
+
+function isWingedRank(name: string): boolean {
+  const norm = String(name || '').trim().toLowerCase();
+  return norm === 'sss+' || norm === 'sss+ tối thượng' || norm === 'sss+ ultimate';
+}
 
 const DEFAULT_FILTERS: LibraryFilterState = {
   query: '',
@@ -111,22 +115,18 @@ export default function CharacterLibraryClient({
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [pendingId, setPendingId] = useState<string | null>(null);
 
-  // Dropdown state
+  // Dropdown state (for graphical rank badge menu)
   const [openDropdown, setOpenDropdown] = useState<DropdownKey | null>(null);
-  const [championQuery, setChampionQuery] = useState('');
 
   const dropdownRootRef = useRef<HTMLDivElement>(null);
-  const champSearchRef = useRef<HTMLInputElement>(null);
   const fetchSeqRef = useRef(0);
   const countSeqRef = useRef(0);
 
   const filtersActive = useMemo(() => hasActiveFilters(filters), [filters]);
-
-  const filteredChampions = useMemo(() => {
-    const q = normSearchText(championQuery);
-    if (!q) return facets.categories;
-    return facets.categories.filter((c) => normSearchText(c.name).includes(q));
-  }, [facets.categories, championQuery]);
+  const rankBadgeLookup = useMemo(
+    () => new Map(facets.ranks.map((r) => [r.name, r.badgeUrl])),
+    [facets.ranks]
+  );
 
   // Fetch exact count preview when in Gate mode
   const fetchLiveCount = useCallback(
@@ -300,7 +300,7 @@ export default function CharacterLibraryClient({
   }, []);
 
   const activeChips = useMemo(() => {
-    const list: Array<{ key: string; label: string; clear: () => void }> = [];
+    const list: Array<{ key: string; label: string; badgeUrl?: string; rankName?: string; clear: () => void }> = [];
     const applyClear = (updater: (prev: LibraryFilterState) => LibraryFilterState) => {
       if (mode === 'gate') updateGateFilter(updater);
       else updateLiveFilter(updater);
@@ -328,6 +328,8 @@ export default function CharacterLibraryClient({
       list.push({
         key: 'rank',
         label: `Hạng: ${filters.rank}`,
+        badgeUrl: rankBadgeLookup.get(filters.rank),
+        rankName: filters.rank,
         clear: () => applyClear((prev) => ({ ...prev, rank: 'all' }))
       });
     }
@@ -353,7 +355,7 @@ export default function CharacterLibraryClient({
       });
     }
     return list;
-  }, [filters, mode, updateGateFilter, updateLiveFilter]);
+  }, [filters, mode, rankBadgeLookup, updateGateFilter, updateLiveFilter]);
 
   // =========================================================
   // MODE 1: SCULPTURAL FILTER BUILDER GATE (/character/)
@@ -378,7 +380,7 @@ export default function CharacterLibraryClient({
             </div>
 
             <div className="filter-gate-counter" aria-live="polite">
-              <span className="filter-gate-counter-value">
+              <span key={counting ? 'counting' : liveCount} className="filter-gate-counter-value">
                 {counting ? '…' : String(liveCount).padStart(2, '0')}
               </span>
               <span className="filter-gate-counter-label">
@@ -420,7 +422,7 @@ export default function CharacterLibraryClient({
               </div>
             </div>
 
-            {/* Row 2: Skin Rank Chips */}
+            {/* Row 2: Skin Rank Badges */}
             <div className="filter-gate-row">
               <span className="filter-gate-label">Hạng skin</span>
               <div className="filter-gate-rank-chips" role="group" aria-label="Chọn hạng skin">
@@ -428,8 +430,10 @@ export default function CharacterLibraryClient({
                   <button
                     key={r.name}
                     type="button"
-                    className={`gate-chip${filters.rank === r.name ? ' is-selected' : ''}`}
+                    className={`gate-chip gate-chip--rank${filters.rank === r.name ? ' is-selected' : ''}`}
                     aria-pressed={filters.rank === r.name}
+                    aria-label={`${r.name} (${r.count} tác phẩm)`}
+                    title={r.name}
                     onClick={() =>
                       updateGateFilter((prev) => ({
                         ...prev,
@@ -437,73 +441,51 @@ export default function CharacterLibraryClient({
                       }))
                     }
                   >
-                    {r.name} <span>{r.count}</span>
+                    {r.badgeUrl ? (
+                      <img
+                        className="rank-filter-badge"
+                        data-rank-tier={isWingedRank(r.name) ? 'winged' : 'standard'}
+                        src={r.badgeUrl}
+                        alt={r.name}
+                        loading="eager"
+                        decoding="async"
+                      />
+                    ) : (
+                      r.name
+                    )}
+                    <span className="rank-chip-count">{r.count}</span>
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* Row 3: Champion + Credit + Universe + Sort + VN Toggle */}
+            {/* Row 3: Native Select Filters (Browser Native Scrollbars) + VN Toggle */}
             <div className="filter-gate-row filter-gate-controls-grid">
-              {/* Searchable Champion Picker */}
+              {/* Native Champion Select */}
               <div className="gate-control-block gate-control-block--wide">
-                <span className="filter-gate-label">Nhân vật / Tướng ({facets.categories.length})</span>
+                <label className="filter-gate-label" htmlFor="gate-champion-select">
+                  Nhân vật / Tướng ({facets.categories.length})
+                </label>
                 <div className="gate-champion-combo">
-                  <div
-                    className={`gallery-filter-control is-searchable${openDropdown === 'champion' ? ' is-open' : ''}`}
-                  >
-                    <button
-                      type="button"
-                      className="gallery-filter-trigger"
-                      aria-haspopup="listbox"
-                      aria-expanded={openDropdown === 'champion'}
-                      onClick={() => {
-                        const next = openDropdown === 'champion' ? null : 'champion';
-                        setOpenDropdown(next);
-                        if (next === 'champion') requestAnimationFrame(() => champSearchRef.current?.focus());
-                      }}
+                  <div className="native-select-wrap">
+                    <select
+                      id="gate-champion-select"
+                      className="native-filter-select"
+                      value={filters.category}
+                      onChange={(event) =>
+                        updateGateFilter((prev) => ({ ...prev, category: event.target.value }))
+                      }
                     >
-                      <span className="gallery-filter-trigger-text">
-                        {filters.category === 'all' ? 'Tất cả tướng' : filters.category}
-                      </span>
-                      <span className="gallery-filter-chevron" aria-hidden="true">
-                        ⌄
-                      </span>
-                    </button>
-                    <div className="gallery-filter-menu" role="listbox" aria-label="Chọn tướng">
-                      <div className="champion-search-box">
-                        <input
-                          ref={champSearchRef}
-                          type="search"
-                          value={championQuery}
-                          onChange={(event) => setChampionQuery(event.target.value)}
-                          placeholder="Gõ tên tướng..."
-                          aria-label="Tìm nhanh tên tướng"
-                          autoComplete="off"
-                        />
-                      </div>
-                      <button
-                        type="button"
-                        className={`gallery-filter-option${filters.category === 'all' ? ' is-active' : ''}`}
-                        role="option"
-                        aria-selected={filters.category === 'all'}
-                        onClick={() => updateGateFilter((prev) => ({ ...prev, category: 'all' }))}
-                      >
-                        Tất cả tướng ({facets.totalArtworks})
-                      </button>
-                      {filteredChampions.map((champ) => (
-                        <button
-                          key={champ.name}
-                          type="button"
-                          className={`gallery-filter-option${filters.category === champ.name ? ' is-active' : ''}`}
-                          role="option"
-                          aria-selected={filters.category === champ.name}
-                          onClick={() => updateGateFilter((prev) => ({ ...prev, category: champ.name }))}
-                        >
+                      <option value="all">Tất cả tướng ({facets.totalArtworks})</option>
+                      {facets.categories.map((champ) => (
+                        <option key={champ.name} value={champ.name}>
                           {champ.name} ({champ.count})
-                        </button>
+                        </option>
                       ))}
-                    </div>
+                    </select>
+                    <span className="native-select-chevron" aria-hidden="true">
+                      ⌄
+                    </span>
                   </div>
 
                   <div className="filter-gate-quick-champs" aria-label="Tướng nhiều skin nhất">
@@ -527,126 +509,88 @@ export default function CharacterLibraryClient({
                 </div>
               </div>
 
-              {/* Credit Picker */}
+              {/* Native Credit Select */}
               <div className="gate-control-block">
-                <span className="filter-gate-label">Credit ảnh ({facets.credits.length})</span>
-                <div className={`gallery-filter-control${openDropdown === 'credit' ? ' is-open' : ''}`}>
-                  <button
-                    type="button"
-                    className="gallery-filter-trigger"
-                    aria-haspopup="listbox"
-                    aria-expanded={openDropdown === 'credit'}
-                    onClick={() => setOpenDropdown(openDropdown === 'credit' ? null : 'credit')}
+                <label className="filter-gate-label" htmlFor="gate-credit-select">
+                  Credit ảnh ({facets.credits.length})
+                </label>
+                <div className="native-select-wrap">
+                  <select
+                    id="gate-credit-select"
+                    className="native-filter-select"
+                    value={filters.credit}
+                    onChange={(event) =>
+                      updateGateFilter((prev) => ({ ...prev, credit: event.target.value }))
+                    }
                   >
-                    <span className="gallery-filter-trigger-text">
-                      {filters.credit === 'all' ? 'Tất cả nghệ sĩ' : filters.credit}
-                    </span>
-                    <span className="gallery-filter-chevron" aria-hidden="true">
-                      ⌄
-                    </span>
-                  </button>
-                  <div className="gallery-filter-menu" role="listbox" aria-label="Chọn credit ảnh">
-                    <button
-                      type="button"
-                      className={`gallery-filter-option${filters.credit === 'all' ? ' is-active' : ''}`}
-                      role="option"
-                      aria-selected={filters.credit === 'all'}
-                      onClick={() => updateGateFilter((prev) => ({ ...prev, credit: 'all' }))}
-                    >
-                      Tất cả nghệ sĩ
-                    </button>
+                    <option value="all">Tất cả nghệ sĩ</option>
                     {facets.credits.map((c) => (
-                      <button
-                        key={c.name}
-                        type="button"
-                        className={`gallery-filter-option${filters.credit === c.name ? ' is-active' : ''}`}
-                        role="option"
-                        aria-selected={filters.credit === c.name}
-                        onClick={() => updateGateFilter((prev) => ({ ...prev, credit: c.name }))}
-                      >
+                      <option key={c.name} value={c.name}>
                         {c.name} ({c.count})
-                      </button>
+                      </option>
                     ))}
-                  </div>
+                  </select>
+                  <span className="native-select-chevron" aria-hidden="true">
+                    ⌄
+                  </span>
                 </div>
               </div>
 
-              {/* Universe Picker */}
+              {/* Native Universe Select */}
               <div className="gate-control-block">
-                <span className="filter-gate-label">Dòng trang phục ({facets.universes.length})</span>
-                <div className={`gallery-filter-control${openDropdown === 'universe' ? ' is-open' : ''}`}>
-                  <button
-                    type="button"
-                    className="gallery-filter-trigger"
-                    aria-haspopup="listbox"
-                    aria-expanded={openDropdown === 'universe'}
-                    onClick={() => setOpenDropdown(openDropdown === 'universe' ? null : 'universe')}
+                <label className="filter-gate-label" htmlFor="gate-universe-select">
+                  Dòng trang phục ({facets.universes.length})
+                </label>
+                <div className="native-select-wrap">
+                  <select
+                    id="gate-universe-select"
+                    className="native-filter-select"
+                    value={filters.universe}
+                    onChange={(event) =>
+                      updateGateFilter((prev) => ({ ...prev, universe: event.target.value }))
+                    }
                   >
-                    <span className="gallery-filter-trigger-text">
-                      {filters.universe === 'all' ? 'Tất cả dòng' : filters.universe}
-                    </span>
-                    <span className="gallery-filter-chevron" aria-hidden="true">
-                      ⌄
-                    </span>
-                  </button>
-                  <div className="gallery-filter-menu" role="listbox" aria-label="Chọn dòng trang phục">
-                    <button
-                      type="button"
-                      className={`gallery-filter-option${filters.universe === 'all' ? ' is-active' : ''}`}
-                      role="option"
-                      aria-selected={filters.universe === 'all'}
-                      onClick={() => updateGateFilter((prev) => ({ ...prev, universe: 'all' }))}
-                    >
-                      Tất cả dòng
-                    </button>
+                    <option value="all">Tất cả dòng</option>
                     {facets.universes.map((u) => (
-                      <button
-                        key={u.name}
-                        type="button"
-                        className={`gallery-filter-option${filters.universe === u.name ? ' is-active' : ''}`}
-                        role="option"
-                        aria-selected={filters.universe === u.name}
-                        onClick={() => updateGateFilter((prev) => ({ ...prev, universe: u.name }))}
-                      >
+                      <option key={u.name} value={u.name}>
                         {u.name} ({u.count})
-                      </button>
+                      </option>
                     ))}
-                  </div>
+                  </select>
+                  <span className="native-select-chevron" aria-hidden="true">
+                    ⌄
+                  </span>
                 </div>
               </div>
 
-              {/* Sort Picker */}
+              {/* Native Sort Select */}
               <div className="gate-control-block">
-                <span className="filter-gate-label">Sắp xếp</span>
-                <div className={`gallery-filter-control${openDropdown === 'sort' ? ' is-open' : ''}`}>
-                  <button
-                    type="button"
-                    className="gallery-filter-trigger"
-                    aria-haspopup="listbox"
-                    aria-expanded={openDropdown === 'sort'}
-                    onClick={() => setOpenDropdown(openDropdown === 'sort' ? null : 'sort')}
+                <label className="filter-gate-label" htmlFor="gate-sort-select">
+                  Sắp xếp
+                </label>
+                <div className="native-select-wrap">
+                  <select
+                    id="gate-sort-select"
+                    className="native-filter-select"
+                    value={filters.sort}
+                    onChange={(event) =>
+                      updateGateFilter((prev) => ({
+                        ...prev,
+                        sort: event.target.value as ArchiveSortOption
+                      }))
+                    }
                   >
-                    <span className="gallery-filter-trigger-text">{SORT_LABELS[filters.sort]}</span>
-                    <span className="gallery-filter-chevron" aria-hidden="true">
-                      ⌄
-                    </span>
-                  </button>
-                  <div className="gallery-filter-menu" role="listbox" aria-label="Chọn thứ tự sắp xếp">
                     {(Object.entries(SORT_LABELS) as Array<[ArchiveSortOption, string]>).map(
                       ([val, label]) => (
-                        <button
-                          key={val}
-                          type="button"
-                          className={`gallery-filter-option${filters.sort === val ? ' is-active' : ''}`}
-                          role="option"
-                          aria-selected={filters.sort === val}
-                          onClick={() => updateGateFilter((prev) => ({ ...prev, sort: val }))}
-                        >
+                        <option key={val} value={val}>
                           {label}
-                        </button>
+                        </option>
                       )
                     )}
-                  </div>
+                  </select>
+                  <span className="native-select-chevron" aria-hidden="true">
+                    ⌄
+                  </span>
                 </div>
               </div>
 
@@ -683,7 +627,19 @@ export default function CharacterLibraryClient({
                   <div className="archive-active-chips">
                     {activeChips.map((chip) => (
                       <span key={chip.key} className="archive-active-chip">
-                        <span>{chip.label}</span>
+                        {chip.badgeUrl ? (
+                          <>
+                            <img
+                              className="rank-chip-badge-inline"
+                              data-rank-tier={isWingedRank(chip.rankName || '') ? 'winged' : 'standard'}
+                              src={chip.badgeUrl}
+                              alt={chip.label}
+                            />
+                            <span className="sr-only">{chip.label}</span>
+                          </>
+                        ) : (
+                          <span>{chip.label}</span>
+                        )}
                         <button
                           type="button"
                           aria-label={`Xóa bộ lọc ${chip.label}`}
@@ -790,93 +746,71 @@ export default function CharacterLibraryClient({
           </label>
 
           <div className="select-row">
-            {/* Searchable Champion Dropdown */}
+            {/* Native Champion Select */}
             <div className="gallery-filter-field">
-              <span>Nhân vật / Tướng</span>
-              <div
-                className={`gallery-filter-control is-searchable${openDropdown === 'champion' ? ' is-open' : ''}`}
-              >
-                <button
-                  type="button"
-                  className="gallery-filter-trigger"
-                  aria-haspopup="listbox"
-                  aria-expanded={openDropdown === 'champion'}
-                  onClick={() => {
-                    const next = openDropdown === 'champion' ? null : 'champion';
-                    setOpenDropdown(next);
-                    if (next === 'champion') requestAnimationFrame(() => champSearchRef.current?.focus());
-                  }}
+              <label htmlFor="archive-champion-select">Nhân vật / Tướng</label>
+              <div className="native-select-wrap">
+                <select
+                  id="archive-champion-select"
+                  className="native-filter-select native-filter-select--compact"
+                  value={filters.category}
+                  onChange={(event) =>
+                    updateLiveFilter((prev) => ({ ...prev, category: event.target.value }))
+                  }
                 >
-                  <span className="gallery-filter-trigger-text">
-                    {filters.category === 'all' ? 'Tất cả tướng' : filters.category}
-                  </span>
-                  <span className="gallery-filter-chevron" aria-hidden="true">
-                    ⌄
-                  </span>
-                </button>
-                <div className="gallery-filter-menu" role="listbox" aria-label="Lọc theo tướng">
-                  <div className="champion-search-box">
-                    <input
-                      ref={champSearchRef}
-                      type="search"
-                      value={championQuery}
-                      onChange={(event) => setChampionQuery(event.target.value)}
-                      placeholder="Gõ tên tướng..."
-                      aria-label="Tìm nhanh trong danh sách tướng"
-                      autoComplete="off"
-                    />
-                  </div>
-                  <button
-                    type="button"
-                    className={`gallery-filter-option${filters.category === 'all' ? ' is-active' : ''}`}
-                    role="option"
-                    aria-selected={filters.category === 'all'}
-                    onClick={() => updateLiveFilter((prev) => ({ ...prev, category: 'all' }))}
-                  >
-                    Tất cả tướng
-                  </button>
-                  {filteredChampions.map((champ) => (
-                    <button
-                      key={champ.name}
-                      type="button"
-                      className={`gallery-filter-option${filters.category === champ.name ? ' is-active' : ''}`}
-                      role="option"
-                      aria-selected={filters.category === champ.name}
-                      onClick={() => updateLiveFilter((prev) => ({ ...prev, category: champ.name }))}
-                    >
+                  <option value="all">Tất cả tướng</option>
+                  {facets.categories.map((champ) => (
+                    <option key={champ.name} value={champ.name}>
                       {champ.name} ({champ.count})
-                    </button>
+                    </option>
                   ))}
-                </div>
+                </select>
+                <span className="native-select-chevron" aria-hidden="true">
+                  ⌄
+                </span>
               </div>
             </div>
 
-            {/* Rank Dropdown */}
+            {/* Graphical Rank Badge Dropdown */}
             <div className="gallery-filter-field">
               <span>Hạng skin</span>
               <div className={`gallery-filter-control${openDropdown === 'rank' ? ' is-open' : ''}`}>
                 <button
                   type="button"
-                  className="gallery-filter-trigger"
+                  className="gallery-filter-trigger gallery-filter-trigger--rank"
                   aria-haspopup="listbox"
                   aria-expanded={openDropdown === 'rank'}
+                  aria-label={filters.rank === 'all' ? 'Chọn hạng skin' : `Hạng skin: ${filters.rank}`}
                   onClick={() => setOpenDropdown(openDropdown === 'rank' ? null : 'rank')}
                 >
                   <span className="gallery-filter-trigger-text">
-                    {filters.rank === 'all' ? 'Chọn hạng' : filters.rank}
+                    {filters.rank === 'all' ? (
+                      'Chọn hạng'
+                    ) : rankBadgeLookup.get(filters.rank) ? (
+                      <img
+                        className="rank-filter-badge rank-filter-badge--sm"
+                        data-rank-tier={isWingedRank(filters.rank) ? 'winged' : 'standard'}
+                        src={rankBadgeLookup.get(filters.rank)}
+                        alt={filters.rank}
+                      />
+                    ) : (
+                      filters.rank
+                    )}
                   </span>
                   <span className="gallery-filter-chevron" aria-hidden="true">
                     ⌄
                   </span>
                 </button>
-                <div className="gallery-filter-menu" role="listbox" aria-label="Lọc theo hạng skin">
+                <div className="gallery-filter-menu gallery-filter-menu--rank" role="listbox" aria-label="Lọc theo hạng skin">
                   {facets.ranks.map((r) => (
                     <button
                       key={r.name}
                       type="button"
-                      className={`gallery-filter-option${filters.rank === r.name ? ' is-active' : ''}`}
+                      className={`gallery-filter-option gallery-filter-option--rank${filters.rank === r.name ? ' is-active' : ''}`}
                       role="option"
                       aria-selected={filters.rank === r.name}
+                      aria-label={`${r.name} (${r.count})`}
+                      title={r.name}
                       onClick={() =>
                         updateLiveFilter((prev) => ({
                           ...prev,
@@ -884,89 +818,74 @@ export default function CharacterLibraryClient({
                         }))
                       }
                     >
-                      {r.name} ({r.count})
+                      {r.badgeUrl ? (
+                        <img
+                          className="rank-filter-badge rank-filter-badge--sm"
+                          data-rank-tier={isWingedRank(r.name) ? 'winged' : 'standard'}
+                          src={r.badgeUrl}
+                          alt={r.name}
+                        />
+                      ) : (
+                        <span>{r.name}</span>
+                      )}
+                      <span className="rank-option-count">({r.count})</span>
                     </button>
                   ))}
                 </div>
               </div>
             </div>
 
-            {/* Credit Dropdown */}
+            {/* Native Credit Select */}
             <div className="gallery-filter-field">
-              <span>Credit ảnh</span>
-              <div className={`gallery-filter-control${openDropdown === 'credit' ? ' is-open' : ''}`}>
-                <button
-                  type="button"
-                  className="gallery-filter-trigger"
-                  aria-haspopup="listbox"
-                  aria-expanded={openDropdown === 'credit'}
-                  onClick={() => setOpenDropdown(openDropdown === 'credit' ? null : 'credit')}
+              <label htmlFor="archive-credit-select">Credit ảnh</label>
+              <div className="native-select-wrap">
+                <select
+                  id="archive-credit-select"
+                  className="native-filter-select native-filter-select--compact"
+                  value={filters.credit}
+                  onChange={(event) =>
+                    updateLiveFilter((prev) => ({ ...prev, credit: event.target.value }))
+                  }
                 >
-                  <span className="gallery-filter-trigger-text">
-                    {filters.credit === 'all' ? 'Tất cả' : filters.credit}
-                  </span>
-                  <span className="gallery-filter-chevron" aria-hidden="true">
-                    ⌄
-                  </span>
-                </button>
-                <div className="gallery-filter-menu" role="listbox" aria-label="Lọc theo credit ảnh">
-                  <button
-                    type="button"
-                    className={`gallery-filter-option${filters.credit === 'all' ? ' is-active' : ''}`}
-                    role="option"
-                    aria-selected={filters.credit === 'all'}
-                    onClick={() => updateLiveFilter((prev) => ({ ...prev, credit: 'all' }))}
-                  >
-                    Tất cả
-                  </button>
+                  <option value="all">Tất cả nghệ sĩ</option>
                   {facets.credits.map((c) => (
-                    <button
-                      key={c.name}
-                      type="button"
-                      className={`gallery-filter-option${filters.credit === c.name ? ' is-active' : ''}`}
-                      role="option"
-                      aria-selected={filters.credit === c.name}
-                      onClick={() => updateLiveFilter((prev) => ({ ...prev, credit: c.name }))}
-                    >
+                    <option key={c.name} value={c.name}>
                       {c.name} ({c.count})
-                    </button>
+                    </option>
                   ))}
-                </div>
+                </select>
+                <span className="native-select-chevron" aria-hidden="true">
+                  ⌄
+                </span>
               </div>
             </div>
 
-            {/* Sort Dropdown */}
+            {/* Native Sort Select */}
             <div className="gallery-filter-field">
-              <span>Sắp xếp</span>
-              <div className={`gallery-filter-control${openDropdown === 'sort' ? ' is-open' : ''}`}>
-                <button
-                  type="button"
-                  className="gallery-filter-trigger"
-                  aria-haspopup="listbox"
-                  aria-expanded={openDropdown === 'sort'}
-                  onClick={() => setOpenDropdown(openDropdown === 'sort' ? null : 'sort')}
+              <label htmlFor="archive-sort-select">Sắp xếp</label>
+              <div className="native-select-wrap">
+                <select
+                  id="archive-sort-select"
+                  className="native-filter-select native-filter-select--compact"
+                  value={filters.sort}
+                  onChange={(event) =>
+                    updateLiveFilter((prev) => ({
+                      ...prev,
+                      sort: event.target.value as ArchiveSortOption
+                    }))
+                  }
                 >
-                  <span className="gallery-filter-trigger-text">{SORT_LABELS[filters.sort]}</span>
-                  <span className="gallery-filter-chevron" aria-hidden="true">
-                    ⌄
-                  </span>
-                </button>
-                <div className="gallery-filter-menu" role="listbox" aria-label="Sắp xếp tác phẩm">
                   {(Object.entries(SORT_LABELS) as Array<[ArchiveSortOption, string]>).map(
                     ([val, label]) => (
-                      <button
-                        key={val}
-                        type="button"
-                        className={`gallery-filter-option${filters.sort === val ? ' is-active' : ''}`}
-                        role="option"
-                        aria-selected={filters.sort === val}
-                        onClick={() => updateLiveFilter((prev) => ({ ...prev, sort: val }))}
-                      >
+                      <option key={val} value={val}>
                         {label}
-                      </button>
+                      </option>
                     )
                   )}
-                </div>
+                </select>
+                <span className="native-select-chevron" aria-hidden="true">
+                  ⌄
+                </span>
               </div>
             </div>
 
@@ -999,7 +918,19 @@ export default function CharacterLibraryClient({
           <div className="archive-active-chips">
             {activeChips.map((chip) => (
               <span key={chip.key} className="archive-active-chip">
-                <span>{chip.label}</span>
+                {chip.badgeUrl ? (
+                  <>
+                    <img
+                      className="rank-chip-badge-inline"
+                      data-rank-tier={isWingedRank(chip.rankName || '') ? 'winged' : 'standard'}
+                      src={chip.badgeUrl}
+                      alt={chip.label}
+                    />
+                    <span className="sr-only">{chip.label}</span>
+                  </>
+                ) : (
+                  <span>{chip.label}</span>
+                )}
                 <button type="button" aria-label={`Xóa bộ lọc ${chip.label}`} onClick={chip.clear}>
                   ×
                 </button>
