@@ -8,21 +8,31 @@
     return [...root.querySelectorAll('.admin-panel')].find(panel=>String(panel.querySelector('h2')?.textContent||'').trim().toLowerCase().includes(normalized))||null;
   }
 
-  function placeChampionPanel(){
+  function placeExtensionPanels(){
     const grid=document.querySelector('.admin-grid');
-    const panel=document.getElementById('champion-thumb-panel');
-    if(!grid||!panel)return false;
-    if(panel.parentElement!==grid)grid.appendChild(panel);
-    panel.dataset.adminPosition='bottom';
-    championObserver?.disconnect();
-    championObserver=null;
-    return true;
+    if(!grid)return false;
+    const champPanel=document.getElementById('champion-thumb-panel');
+    const creditPanel=document.getElementById('credit-covers-panel');
+    if(champPanel){
+      if(champPanel.parentElement!==grid)grid.appendChild(champPanel);
+      champPanel.dataset.adminPosition='bottom';
+    }
+    if(creditPanel){
+      if(creditPanel.parentElement!==grid)grid.appendChild(creditPanel);
+      creditPanel.dataset.adminPosition='bottom';
+    }
+    if(champPanel&&creditPanel){
+      championObserver?.disconnect();
+      championObserver=null;
+      return true;
+    }
+    return false;
   }
 
   function mount(){
     const wrap=document.querySelector('.admin-wrap');
     if(!wrap)return setTimeout(mount,80);
-    if(document.getElementById('admin-page-nav'))return placeChampionPanel();
+    if(document.getElementById('admin-page-nav'))return placeExtensionPanels();
 
     const auth=panelByHeading(wrap,'đăng nhập');
     const artwork=panelByHeading(wrap,'tác phẩm');
@@ -56,13 +66,14 @@
       <a href="#admin-universes">Skin Universe</a>
       <a href="#admin-team">Đội ngũ</a>
       <a href="#champion-thumb-panel">Thumbnail trang Tướng</a>
+      <a href="#credit-covers-panel">Ảnh Đội ngũ sáng tạo</a>
       <a href="./landing-artwork-admin.html">Artwork Netlify ↗</a>`;
 
     const top=wrap.querySelector('.admin-top');
     if(top)top.insertAdjacentElement('afterend',nav);else wrap.prepend(nav);
 
-    if(!placeChampionPanel()){
-      championObserver=new MutationObserver(placeChampionPanel);
+    if(!placeExtensionPanels()){
+      championObserver=new MutationObserver(placeExtensionPanels);
       championObserver.observe(wrap,{childList:true,subtree:true});
     }
   }

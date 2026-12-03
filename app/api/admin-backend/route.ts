@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import sharp from 'sharp';
 import { revalidatePath, revalidateTag } from 'next/cache';
+import { clampCrop, clampZoom, type CreditCoverConfig } from '@/lib/credit-covers-shared';
 
 const REPO='hyu276/HyuPremiumSplashArtGallery';
 const OWNER='hyu276';
@@ -19,8 +20,9 @@ type UniverseDef={name:string;skinlines:string[]};
 type TaxonomyRepresentatives={skinlines:Record<string,string>;universes:Record<string,string>};
 type MediaVariant={url:string;width:number;height:number;bytes:number;mimeType:string};
 type ChampionThumbnailChoice={mode:'artwork'|'custom';artworkId?:string;image?:string;thumbnail?:string;variant?:MediaVariant;media?:{original?:MediaVariant};updatedAt?:string};
-type Catalogue={schemaVersion?:number;generatedAt?:string;items:any[];categories:string[];ranks:string[];credits:string[];skinlines?:string[];universes?:UniverseDef[];taxonomyRepresentatives?:Partial<TaxonomyRepresentatives>;ownerOptions?:OwnerOptions;championThumbnails?:Record<string,ChampionThumbnailChoice>;rankBadges?:Record<string,string>};
-type AdminPayload={ownerItems?:any[];categories?:string[];ranks?:string[];credits?:string[];skinlines?:string[];universes?:UniverseDef[];taxonomyRepresentatives?:Partial<TaxonomyRepresentatives>;championThumbnails?:Record<string,ChampionThumbnailChoice>;rankBadges?:Record<string,string>;team?:any[];seo?:any};
+type CreditCoverChoice=CreditCoverConfig;
+type Catalogue={schemaVersion?:number;generatedAt?:string;items:any[];categories:string[];ranks:string[];credits:string[];skinlines?:string[];universes?:UniverseDef[];taxonomyRepresentatives?:Partial<TaxonomyRepresentatives>;ownerOptions?:OwnerOptions;championThumbnails?:Record<string,ChampionThumbnailChoice>;rankBadges?:Record<string,string>;creditCovers?:Record<string,CreditCoverChoice>};
+type AdminPayload={ownerItems?:any[];categories?:string[];ranks?:string[];credits?:string[];skinlines?:string[];universes?:UniverseDef[];taxonomyRepresentatives?:Partial<TaxonomyRepresentatives>;championThumbnails?:Record<string,ChampionThumbnailChoice>;rankBadges?:Record<string,string>;creditCovers?:Record<string,CreditCoverChoice>;team?:any[];seo?:any};
 type CommitResult={sha:string;noop:boolean};
 
 const ADMIN_ORIGIN='https://hyu276.github.io';
@@ -250,6 +252,30 @@ async function atomicCommit(token:string,branch:string,files:Record<string,unkno
 function statusFor(message:string){if(/github_pat_|Token|GitHub 401|GitHub 403|quyền|chủ repository/.test(message))return 401;if(/Payload .* không hợp lệ/.test(message))return 400;if(/404|409|422/.test(message))return 409;if(/tạm thời không phản hồi|GitHub (408|425|429|500|502|503|504)|R2 derivative upload (408|425|429|500|502|503|504)/.test(message))return 503;return 500}
 function logAdminFailure(requestId:string,method:string,message:string){console.error(`[admin-backend:${requestId}] ${method} failed: ${message.slice(0,1000)}`)}
 
+function normalizeCreditCovers(raw:unknown,items:any[],strict:boolean):Record<string,CreditCoverChoice>{
+  const validIds=new Set(items.map(item=>String(item?.id||'').trim()).filter(Boolean));
+  const result:Record<string,CreditCoverChoice>={};
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))return result;
+  for(const [credit,entry] of Object.entries(raw as Record<string,unknown>)){
+    const cleanCredit=String(credit||'').trim();
+    if(!cleanCredit||!entry||typeof entry!=='object'||Array.isArray(entry))continue;
+    const row=entry as Record<string,unknown>;
+    const artworkId=String(row.artworkId||'').trim();
+    if(!artworkId||!validIds.has(artworkId)){
+      if(strict)throw new Error(`Payload creditCovers không hợp lệ. Tác phẩm đại diện cho ${cleanCredit} không tồn tại (${artworkId||'trống'}).`);
+      continue;
+    }
+    result[cleanCredit]={
+      artworkId,
+      cropX:clampCrop(row.cropX,50),
+      cropY:clampCrop(row.cropY,50),
+      zoom:clampZoom(row.zoom,1),
+      updatedAt:row.updatedAt?String(row.updatedAt):new Date().toISOString()
+    };
+  }
+  return result;
+}
+
 export async function GET(request:Request){
   const requestId=randomUUID().slice(0,12);
   try{
@@ -264,11 +290,12 @@ export async function POST(request:Request){
   const requestId=randomUUID().slice(0,12);
   try{
     const token=tokenFrom(request);const admin=await verify(token);const payload=await request.json() as AdminPayload;const branch=dataBranch();
-    const catalogueRequested=payload.ownerItems!==undefined||payload.categories!==undefined||payload.ranks!==undefined||payload.credits!==undefined||payload.skinlines!==undefined||payload.universes!==undefined||payload.taxonomyRepresentatives!==undefined||payload.championThumbnails!==undefined||payload.rankBadges!==undefined;
+    const catalogueRequested=payload.ownerItems!==undefined||payload.categories!==undefined||payload.ranks!==undefined||payload.credits!==undefined||payload.skinlines!==undefined||payload.universes!==undefined||payload.taxonomyRepresentatives!==undefined||payload.championThumbnails!==undefined||payload.rankBadges!==undefined||payload.creditCovers!==undefined;
     const teamRequested=payload.team!==undefined;
     const seoRequested=payload.seo!==undefined;
     if(teamRequested&&!Array.isArray(payload.team))throw new Error('Payload team không hợp lệ.');
     if(payload.championThumbnails!==undefined&&(payload.championThumbnails===null||Array.isArray(payload.championThumbnails)||typeof payload.championThumbnails!=='object'))throw new Error('Payload championThumbnails không hợp lệ.');
+    if(payload.creditCovers!==undefined&&(payload.creditCovers===null||Array.isArray(payload.creditCovers)||typeof payload.creditCovers!=='object'))throw new Error('Payload creditCovers không hợp lệ.');
     if(!catalogueRequested&&!teamRequested&&!seoRequested)throw new Error('Payload admin không hợp lệ.');
 
     const [current,currentTeam,currentSeo,storage]=await Promise.all([readJson<Catalogue>(token,`${DATA_ROOT}/catalogue.json`,branch),readJson<any[]>(token,`${DATA_ROOT}/team.json`,branch),readJson<any>(token,`${DATA_ROOT}/seo.json`,branch),readJson<any>(token,`${DATA_ROOT}/storage.json`,branch)]);
@@ -305,7 +332,8 @@ export async function POST(request:Request){
       const championThumbnails:Record<string,ChampionThumbnailChoice>={};
       for(const category of categories){const choice=requestedChampionThumbnails[category];if(choice)championThumbnails[category]=await enrichChampionThumbnail(category,choice,items,storageBase,token)}
       const rankBadges=normalizeRankBadges(payload.rankBadges!==undefined?payload.rankBadges:current.rankBadges,ranks,storageBase);
-      const catalogue:Catalogue={...current,schemaVersion:4,generatedAt:new Date().toISOString(),items,categories,ranks,credits,skinlines:preferredSkinlines,universes:preferredUniverses,taxonomyRepresentatives:preferredRepresentatives,ownerOptions,championThumbnails,rankBadges};
+      const creditCovers=normalizeCreditCovers(payload.creditCovers!==undefined?payload.creditCovers:current.creditCovers,items,payload.creditCovers!==undefined);
+      const catalogue:Catalogue={...current,schemaVersion:4,generatedAt:new Date().toISOString(),items,categories,ranks,credits,skinlines:preferredSkinlines,universes:preferredUniverses,taxonomyRepresentatives:preferredRepresentatives,ownerOptions,championThumbnails,rankBadges,creditCovers};
       const path=`${DATA_ROOT}/catalogue.json`;files[path]=catalogue;baselines[path]=current;
     }
 
@@ -328,7 +356,7 @@ export async function POST(request:Request){
 
     if(!result.noop){
       const paths=new Set<string>();
-      if(catalogueRequested){revalidateTag('catalogue');for(const path of ['/','/character/','/artworks/','/champions/','/skinlines/','/universes/','/sitemap.xml','/image-sitemap.xml'])paths.add(path)}
+      if(catalogueRequested){revalidateTag('catalogue');for(const path of ['/','/homepage/','/character/','/artworks/','/champions/','/skinlines/','/universes/','/sitemap.xml','/image-sitemap.xml'])paths.add(path)}
       if(teamRequested)paths.add('/about/');
       if(seoRequested)for(const path of ['/','/character/','/artworks/','/about/','/sitemap.xml','/image-sitemap.xml'])paths.add(path);
       for(const path of paths)revalidatePath(path);
