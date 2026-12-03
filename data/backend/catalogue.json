@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-03T16:32:33.145Z",
+  "generatedAt": "2026-12-03T16:32:50.776Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -45337,6 +45337,13 @@
       "cropY": 19,
       "zoom": 1,
       "updatedAt": "2026-12-03T16:31:58.008Z"
+    },
+    "Senere": {
+      "artworkId": "tho-san-rung-xanh",
+      "cropX": 50,
+      "cropY": 18,
+      "zoom": 1,
+      "updatedAt": "2026-12-03T16:32:15.769Z"
     }
   }
 }
