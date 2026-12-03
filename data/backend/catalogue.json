@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-03T16:31:11.301Z",
+  "generatedAt": "2026-12-03T16:31:23.338Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -45288,6 +45288,13 @@
       "cropY": 31.5,
       "zoom": 1,
       "updatedAt": "2026-12-03T16:30:36.887Z"
+    },
+    "Bee": {
+      "artworkId": "huong-bua-an-truc",
+      "cropX": 50,
+      "cropY": 30,
+      "zoom": 1,
+      "updatedAt": "2026-12-03T16:30:48.790Z"
     }
   }
 }
