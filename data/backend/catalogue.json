@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-03T16:31:58.964Z",
+  "generatedAt": "2026-12-03T16:32:07.024Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -45316,6 +45316,13 @@
       "cropY": 7.5,
       "zoom": 1,
       "updatedAt": "2026-12-03T16:31:24.659Z"
+    },
+    "Tom": {
+      "artworkId": "le-hoi-ca-koi",
+      "cropX": 50,
+      "cropY": 32,
+      "zoom": 1,
+      "updatedAt": "2026-12-03T16:31:32.625Z"
     }
   }
 }
