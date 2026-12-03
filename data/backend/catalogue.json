@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-03T16:29:30.843Z",
+  "generatedAt": "2026-12-03T16:29:51.352Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -45253,6 +45253,13 @@
       "cropY": 24.5,
       "zoom": 1,
       "updatedAt": "2026-12-03T16:28:56.129Z"
+    },
+    "Toturo": {
+      "artworkId": "liem-trinh-tang-diem",
+      "cropX": 50,
+      "cropY": 31,
+      "zoom": 1,
+      "updatedAt": "2026-12-03T16:29:16.606Z"
     }
   }
 }
