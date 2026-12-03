@@ -1,13 +1,52 @@
 import type { Metadata } from 'next';
 import CatalogueFreshnessGuard from '@/components/CatalogueFreshnessGuard';
+import CharacterLibraryClient, {
+  type LibraryFilterState,
+  type LibraryViewMode
+} from '@/components/CharacterLibraryClient';
 import GalleryClient from '@/components/GalleryClient';
 import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
-import type { Artwork } from '@/lib/catalogue';
-import { artworkPath, artworkPreview, artworkSocialImage, factualDescription, findArtwork, getCatalogue, siteUrl, slug } from '@/lib/catalogue';
+import type { ArchiveSortOption, Artwork } from '@/lib/catalogue';
+import {
+  artworkPath,
+  artworkPreview,
+  artworkSocialImage,
+  buildFilterFacets,
+  factualDescription,
+  findArtwork,
+  getCatalogue,
+  queryArchiveArtworks,
+  siteUrl,
+  slug
+} from '@/lib/catalogue';
 import { applySeoOverride, getSeoGlobalSettings, getSeoOverride } from '@/lib/seo';
 
 export const revalidate = 300;
-type PageProps = { params: Promise<{ segments?: string[] }> };
+type PageProps = {
+  params: Promise<{ segments?: string[] }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+function firstParam(value: string | string[] | undefined): string {
+  if (Array.isArray(value)) return String(value[0] || '');
+  return String(value || '');
+}
+
+function parseSort(value: string): ArchiveSortOption {
+  if (value === 'rank' || value === 'name') return value;
+  return 'newest';
+}
+
+function hasAnyFilter(filters: LibraryFilterState): boolean {
+  return Boolean(
+    filters.query.trim() ||
+      filters.category !== 'all' ||
+      filters.rank !== 'all' ||
+      filters.credit !== 'all' ||
+      filters.universe !== 'all' ||
+      filters.vietnameseOnly
+  );
+}
 
 function localizedAlternates(url:string){return {canonical:url,languages:{vi:url,'x-default':url}}}
 function seoForArtwork(item:Artwork){
@@ -30,8 +69,32 @@ export async function generateMetadata({params}:PageProps):Promise<Metadata>{
   return applySeoOverride(base,override,global);
 }
 
-export default async function CharacterGalleryPage({params}:PageProps){
-  const {segments=[]}=await params;const catalogue=await getCatalogue();const route=findArtwork(catalogue.items,segments[0],segments[1]);const artwork=route.artwork;const path=routePath(segments,route.category,artwork);const [override,globalSeo]=await Promise.all([getSeoOverride(path),getSeoGlobalSettings()]);const routeItems=route.category?catalogue.items.filter(item=>item.category===route.category):catalogue.items;
+export default async function CharacterGalleryPage({params, searchParams}:PageProps){
+  const {segments=[]}=await params;const catalogue=await getCatalogue();
+  if(segments.length===0){
+    const raw=await searchParams;
+    const facets=buildFilterFacets(catalogue);
+    const initialFilters:LibraryFilterState={
+      query:firstParam(raw.q).trim(),
+      category:firstParam(raw.category).trim()||'all',
+      rank:firstParam(raw.rank).trim()||'all',
+      credit:firstParam(raw.credit).trim()||'all',
+      universe:firstParam(raw.universe).trim()||'all',
+      vietnameseOnly:firstParam(raw.vn)==='1'||firstParam(raw.vn)==='true',
+      sort:parseSort(firstParam(raw.sort).trim())
+    };
+    const viewAll=firstParam(raw.view).trim()==='all';
+    const initialMode:LibraryViewMode=viewAll?'all':hasAnyFilter(initialFilters)?'filtered':'gate';
+    const initialResult=initialMode==='gate'
+      ?{total:facets.totalArtworks,items:[]}
+      :queryArchiveArtworks(catalogue,{...(initialMode==='all'?{sort:initialFilters.sort}:initialFilters),all:true});
+    const [override,globalSeo]=await Promise.all([getSeoOverride('/character/'),getSeoGlobalSettings()]);
+    const itemList={'@context':'https://schema.org','@type':'CollectionPage',name:'HYU PREMIUM - Thư viện Splash Art Game',url:`${siteUrl}/character/`,mainEntity:{'@type':'ItemList',numberOfItems:catalogue.items.length,itemListElement:catalogue.items.map((item,index)=>({'@type':'ListItem',position:index+1,url:`${siteUrl}${artworkPath(item)}`,name:item.name,image:artworkPreview(item,960)}))}};
+    const customSchema=override?.schema_json&&Object.keys(override.schema_json).length?override.schema_json:null;
+    void globalSeo;
+    return <><SiteHeader/><CatalogueFreshnessGuard revision={catalogue.revision}/><main><CharacterLibraryClient initialMode={initialMode} initialItems={initialResult.items} initialTotal={initialResult.total} initialFilters={initialFilters} facets={facets}/></main><SiteFooter/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(itemList).replace(/</g,'\\u003c')}}/>{customSchema?<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(customSchema).replace(/</g,'\\u003c')}}/>:null}</>;
+  }
+  const route=findArtwork(catalogue.items,segments[0],segments[1]);const artwork=route.artwork;const path=routePath(segments,route.category,artwork);const [override,globalSeo]=await Promise.all([getSeoOverride(path),getSeoGlobalSettings()]);const routeItems=route.category?catalogue.items.filter(item=>item.category===route.category):catalogue.items;
   const itemList={'@context':'https://schema.org','@type':'CollectionPage',name:route.category?`${route.category} - Thư viện Splash Art`:'HYU PREMIUM - Thư viện Splash Art Game',url:`${siteUrl}${route.category?`/character/${segments[0]}/`:'/character/'}`,mainEntity:{'@type':'ItemList',numberOfItems:routeItems.length,itemListElement:routeItems.map((item,index)=>({'@type':'ListItem',position:index+1,url:`${siteUrl}${artworkPath(item)}`,name:item.name,image:artworkPreview(item,960)}))}};
   const seo=artwork?seoForArtwork(artwork):null;const pageUrl=artwork?`${siteUrl}${artworkPath(artwork)}`:'';const crawlerImage=artwork?.variants?.['1600'];
   const artworkJsonLd=artwork&&seo?{'@context':'https://schema.org','@graph':[
