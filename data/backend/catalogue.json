@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-03T16:33:30.769Z",
+  "generatedAt": "2026-12-03T17:30:26.551Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -2281,53 +2281,6 @@
           "width": 1600,
           "height": 893,
           "bytes": 106216,
-          "mimeType": "image/webp"
-        }
-      }
-    },
-    {
-      "id": "tu-truc-inh-vien-2",
-      "name": "Tử trúc đình viện",
-      "description": "",
-      "category": "Arthur",
-      "rank": "S+",
-      "rankOrder": 2,
-      "credit": "Kerrie",
-      "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tu-truc-inh-vien-2-bc01862d3a72-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tu-truc-inh-vien-2-bc01862d3a72-1600.webp",
-      "tags": [],
-      "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-03T13:43:52.219Z",
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/tu-truc-inh-vien-2-a5aa642daa60f9b9.jpg",
-        "width": 2560,
-        "height": 1429,
-        "bytes": 319971,
-        "mimeType": "image/jpeg",
-        "sha256": "a5aa642daa60f9b9387b49c4302fa21851f8feab5663c77cdd26b638442e278a"
-      },
-      "variants": {
-        "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tu-truc-inh-vien-2-bc01862d3a72-640.webp",
-          "width": 640,
-          "height": 357,
-          "bytes": 22216,
-          "mimeType": "image/webp"
-        },
-        "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tu-truc-inh-vien-2-bc01862d3a72-960.webp",
-          "width": 960,
-          "height": 536,
-          "bytes": 40706,
-          "mimeType": "image/webp"
-        },
-        "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tu-truc-inh-vien-2-bc01862d3a72-1600.webp",
-          "width": 1600,
-          "height": 893,
-          "bytes": 84208,
           "mimeType": "image/webp"
         }
       }
@@ -17876,6 +17829,53 @@
       }
     },
     {
+      "id": "tu-truc-inh-vien-2",
+      "name": "Tử trúc đình viện",
+      "description": "",
+      "category": "Goverra",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Kerrie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tu-truc-inh-vien-2-bc01862d3a72-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tu-truc-inh-vien-2-bc01862d3a72-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tu-truc-inh-vien-2-bc01862d3a72-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 22216,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tu-truc-inh-vien-2-bc01862d3a72-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 40706,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tu-truc-inh-vien-2-bc01862d3a72-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 84208,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/tu-truc-inh-vien-2-a5aa642daa60f9b9.jpg",
+        "width": 2560,
+        "height": 1429,
+        "bytes": 319971,
+        "mimeType": "image/jpeg",
+        "sha256": "a5aa642daa60f9b9387b49c4302fa21851f8feab5663c77cdd26b638442e278a"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-03T17:30:10.603Z"
+    },
+    {
       "id": "bai-tay-cuoi",
       "name": "Bài tẩy cuối",
       "description": "",
@@ -24129,6 +24129,53 @@
       }
     },
     {
+      "id": "huyet-nguyet-toc-3",
+      "name": "Huyết nguyệt tộc",
+      "description": "",
+      "category": "Liliana",
+      "rank": "S",
+      "rankOrder": 1,
+      "credit": "Sol",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/huyet-nguyet-toc-3-75c198f83f5a-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/huyet-nguyet-toc-3-75c198f83f5a-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/huyet-nguyet-toc-3-75c198f83f5a-640.webp",
+          "width": 640,
+          "height": 358,
+          "bytes": 13414,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/huyet-nguyet-toc-3-75c198f83f5a-960.webp",
+          "width": 960,
+          "height": 537,
+          "bytes": 24888,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/huyet-nguyet-toc-3-75c198f83f5a-1600.webp",
+          "width": 1600,
+          "height": 895,
+          "bytes": 52384,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/huyet-nguyet-toc-3-29d068a6d7712619.jpg",
+        "width": 1888,
+        "height": 1056,
+        "bytes": 208249,
+        "mimeType": "image/jpeg",
+        "sha256": "29d068a6d77126193a4ab19a6255afb3f52fb80a29810128ee4e6f2eb8667be0"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-03T17:30:22.415Z"
+    },
+    {
       "id": "ke-san-moi",
       "name": "Kẻ săn mồi",
       "description": "",
@@ -26449,53 +26496,6 @@
         "bytes": 540655,
         "mimeType": "image/jpeg",
         "sha256": "ef3b45d3f910533fe625b8d49f92915ca40f02d8e67990fbacb100d39589c721"
-      }
-    },
-    {
-      "id": "huyet-nguyet-toc-3",
-      "name": "Huyết nguyệt tộc",
-      "description": "",
-      "category": "Marja",
-      "rank": "S",
-      "rankOrder": 1,
-      "credit": "Sol",
-      "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/huyet-nguyet-toc-3-75c198f83f5a-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/huyet-nguyet-toc-3-75c198f83f5a-1600.webp",
-      "tags": [],
-      "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-01T16:08:05.385Z",
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/huyet-nguyet-toc-3-29d068a6d7712619.jpg",
-        "width": 1888,
-        "height": 1056,
-        "bytes": 208249,
-        "mimeType": "image/jpeg",
-        "sha256": "29d068a6d77126193a4ab19a6255afb3f52fb80a29810128ee4e6f2eb8667be0"
-      },
-      "variants": {
-        "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/huyet-nguyet-toc-3-75c198f83f5a-640.webp",
-          "width": 640,
-          "height": 358,
-          "bytes": 13414,
-          "mimeType": "image/webp"
-        },
-        "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/huyet-nguyet-toc-3-75c198f83f5a-960.webp",
-          "width": 960,
-          "height": 537,
-          "bytes": 24888,
-          "mimeType": "image/webp"
-        },
-        "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/huyet-nguyet-toc-3-75c198f83f5a-1600.webp",
-          "width": 1600,
-          "height": 895,
-          "bytes": 52384,
-          "mimeType": "image/webp"
-        }
       }
     },
     {
