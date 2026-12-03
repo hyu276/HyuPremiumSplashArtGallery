@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-03T16:28:40.345Z",
+  "generatedAt": "2026-12-03T16:29:09.529Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -45239,6 +45239,13 @@
       "cropY": 24.5,
       "zoom": 1,
       "updatedAt": "2026-12-03T16:28:05.439Z"
+    },
+    "Vin": {
+      "artworkId": "nang-ban-mai",
+      "cropX": 50,
+      "cropY": 13,
+      "zoom": 1,
+      "updatedAt": "2026-12-03T16:28:34.519Z"
     }
   }
 }
