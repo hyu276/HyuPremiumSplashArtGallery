@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-03T16:30:39.450Z",
+  "generatedAt": "2026-12-03T16:30:55.954Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -45274,6 +45274,13 @@
       "cropY": 19.5,
       "zoom": 1,
       "updatedAt": "2026-12-03T16:30:05.009Z"
+    },
+    "Hiemaru": {
+      "artworkId": "gau-trang-bong-tuyet",
+      "cropX": 50,
+      "cropY": 13,
+      "zoom": 1,
+      "updatedAt": "2026-12-03T16:30:20.580Z"
     }
   }
 }
