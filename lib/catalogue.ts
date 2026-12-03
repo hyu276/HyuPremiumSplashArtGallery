@@ -1,4 +1,10 @@
 import { publicMediaUrl, toAbsoluteSiteUrl } from '@/lib/media';
+import {
+  clampCrop,
+  clampZoom,
+  type CreditCoverConfig,
+  type CreditCoversMap
+} from '@/lib/credit-covers-shared';
 const CATALOGUE_SOURCE='https://raw.githubusercontent.com/hyu276/HyuPremiumSplashArtGallery/main/data/backend/catalogue.json';
 const CATALOGUE_CACHE_SECONDS=60;
 
@@ -44,6 +50,8 @@ export type ChampionThumbnailChoice = {
   updatedAt?: string;
 };
 
+export type { CreditCoverConfig, CreditCoversMap } from '@/lib/credit-covers-shared';
+
 export type Catalogue = {
   revision: string;
   items: Artwork[];
@@ -52,6 +60,37 @@ export type Catalogue = {
   credits: string[];
   championThumbnails: Record<string, ChampionThumbnailChoice>;
   taxonomyRepresentatives: TaxonomyRepresentatives;
+  creditCovers: CreditCoversMap;
+};
+
+export type ArchiveSortOption = 'newest' | 'rank' | 'name';
+
+export type ArchiveQueryParams = {
+  query?: string;
+  category?: string;
+  rank?: string;
+  credit?: string;
+  universe?: string;
+  vietnameseOnly?: boolean;
+  sort?: ArchiveSortOption;
+  page?: number;
+  limit?: number;
+  all?: boolean;
+};
+
+export type FacetCount = {
+  name: string;
+  count: number;
+};
+
+export type FilterFacetData = {
+  totalArtworks: number;
+  vietnameseCount: number;
+  categories: FacetCount[];
+  topCategories: FacetCount[];
+  ranks: FacetCount[];
+  credits: FacetCount[];
+  universes: FacetCount[];
 };
 
 type BackendCatalogue = {
@@ -64,6 +103,7 @@ type BackendCatalogue = {
   rankBadges?: Record<string, string>;
   championThumbnails?: Record<string, any>;
   taxonomyRepresentatives?: { skinlines?: Record<string,unknown>; universes?: Record<string,unknown> };
+  creditCovers?: Record<string, unknown>;
 };
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://hyupremium.vercel.app').replace(/\/$/, '');
@@ -81,9 +121,11 @@ export function slug(value: string) {
 }
 
 export function absoluteImageUrl(value: string) { return toAbsoluteSiteUrl(value); }
-const alpha = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivity: 'base', numeric: true });
-const uniqueSorted = (values: string[]) => [...new Set(values.filter(Boolean))].sort(alpha);
-const localizeCredit = (value: string) => value.trim().toLowerCase() === 'uncredited' ? 'Chưa có credit' : value;
+export const alphaCompare = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivity: 'base', numeric: true });
+const alpha = alphaCompare;
+export const uniqueSorted = (values: string[]) => [...new Set(values.filter(Boolean))].sort(alpha);
+export const localizeCredit = (value: string) =>
+  value.trim().toLowerCase() === 'uncredited' || !value.trim() ? 'Chưa có credit' : value.trim();
 
 function normalizedVariant(value:any):MediaVariant|undefined{
   if(!value?.url)return undefined;
@@ -134,6 +176,26 @@ function normalizedRankBadges(value:BackendCatalogue['rankBadges']):Record<strin
   return badges;
 }
 
+function normalizedCreditCovers(value: BackendCatalogue['creditCovers']): CreditCoversMap {
+  const result: CreditCoversMap = {};
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return result;
+  for (const [credit, raw] of Object.entries(value)) {
+    const cleanCredit = String(credit || '').trim();
+    if (!cleanCredit || !raw || typeof raw !== 'object' || Array.isArray(raw)) continue;
+    const row = raw as Record<string, unknown>;
+    const artworkId = String(row.artworkId || '').trim();
+    if (!artworkId) continue;
+    result[cleanCredit] = {
+      artworkId,
+      cropX: clampCrop(row.cropX, 50),
+      cropY: clampCrop(row.cropY, 50),
+      zoom: clampZoom(row.zoom, 1),
+      updatedAt: row.updatedAt ? String(row.updatedAt) : undefined
+    };
+  }
+  return result;
+}
+
 function authoritativeCatalogue(source: BackendCatalogue): Catalogue {
   if (source.ready !== true || !Array.isArray(source.items)) {
     throw new Error('GitHub backend catalogue is not ready. Revert the migration or restore data/backend/catalogue.json.');
@@ -173,7 +235,8 @@ function authoritativeCatalogue(source: BackendCatalogue): Catalogue {
     ranks: (source.ranks || []).map(String),
     credits: uniqueSorted((source.credits || []).map(value=>localizeCredit(String(value)))),
     championThumbnails: normalizedChampionThumbnails(source.championThumbnails),
-    taxonomyRepresentatives: normalizedTaxonomyRepresentatives(source.taxonomyRepresentatives)
+    taxonomyRepresentatives: normalizedTaxonomyRepresentatives(source.taxonomyRepresentatives),
+    creditCovers: normalizedCreditCovers(source.creditCovers)
   };
 }
 
@@ -224,3 +287,159 @@ export function findArtwork(items: Artwork[], categorySlug?: string, artworkSlug
 
 export function artworkPath(item: Artwork) { return `/character/${slug(item.category)}/${slug(item.name || item.id)}/`; }
 export function factualDescription(item: Artwork) { return item.description || `${item.name} là splash art của ${item.category} trong thư viện HYU PREMIUM. Hạng skin: ${item.rank}. Credit ảnh: ${item.credit}.`; }
+
+export function normSearchText(value: string): string {
+  return String(value ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+type SearchToken = { text: string; quoted: boolean };
+
+function parseQuery(query: string): SearchToken[] {
+  const parts: SearchToken[] = [];
+  const pattern = /"([^"]+)"|'([^']+)'|(\S+)/g;
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(String(query || '')))) {
+    const quoted = match[1] !== undefined || match[2] !== undefined;
+    const text = normSearchText(match[1] ?? match[2] ?? match[3] ?? '');
+    if (text) parts.push({ text, quoted });
+  }
+  return parts;
+}
+
+function subsequenceMatch(haystack: string, needle: string): boolean {
+  if (needle.length < 4) return false;
+  let cursor = 0;
+  for (const char of needle.replace(/\s/g, '')) {
+    cursor = haystack.indexOf(char, cursor);
+    if (cursor < 0) return false;
+    cursor += 1;
+  }
+  return true;
+}
+
+export function matchesArtworkQuery(item: Artwork, query: string): boolean {
+  const tokens = parseQuery(query);
+  if (!tokens.length) return true;
+  const vietnameseAliases = item.isVietnameseSkin
+    ? ['viet nam', 'vietnam', 'vn', 'skin viet nam', 'skin vietnam']
+    : [];
+  const fields = [
+    item.name,
+    item.description,
+    item.category,
+    item.rank,
+    item.credit,
+    ...item.tags,
+    ...item.universes,
+    ...vietnameseAliases
+  ]
+    .map(normSearchText)
+    .filter(Boolean);
+
+  return tokens.every((token) =>
+    fields.some((field) => field.includes(token.text) || (!token.quoted && subsequenceMatch(field, token.text)))
+  );
+}
+
+function updatedMs(item: Artwork): number {
+  if (!item.updatedAt) return 0;
+  const parsed = Date.parse(item.updatedAt);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+export function queryArchiveArtworks(catalogue: Catalogue, params: ArchiveQueryParams = {}) {
+  const query = String(params.query || '').trim();
+  const category = params.category || 'all';
+  const rank = params.rank || 'all';
+  const credit = params.credit || 'all';
+  const universe = params.universe || 'all';
+  const vietnameseOnly = Boolean(params.vietnameseOnly);
+  const sort = params.sort || 'newest';
+  const page = Math.max(1, Math.floor(Number(params.page) || 1));
+  const limit = Math.min(100, Math.max(1, Math.floor(Number(params.limit) || 35)));
+
+  const filtered = catalogue.items.filter((item) => {
+    if (category !== 'all' && item.category !== category) return false;
+    if (rank !== 'all' && item.rank !== rank) return false;
+    if (credit !== 'all' && item.credit !== credit) return false;
+    if (universe !== 'all' && !item.universes.includes(universe)) return false;
+    if (vietnameseOnly && !item.isVietnameseSkin) return false;
+    if (query && !matchesArtworkQuery(item, query)) return false;
+    return true;
+  });
+
+  if (sort === 'newest') {
+    filtered.sort((a, b) => updatedMs(b) - updatedMs(a) || b.rankOrder - a.rankOrder || alphaCompare(a.name, b.name));
+  } else if (sort === 'rank') {
+    filtered.sort((a, b) => b.rankOrder - a.rankOrder || updatedMs(b) - updatedMs(a) || alphaCompare(a.name, b.name));
+  } else {
+    filtered.sort((a, b) => alphaCompare(a.category, b.category) || alphaCompare(a.name, b.name));
+  }
+
+  const total = filtered.length;
+  if (params.all) {
+    return { total, page: 1, limit: total, hasMore: false, items: filtered };
+  }
+
+  const start = (page - 1) * limit;
+  const items = filtered.slice(start, start + limit);
+  const hasMore = start + items.length < total;
+  return { total, page, limit, hasMore, items };
+}
+
+export function buildFilterFacets(catalogue: Catalogue): FilterFacetData {
+  const categoryCounts = new Map<string, number>();
+  const rankCounts = new Map<string, number>();
+  const rankOrderMap = new Map<string, number>();
+  const creditCounts = new Map<string, number>();
+  const universeCounts = new Map<string, number>();
+  let vietnameseCount = 0;
+
+  for (const item of catalogue.items) {
+    categoryCounts.set(item.category, (categoryCounts.get(item.category) || 0) + 1);
+    rankCounts.set(item.rank, (rankCounts.get(item.rank) || 0) + 1);
+    if (!rankOrderMap.has(item.rank) || item.rankOrder > (rankOrderMap.get(item.rank) || 0)) {
+      rankOrderMap.set(item.rank, item.rankOrder);
+    }
+    creditCounts.set(item.credit, (creditCounts.get(item.credit) || 0) + 1);
+    for (const uni of item.universes) {
+      universeCounts.set(uni, (universeCounts.get(uni) || 0) + 1);
+    }
+    if (item.isVietnameseSkin) vietnameseCount += 1;
+  }
+
+  const categories = [...categoryCounts.entries()]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => alphaCompare(a.name, b.name));
+
+  const topCategories = [...categories]
+    .sort((a, b) => b.count - a.count || alphaCompare(a.name, b.name))
+    .slice(0, 6);
+
+  const ranks = [...rankCounts.entries()]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => (rankOrderMap.get(b.name) || 0) - (rankOrderMap.get(a.name) || 0));
+
+  const credits = [...creditCounts.entries()]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || alphaCompare(a.name, b.name));
+
+  const universes = [...universeCounts.entries()]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || alphaCompare(a.name, b.name));
+
+  return {
+    totalArtworks: catalogue.items.length,
+    vietnameseCount,
+    categories,
+    topCategories,
+    ranks,
+    credits,
+    universes
+  };
+}
