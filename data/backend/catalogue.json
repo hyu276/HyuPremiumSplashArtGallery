@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-03T16:32:20.070Z",
+  "generatedAt": "2026-12-03T16:32:33.145Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -45330,6 +45330,13 @@
       "cropY": 24,
       "zoom": 1,
       "updatedAt": "2026-12-03T16:31:45.046Z"
+    },
+    "Lumina": {
+      "artworkId": "sieu-pham-chan-hoan",
+      "cropX": 50,
+      "cropY": 19,
+      "zoom": 1,
+      "updatedAt": "2026-12-03T16:31:58.008Z"
     }
   }
 }
