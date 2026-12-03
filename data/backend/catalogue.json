@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-03T16:25:26.198Z",
+  "generatedAt": "2026-12-03T16:26:53.454Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -45204,5 +45204,13 @@
     "SSS+ Tối thượng": "https://hyu-premium-media.csquocnguyen.workers.dev/media/rank-badges/sss-toi-thuong-4128fe42-57f5-48c6-aaba-9aec919cbdbd.png",
     "SSS+": "https://hyu-premium-media.csquocnguyen.workers.dev/media/rank-badges/sss-97a90757-ff01-4d7c-8cbc-3e5bb6c49275.png"
   },
-  "creditCovers": {}
+  "creditCovers": {
+    "Hyu": {
+      "artworkId": "phuong-tinh-uyen-ton",
+      "cropX": 50,
+      "cropY": 50,
+      "zoom": 1,
+      "updatedAt": "2026-12-03T16:26:18.358Z"
+    }
+  }
 }
