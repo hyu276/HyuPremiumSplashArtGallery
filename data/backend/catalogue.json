@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-03T13:46:47.140Z",
+  "generatedAt": "2026-12-03T13:49:01.940Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -27075,8 +27075,8 @@
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tinh-thuy-lien-hoa-3-a148f1d04457-1600.webp",
       "tags": [],
       "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-03T13:44:17.181Z",
+      "isVietnameseSkin": true,
+      "updatedAt": "2026-12-03T13:47:03.811Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/tinh-thuy-lien-hoa-3-5fa18a8999a2ca08.jpg",
         "width": 1888,
