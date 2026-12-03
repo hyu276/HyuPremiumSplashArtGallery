@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-03T16:29:09.529Z",
+  "generatedAt": "2026-12-03T16:29:30.843Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -45246,6 +45246,13 @@
       "cropY": 13,
       "zoom": 1,
       "updatedAt": "2026-12-03T16:28:34.519Z"
+    },
+    "Nihilus": {
+      "artworkId": "nang-tien-dua-hau",
+      "cropX": 50,
+      "cropY": 24.5,
+      "zoom": 1,
+      "updatedAt": "2026-12-03T16:28:56.129Z"
     }
   }
 }
