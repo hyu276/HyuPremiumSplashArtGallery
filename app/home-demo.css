@@ -22,7 +22,7 @@
 .filter-gate-clear-input:focus-visible,
 .champions-modal-close:focus-visible,
 .champions-modal-tools input:focus-visible,
-.champion-search-box input:focus-visible,
+.native-filter-select:focus-visible,
 .champion-pill-card:focus-visible,
 .archive-active-chip button:focus-visible,
 .archive-reset-btn:focus-visible {
@@ -33,6 +33,76 @@
 .prism-search-bar input:focus-visible,
 .filter-gate-search input:focus-visible {
   outline: 2px solid transparent;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
+   Smooth Motion & Choreography Primitives
+   ========================================================= */
+@keyframes hyuFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hyuSpotlightInNext {
+  from {
+    opacity: 0.4;
+    transform: translate3d(26px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hyuSpotlightInPrev {
+  from {
+    opacity: 0.4;
+    transform: translate3d(-26px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hyuDropsRefresh {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hyuCounterPop {
+  from {
+    opacity: 0.45;
+    transform: translateY(-4px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 /* =========================================================
@@ -98,6 +168,7 @@
   line-height: 0.9;
   letter-spacing: -0.055em;
   text-transform: uppercase;
+  animation: hyuFadeUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .home-hero-left h1 em {
@@ -126,6 +197,7 @@
   color: #a1a7a0;
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
+  animation: hyuFadeUp 420ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
 }
 
 .hero-inline-stats strong {
@@ -145,6 +217,7 @@
   border: 1px solid rgba(67, 220, 255, 0.24);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  animation: hyuFadeUp 420ms cubic-bezier(0.22, 1, 0.36, 1) 130ms both;
 }
 
 .prism-search-bar:focus-within {
@@ -198,6 +271,16 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+  animation: hyuFadeUp 420ms cubic-bezier(0.22, 1, 0.36, 1) 185ms both;
+}
+
+.prism-chip:active,
+.prism-search-submit:active,
+.chamfer-btn:active,
+.gate-chip:active,
+.gate-btn-primary:active,
+.gate-btn-secondary:active {
+  transform: scale(0.98);
 }
 
 .prism-chip {
@@ -284,7 +367,20 @@
   background: var(--panel);
   box-shadow: 0 26px 64px rgba(0, 0, 0, 0.65);
   cursor: pointer;
-  animation: none;
+  touch-action: pan-y;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease;
+}
+
+.hero-spotlight-card.art-card.expanded.is-swiping {
+  transition: none;
+}
+
+.hero-spotlight-enter-next {
+  animation: hyuSpotlightInNext 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-spotlight-enter-prev {
+  animation: hyuSpotlightInPrev 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-spotlight-card.art-card.expanded .art-image-layer img {
@@ -356,6 +452,14 @@
   gap: 0.45rem;
 }
 
+.spotlight-swipe-hint {
+  display: none;
+  color: #a1a7a0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
 .spotlight-counter {
   color: #cdd3d0;
   font-size: 0.76rem;
@@ -401,6 +505,21 @@
 .spotlight-seg.is-active {
   background: var(--brand);
   box-shadow: 0 0 10px rgba(67, 220, 255, 0.55);
+}
+
+.drops-grid-animate {
+  animation: hyuDropsRefresh 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-motion-root.is-motion-armed [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-motion-root.is-motion-armed [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
 }
 
 /* =========================================================
@@ -1422,6 +1541,119 @@ footer {
   font-size: 0.74rem;
 }
 
+.gate-chip--rank {
+  min-height: 48px;
+  padding: 0.32rem 0.72rem;
+  gap: 0.5rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+  transition: border-color 160ms ease, background 160ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+}
+
+.gate-chip--rank.is-selected {
+  box-shadow: 0 0 16px rgba(67, 220, 255, 0.16);
+}
+
+.rank-filter-badge {
+  display: block;
+  width: auto;
+  height: 34px;
+  max-width: 96px;
+  object-fit: contain;
+  flex: none;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55));
+}
+
+.rank-filter-badge[data-rank-tier='winged'] {
+  height: 28px;
+  max-width: 110px;
+}
+
+.rank-filter-badge--sm {
+  height: 22px;
+  max-width: 74px;
+}
+
+.rank-filter-badge--sm[data-rank-tier='winged'] {
+  height: 18px;
+  max-width: 84px;
+}
+
+.rank-chip-count {
+  min-width: 1.5ch;
+  text-align: right;
+}
+
+.rank-chip-badge-inline {
+  display: block;
+  width: auto;
+  height: 18px;
+  max-width: 66px;
+  object-fit: contain;
+}
+
+.rank-chip-badge-inline[data-rank-tier='winged'] {
+  height: 15px;
+  max-width: 74px;
+}
+
+/* Native Browser Select Controls (Native OS Scrollbar) */
+.native-select-wrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.native-filter-select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 34px 0 12px;
+  border: 1px solid rgba(241, 241, 234, 0.2);
+  background: #0f1211;
+  color: var(--paper);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color-scheme: dark;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.native-filter-select:hover {
+  border-color: rgba(67, 220, 255, 0.58);
+  background: #131817;
+}
+
+.native-filter-select option {
+  background: #111411;
+  color: #f1f1ea;
+}
+
+.native-filter-select--compact {
+  min-height: 34px;
+  min-width: 155px;
+  padding: 0 28px 0 10px;
+  font-size: 0.78rem;
+}
+
+.native-select-chevron {
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  transform: translateY(-56%);
+  color: #a6aca5;
+  font-size: 0.9rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.filter-gate-counter-value {
+  animation: hyuCounterPop 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.filter-gate-inner {
+  animation: hyuFadeUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .filter-gate-controls-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1460,6 +1692,62 @@ footer {
 .archive-filter-deck .gallery-filter-menu {
   scrollbar-width: auto;
   scrollbar-color: auto;
+  color-scheme: dark;
+}
+
+.archive-filter-deck .gallery-filter-field label,
+.archive-filter-deck .gallery-filter-field > span {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #a6aca5;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.archive-filter-deck .gallery-filter-control.is-open {
+  z-index: 95;
+}
+
+.gallery-filter-trigger--rank {
+  min-width: 146px;
+  min-height: 40px;
+}
+
+.gallery-filter-menu--rank {
+  width: 196px;
+  max-height: 290px;
+  background: #111411;
+  border: 1px solid #424842;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+  z-index: 95;
+}
+
+.gallery-filter-control.is-open .gallery-filter-menu--rank {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  background: #111411;
+  z-index: 95;
+  transition:
+    transform 160ms var(--ease-out-expo),
+    visibility 0s;
+}
+
+.gallery-filter-option--rank {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  min-height: 34px;
+}
+
+.rank-option-count {
+  color: #a1a7a0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .gate-champion-combo {
@@ -1630,35 +1918,6 @@ footer {
   justify-content: flex-end;
 }
 
-.gallery-filter-control.is-searchable .gallery-filter-menu {
-  width: 225px;
-  max-height: 290px;
-  padding: 6px;
-}
-
-.champion-search-box {
-  position: sticky;
-  top: 0;
-  background: #111411;
-  padding-bottom: 6px;
-  margin-bottom: 4px;
-  border-bottom: 1px solid rgba(241, 241, 234, 0.12);
-}
-
-.champion-search-box input {
-  width: 100%;
-  height: 32px;
-  padding: 0 8px;
-  border: 1px solid rgba(241, 241, 234, 0.2);
-  background: #090b0a;
-  color: var(--paper);
-  font-size: 0.78rem;
-}
-
-.champion-search-box input:focus {
-  border-color: var(--brand);
-}
-
 .archive-results-bar {
   justify-content: space-between;
   gap: 1rem;
@@ -1800,6 +2059,15 @@ footer {
     gap: 0.65rem;
   }
 
+  .spotlight-nav-btn {
+    display: none;
+  }
+
+  .spotlight-swipe-hint {
+    display: inline-flex;
+    align-items: center;
+  }
+
   .home-section {
     padding: 1.6rem 0;
   }
@@ -1886,6 +2154,19 @@ footer {
     display: none;
   }
 
+  .gate-chip--rank {
+    min-height: 44px;
+    padding: 0.28rem 0.62rem;
+  }
+
+  .rank-filter-badge {
+    height: 30px;
+  }
+
+  .rank-filter-badge[data-rank-tier='winged'] {
+    height: 24px;
+  }
+
   .library-results-header {
     padding: 1rem 4vw;
   }
@@ -1921,7 +2202,26 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .home-hero-left h1,
+  .hero-inline-stats,
+  .prism-search-bar,
+  .prism-quick-links,
+  .hero-spotlight-enter-next,
+  .hero-spotlight-enter-prev,
+  .drops-grid-animate,
+  .filter-gate-counter-value,
+  .filter-gate-inner {
+    animation: none;
+  }
+
+  .home-motion-root.is-motion-armed [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
   .prism-chip,
+  .hero-spotlight-card.art-card.expanded,
   .hero-spotlight-card.art-card.expanded .art-image-layer img,
   .spotlight-seg,
   .chapter-link,
@@ -1939,11 +2239,19 @@ footer {
   .artist-roster-scrim,
   .portal-cta-primary,
   .home-text-link,
-  .gate-btn-primary {
+  .gate-chip--rank,
+  .gate-btn-primary,
+  .native-filter-select {
     transition: none;
   }
 
   .prism-chip:hover,
+  .prism-chip:active,
+  .prism-search-submit:active,
+  .chamfer-btn:active,
+  .gate-chip:active,
+  .gate-btn-primary:active,
+  .gate-btn-secondary:active,
   .hero-spotlight-card.art-card.expanded:hover .art-image-layer img,
   .chapter-link:hover,
   .portal-card:hover,

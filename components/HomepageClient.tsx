@@ -1,8 +1,16 @@
-﻿'use client';
+'use client';
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type TouchEvent
+} from 'react';
 import ArtworkCard from '@/components/ArtworkCard';
 import SkinRankBadge from '@/components/SkinRankBadge';
 import {
@@ -30,6 +38,10 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
   const router = useRouter();
   const [searchDraft, setSearchDraft] = useState('');
   const [spotlightIndex, setSpotlightIndex] = useState(0);
+  const [spotlightDir, setSpotlightDir] = useState<1 | -1>(1);
+  const [swipeOffset, setSwipeOffset] = useState(0);
+  const [isSwiping, setIsSwiping] = useState(false);
+  const [motionArmed, setMotionArmed] = useState(false);
   const [readySpotlightIds, setReadySpotlightIds] = useState<Record<string, boolean>>({});
   const [dropsTab, setDropsTab] = useState<DropsFilterTab>('newest');
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -39,6 +51,11 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
   const [championsModalQuery, setChampionsModalQuery] = useState('');
   const modalSearchRef = useRef<HTMLInputElement>(null);
   const championRailRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const swipeAxisRef = useRef<'x' | 'y' | null>(null);
+  const swipeOffsetRef = useRef(0);
+  const suppressClickUntilRef = useRef(0);
 
   const spotlightList = data.featuredArtworks;
   const activeSpotlight = spotlightList[spotlightIndex] || spotlightList[0];
@@ -79,6 +96,38 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [championsModalOpen]);
 
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    const nodes = Array.from(root.querySelectorAll<HTMLElement>('[data-reveal]'));
+    if (!nodes.length) return;
+
+    setMotionArmed(true);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -36px 0px', threshold: 0.05 }
+    );
+    for (const node of nodes) {
+      const rect = node.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92) {
+        node.classList.add('is-revealed');
+      } else {
+        observer.observe(node);
+      }
+    }
+    return () => observer.disconnect();
+  }, []);
+
   const handleHeroSearch = (event: React.FormEvent) => {
     event.preventDefault();
     const q = searchDraft.trim();
@@ -87,7 +136,55 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
 
   const stepSpotlight = (delta: number) => {
     if (!spotlightList.length) return;
+    setSpotlightDir(delta >= 0 ? 1 : -1);
     setSpotlightIndex((current) => (current + delta + spotlightList.length) % spotlightList.length);
+  };
+
+  const selectSpotlight = (index: number) => {
+    setSpotlightDir(index >= spotlightIndex ? 1 : -1);
+    setSpotlightIndex(index);
+  };
+
+  const handleSpotlightTouchStart = (event: TouchEvent<HTMLAnchorElement>) => {
+    const touch = event.touches[0];
+    if (!touch) return;
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+    swipeAxisRef.current = null;
+    swipeOffsetRef.current = 0;
+    setSwipeOffset(0);
+    setIsSwiping(false);
+  };
+
+  const handleSpotlightTouchMove = (event: TouchEvent<HTMLAnchorElement>) => {
+    const start = touchStartRef.current;
+    const touch = event.touches[0];
+    if (!start || !touch) return;
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (swipeAxisRef.current === null) {
+      if (Math.hypot(dx, dy) < 8) return;
+      swipeAxisRef.current = Math.abs(dx) > Math.abs(dy) * 1.15 ? 'x' : 'y';
+      if (swipeAxisRef.current === 'x') setIsSwiping(true);
+    }
+    if (swipeAxisRef.current === 'x') {
+      const clamped = Math.max(-120, Math.min(120, Math.round(dx * 0.65)));
+      swipeOffsetRef.current = clamped;
+      setSwipeOffset(clamped);
+    }
+  };
+
+  const handleSpotlightTouchEnd = () => {
+    const axis = swipeAxisRef.current;
+    const offset = swipeOffsetRef.current;
+    touchStartRef.current = null;
+    swipeAxisRef.current = null;
+    swipeOffsetRef.current = 0;
+    setSwipeOffset(0);
+    setIsSwiping(false);
+    if (axis === 'x' && Math.abs(offset) >= 44) {
+      suppressClickUntilRef.current = Date.now() + 350;
+      stepSpotlight(offset < 0 ? 1 : -1);
+    }
   };
 
   const scrollChampionRail = (direction: -1 | 1) => {
@@ -101,7 +198,7 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
   const rosterArtists = data.artists.slice(3);
 
   return (
-    <>
+    <div ref={rootRef} className={motionArmed ? 'home-motion-root is-motion-armed' : 'home-motion-root'}>
       {/* =========================================================
           1. HERO + EXHIBITION SPOTLIGHT STAGE
           ========================================================= */}
@@ -177,9 +274,21 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
 
               <Link
                 key={activeSpotlight.id}
-                className="art-card expanded hero-spotlight-card"
+                className={`art-card expanded hero-spotlight-card ${
+                  spotlightDir >= 0 ? 'hero-spotlight-enter-next' : 'hero-spotlight-enter-prev'
+                }${isSwiping ? ' is-swiping' : ''}`}
                 href={`/character/?category=${encodeURIComponent(activeSpotlight.category)}`}
                 aria-label={`Xem bộ sưu tập ${activeSpotlight.category}: ${activeSpotlight.name}`}
+                style={
+                  swipeOffset ? ({ transform: `translate3d(${swipeOffset}px, 0, 0)` } as CSSProperties) : undefined
+                }
+                onTouchStart={handleSpotlightTouchStart}
+                onTouchMove={handleSpotlightTouchMove}
+                onTouchEnd={handleSpotlightTouchEnd}
+                onTouchCancel={handleSpotlightTouchEnd}
+                onClick={(event) => {
+                  if (Date.now() < suppressClickUntilRef.current) event.preventDefault();
+                }}
               >
                 <span className="art-image-layer">
                   <img
@@ -239,18 +348,19 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
                       aria-selected={index === spotlightIndex}
                       aria-label={`Tiêu điểm ${index + 1}: ${item.name}`}
                       className={`spotlight-seg${index === spotlightIndex ? ' is-active' : ''}`}
-                      onClick={() => setSpotlightIndex(index)}
+                      onClick={() => selectSpotlight(index)}
                     />
                   ))}
                 </div>
                 <div className="spotlight-bar-controls">
+                  <span className="spotlight-swipe-hint">Vuốt để chuyển</span>
                   <span className="spotlight-counter">
                     {String(spotlightIndex + 1).padStart(2, '0')} /{' '}
                     {String(spotlightList.length).padStart(2, '0')}
                   </span>
                   <button
                     type="button"
-                    className="chamfer-btn"
+                    className="chamfer-btn spotlight-nav-btn"
                     aria-label="Tác phẩm nổi bật trước"
                     onClick={() => stepSpotlight(-1)}
                   >
@@ -258,7 +368,7 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
                   </button>
                   <button
                     type="button"
-                    className="chamfer-btn"
+                    className="chamfer-btn spotlight-nav-btn"
                     aria-label="Tác phẩm nổi bật tiếp theo"
                     onClick={() => stepSpotlight(1)}
                   >
@@ -274,7 +384,7 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
       {/* =========================================================
           2. MỚI CẬP NHẬT GẦN ĐÂY (3 Filters + Exact ArtworkCard)
           ========================================================= */}
-      <section className="home-section" id="weekly-drops-section">
+      <section className="home-section" id="weekly-drops-section" data-reveal="">
         <div className="chapter-head">
           <div className="chapter-title-wrap">
             <span className="chapter-pulse" aria-hidden="true"></span>
@@ -320,7 +430,7 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
           </div>
         </div>
 
-        <div className="gallery-grid">
+        <div key={dropsTab} className="gallery-grid drops-grid-animate">
           {dropsItems.map((item, index) => (
             <ArtworkCard
               key={`${dropsTab}-${item.id}`}
@@ -338,7 +448,7 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
       {/* =========================================================
           3. DÒNG TRANG PHỤC (Dark 3+4 Holographic Portal Grid)
           ========================================================= */}
-      <section className="home-section" id="universes-section">
+      <section className="home-section" id="universes-section" data-reveal="">
         <div className="chapter-head">
           <div className="chapter-title-wrap">
             <span className="chapter-pulse" aria-hidden="true"></span>
@@ -380,7 +490,7 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
       {/* =========================================================
           4. TƯỚNG NỔI BẬT (Dark Cinematic Character Rail)
           ========================================================= */}
-      <section className="home-section" id="champions-section">
+      <section className="home-section" id="champions-section" data-reveal="">
         <div className="chapter-head">
           <div className="chapter-title-wrap">
             <span className="chapter-pulse" aria-hidden="true"></span>
@@ -452,7 +562,7 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
       {/* =========================================================
           5. ĐỘI NGŨ SÁNG TẠO
           ========================================================= */}
-      <section className="home-section" id="artists-section">
+      <section className="home-section" id="artists-section" data-reveal="">
         <div className="chapter-head">
           <div className="chapter-title-wrap">
             <span className="chapter-pulse" aria-hidden="true"></span>
@@ -528,7 +638,7 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
       {/* =========================================================
           CLOSING ARCHITECTURAL PORTAL BAND
           ========================================================= */}
-      <section className="portal-closing-band" aria-label="Khám phá toàn bộ thư viện">
+      <section className="portal-closing-band" aria-label="Khám phá toàn bộ thư viện" data-reveal="">
         <div className="portal-closing-copy">
           <h2>Tra cứu toàn bộ {data.stats.totalArtworks} tác phẩm trong thư viện</h2>
           <p>
@@ -601,6 +711,6 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
           </div>
         </div>
       ) : null}
-    </>
+    </div>
   );
 }
