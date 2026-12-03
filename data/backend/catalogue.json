@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-02T05:51:37.718Z",
+  "generatedAt": "2026-12-03T11:15:32.142Z",
   "items": [
     {
       "id": "quet-sach",
@@ -21443,6 +21443,53 @@
       }
     },
     {
+      "id": "giac-mo-keo-ngot-2",
+      "name": "Giấc mơ kẹo ngọt",
+      "description": "",
+      "category": "Krixi",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Nhie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giac-mo-keo-ngot-2-52600d5fb961-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giac-mo-keo-ngot-2-52600d5fb961-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-03T11:14:28.314Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/giac-mo-keo-ngot-2-89fcea0183663578.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 520685,
+        "mimeType": "image/jpeg",
+        "sha256": "89fcea01836635783ab31bc678426d346d68a1650773ebe4a40d1648f2813d30"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giac-mo-keo-ngot-2-52600d5fb961-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 26926,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giac-mo-keo-ngot-2-52600d5fb961-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 47302,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giac-mo-keo-ngot-2-52600d5fb961-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 90902,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
       "id": "huyet-hoa-mong-anh",
       "name": "Huyết hoa mộng ảnh",
       "description": "",
@@ -39554,6 +39601,147 @@
       }
     },
     {
+      "id": "xu-so-than-tien-3",
+      "name": "Xứ sở thần tiên",
+      "description": "",
+      "category": "Yan",
+      "rank": "SS",
+      "rankOrder": 3,
+      "credit": "Nhie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/xu-so-than-tien-3-2a956534eea2-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/xu-so-than-tien-3-2a956534eea2-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-03T11:13:27.460Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/xu-so-than-tien-3-d7707c3016178807.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 632592,
+        "mimeType": "image/jpeg",
+        "sha256": "d7707c3016178807ae2de3c1744744416f9564440d31c7eb005bd4150374a5b6"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/xu-so-than-tien-3-2a956534eea2-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 29598,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/xu-so-than-tien-3-2a956534eea2-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 52888,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/xu-so-than-tien-3-2a956534eea2-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 108434,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
+      "id": "xu-so-than-tien-2027",
+      "name": "Xứ sở thần tiên: 2027",
+      "description": "",
+      "category": "Yan",
+      "rank": "SS",
+      "rankOrder": 3,
+      "credit": "Nhie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/xu-so-than-tien-2027-6ee37590c619-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/xu-so-than-tien-2027-6ee37590c619-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-03T11:13:39.537Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/xu-so-than-tien-2027-0289d92286ed9e56.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 2463829,
+        "mimeType": "image/jpeg",
+        "sha256": "0289d92286ed9e56c6ad8940207203ae04075b7d51f9ad74482599c5b781784d"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/xu-so-than-tien-2027-6ee37590c619-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 31280,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/xu-so-than-tien-2027-6ee37590c619-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 55898,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/xu-so-than-tien-2027-6ee37590c619-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 111470,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
+      "id": "xu-so-than-tien-2027-hang-hieu",
+      "name": "Xứ sở thần tiên: Hàng hiệu",
+      "description": "",
+      "category": "Yan",
+      "rank": "SS",
+      "rankOrder": 3,
+      "credit": "Nhie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/xu-so-than-tien-2027-hang-hieu-b166810e875d-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/xu-so-than-tien-2027-hang-hieu-b166810e875d-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-03T11:14:05.391Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/xu-so-than-tien-2027-hang-hieu-b8560e1d28f03fc4.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 751745,
+        "mimeType": "image/jpeg",
+        "sha256": "b8560e1d28f03fc4901ddc35215ab511124f958ed8ddc02e9c60855df80ff585"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/xu-so-than-tien-2027-hang-hieu-b166810e875d-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 37922,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/xu-so-than-tien-2027-hang-hieu-b166810e875d-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 69706,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/xu-so-than-tien-2027-hang-hieu-b166810e875d-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 142640,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
       "id": "ionverse-2",
       "name": "Ionverse",
       "description": "",
@@ -42240,5 +42428,6 @@
     "SSS": "https://hyu-premium-media.csquocnguyen.workers.dev/media/rank-badges/sss-796ede2d-3cd7-4bcb-9297-b64faa7c5ae2.png",
     "SSS+ Tối thượng": "https://hyu-premium-media.csquocnguyen.workers.dev/media/rank-badges/sss-toi-thuong-4128fe42-57f5-48c6-aaba-9aec919cbdbd.png",
     "SSS+": "https://hyu-premium-media.csquocnguyen.workers.dev/media/rank-badges/sss-97a90757-ff01-4d7c-8cbc-3e5bb6c49275.png"
-  }
+  },
+  "creditCovers": {}
 }
