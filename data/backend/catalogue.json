@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-03T16:30:55.954Z",
+  "generatedAt": "2026-12-03T16:31:11.301Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -45281,6 +45281,13 @@
       "cropY": 13,
       "zoom": 1,
       "updatedAt": "2026-12-03T16:30:20.580Z"
+    },
+    "Hika": {
+      "artworkId": "ma-ong-pha-hieu",
+      "cropX": 50,
+      "cropY": 31.5,
+      "zoom": 1,
+      "updatedAt": "2026-12-03T16:30:36.887Z"
     }
   }
 }
