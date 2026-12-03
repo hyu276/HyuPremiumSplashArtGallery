@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-03T16:31:49.396Z",
+  "generatedAt": "2026-12-03T16:31:58.964Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -45309,6 +45309,13 @@
       "cropY": 8.5,
       "zoom": 1,
       "updatedAt": "2026-12-03T16:31:13.221Z"
+    },
+    "Hie Lee": {
+      "artworkId": "lang-chai-vung-tau",
+      "cropX": 50,
+      "cropY": 7.5,
+      "zoom": 1,
+      "updatedAt": "2026-12-03T16:31:24.659Z"
     }
   }
 }
