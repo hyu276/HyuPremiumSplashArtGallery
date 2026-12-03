@@ -3,6 +3,9 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
+const SCOPED_ROOTS = '#catalog, #weekly-drops-section';
+const SCOPED_TITLES = '#catalog .card-copy strong, #weekly-drops-section .card-copy strong';
+
 function setTitleSize(title: HTMLElement, px: number) {
   const rounded = Math.max(7, Math.round(px * 10) / 10);
   title.style.fontSize = `${rounded}px`;
@@ -28,18 +31,17 @@ function fitArtworkTitle(title: HTMLElement) {
   title.style.overflow = 'visible';
   title.style.textOverflow = 'clip';
 
-  const rawAvailable = Math.floor(copy.clientWidth);
-  if (rawAvailable <= 0) return;
-  const available = Math.max(1, rawAvailable - 2);
+  const available = Math.floor(copy.clientWidth);
+  if (available <= 0) return;
 
   const maxSize = parseFloat(getComputedStyle(title).fontSize) || 24;
   const minSize = Math.min(maxSize, card.classList.contains('expanded') ? 24 : 11);
 
   setTitleSize(title, maxSize);
-  if (title.scrollWidth <= available) return;
+  if (title.scrollWidth <= available + 1) return;
 
   setTitleSize(title, minSize);
-  if (title.scrollWidth > available) {
+  if (title.scrollWidth > available + 1) {
     const ratio = available / title.scrollWidth;
     setTitleSize(title, minSize * ratio * 0.985);
     return;
@@ -50,14 +52,23 @@ function fitArtworkTitle(title: HTMLElement) {
   for (let i = 0; i < 9; i += 1) {
     const mid = (low + high) / 2;
     setTitleSize(title, mid);
-    if (title.scrollWidth <= available) low = mid;
+    if (title.scrollWidth <= available + 1) low = mid;
     else high = mid;
   }
   setTitleSize(title, low - 0.15);
 }
 
 function fitArtworkTitles(root: ParentNode = document) {
-  root.querySelectorAll<HTMLElement>('.card-copy strong').forEach(fitArtworkTitle);
+  if (root instanceof HTMLElement && root.matches('.art-card')) {
+    if (!root.closest(SCOPED_ROOTS)) return;
+    root.querySelectorAll<HTMLElement>('.card-copy strong').forEach(fitArtworkTitle);
+    return;
+  }
+  if (root instanceof HTMLElement && root.matches(SCOPED_ROOTS)) {
+    root.querySelectorAll<HTMLElement>('.card-copy strong').forEach(fitArtworkTitle);
+    return;
+  }
+  root.querySelectorAll<HTMLElement>(SCOPED_TITLES).forEach(fitArtworkTitle);
 }
 
 export default function ArtworkTitleFitter() {
@@ -66,8 +77,7 @@ export default function ArtworkTitleFitter() {
   useEffect(() => {
     let frame = 0;
     let observer: MutationObserver | null = null;
-    let resizeObserver: ResizeObserver | null = null;
-    let rootNode: HTMLElement | null = null;
+    let containers: HTMLElement[] = [];
     let cancelled = false;
 
     const schedule = (root: ParentNode = document) => {
@@ -77,37 +87,35 @@ export default function ArtworkTitleFitter() {
       });
     };
 
-    const onResize = () => schedule(rootNode || document);
-    const onFontsDone = () => schedule(rootNode || document);
+    const onResize = () => schedule(document);
+    const onFontsDone = () => schedule(document);
     const onTransitionEnd = (event: TransitionEvent) => {
       const target = event.target;
       if (!(target instanceof HTMLElement) || !target.matches('.card-copy')) return;
       if (event.propertyName !== 'left' && event.propertyName !== 'right') return;
-      schedule((target.closest('.art-card') as HTMLElement | null) || rootNode || document);
+      schedule((target.closest('.art-card') as HTMLElement | null) || document);
     };
 
     const attach = () => {
       if (cancelled) return;
-      rootNode = document.body;
-      if (!rootNode) {
+      containers = Array.from(document.querySelectorAll<HTMLElement>(SCOPED_ROOTS));
+      if (!containers.length) {
         frame = requestAnimationFrame(attach);
         return;
       }
 
-      schedule(rootNode);
-      observer = new MutationObserver(() => schedule(rootNode || document));
-      observer.observe(rootNode, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ['class']
+      schedule(document);
+      observer = new MutationObserver(() => schedule(document));
+      containers.forEach((container) => {
+        observer?.observe(container, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ['class']
+        });
+        container.addEventListener('transitionend', onTransitionEnd);
       });
-      if (typeof ResizeObserver !== 'undefined') {
-        resizeObserver = new ResizeObserver(() => schedule(rootNode || document));
-        resizeObserver.observe(rootNode);
-      }
       window.addEventListener('resize', onResize, { passive: true });
-      rootNode.addEventListener('transitionend', onTransitionEnd);
 
       if (document.fonts?.ready) {
         document.fonts.ready.then(onFontsDone);
@@ -120,9 +128,8 @@ export default function ArtworkTitleFitter() {
       cancelled = true;
       cancelAnimationFrame(frame);
       observer?.disconnect();
-      resizeObserver?.disconnect();
       window.removeEventListener('resize', onResize);
-      rootNode?.removeEventListener('transitionend', onTransitionEnd);
+      containers.forEach((container) => container.removeEventListener('transitionend', onTransitionEnd));
       document.fonts?.removeEventListener?.('loadingdone', onFontsDone);
     };
   }, [pathname]);
