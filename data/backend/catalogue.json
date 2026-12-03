@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-03T16:31:23.338Z",
+  "generatedAt": "2026-12-03T16:31:33.530Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -45295,6 +45295,13 @@
       "cropY": 30,
       "zoom": 1,
       "updatedAt": "2026-12-03T16:30:48.790Z"
+    },
+    "Magnus": {
+      "artworkId": "chinh-phat-vu-tru",
+      "cropX": 50,
+      "cropY": 8,
+      "zoom": 1,
+      "updatedAt": "2026-12-03T16:30:59.097Z"
     }
   }
 }
