@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-03T16:27:07.815Z",
+  "generatedAt": "2026-12-03T16:27:44.847Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -45218,6 +45218,13 @@
       "cropY": 50,
       "zoom": 1,
       "updatedAt": "2026-12-03T16:26:32.542Z"
+    },
+    "Sol": {
+      "artworkId": "tho-may-man",
+      "cropX": 50,
+      "cropY": 50,
+      "zoom": 1,
+      "updatedAt": "2026-12-03T16:27:09.543Z"
     }
   }
 }
