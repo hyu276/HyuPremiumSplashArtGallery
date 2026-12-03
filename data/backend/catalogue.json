@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-03T16:28:30.097Z",
+  "generatedAt": "2026-12-03T16:28:40.345Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -45232,6 +45232,13 @@
       "cropY": 13.5,
       "zoom": 1,
       "updatedAt": "2026-12-03T16:27:55.058Z"
+    },
+    "Nhie": {
+      "artworkId": "tiec-banh-tra-chieu",
+      "cropX": 50,
+      "cropY": 24.5,
+      "zoom": 1,
+      "updatedAt": "2026-12-03T16:28:05.439Z"
     }
   }
 }
