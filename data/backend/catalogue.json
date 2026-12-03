@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-03T16:30:19.059Z",
+  "generatedAt": "2026-12-03T16:30:39.450Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -45267,6 +45267,13 @@
       "cropY": 7.5,
       "zoom": 1,
       "updatedAt": "2026-12-03T16:29:42.993Z"
+    },
+    "Raphena": {
+      "artworkId": "nguyet-ao-giai-nhan",
+      "cropX": 50,
+      "cropY": 19.5,
+      "zoom": 1,
+      "updatedAt": "2026-12-03T16:30:05.009Z"
     }
   }
 }
