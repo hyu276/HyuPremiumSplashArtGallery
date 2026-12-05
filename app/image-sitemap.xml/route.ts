@@ -33,7 +33,7 @@ export async function GET() {
       const highlighted = sortChampionItemsByHighlight(champItems);
       const imageTags = highlighted
         .map((item) => {
-          const image = artworkPreview(item, 1600);
+          const image=artworkPreview(item,1600);
           const title = `${category} Fanart - ${item.name} (${item.rank})`;
           const caption = `Tranh vẽ ${category} ${item.name} fanart, splash art và skin sáng tạo fanmade Liên Quân Mobile`;
           return `<image:image><image:loc>${xml(image)}</image:loc><image:title>${xml(title)}</image:title><image:caption>${xml(caption)}</image:caption></image:image>`;
@@ -49,7 +49,7 @@ export async function GET() {
       const override = map.get(path);
       if (override?.include_in_sitemap === false) return '';
       const loc = override?.canonical_url || `${siteUrl}${path}`;
-      const image = artworkPreview(item, 1600);
+      const image=artworkPreview(item,1600);
       const title = override?.title || `${item.category} ${item.name} Fanart`;
       const caption =
         override?.image_alt ||
