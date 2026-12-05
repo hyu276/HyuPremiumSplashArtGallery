@@ -143,6 +143,8 @@ export type ArtworkCardProps = {
   index: number;
   expanded: boolean;
   pending: boolean;
+  showSkinlineTag?: boolean;
+  expandedUrl?: string;
   onToggle: (item: Artwork) => void;
   onOriginalReady: (itemId: string) => void;
 };
@@ -152,6 +154,8 @@ const ArtworkCard = memo(function ArtworkCard({
   index,
   expanded,
   pending,
+  showSkinlineTag = false,
+  expandedUrl,
   onToggle,
   onOriginalReady
 }: ArtworkCardProps) {
@@ -159,7 +163,8 @@ const ArtworkCard = memo(function ArtworkCard({
   const [previewHold, setPreviewHold] = useState<PreviewHold | null>(null);
   const imageAlt = `${item.name} - ${item.category}, splash art game, hạng skin ${item.rank}`;
   const motionStyle = { '--art-motion-delay': `${Math.min(index, 12) * 18}ms` } as CSSProperties;
-  const expandedSrc = artworkExpandedUrl(item);
+  const expandedSrc = expandedUrl || artworkExpandedUrl(item);
+  const primarySkinline = showSkinlineTag ? item.skinlines?.[0] || '' : '';
   const previewSrc = artworkPreview(item, 960);
   const previewSrcSet = artworkSrcSet(item);
   const previewSizes = '(max-width: 760px) 50vw, (max-width: 1200px) 50vw, 33vw';
@@ -223,6 +228,14 @@ const ArtworkCard = memo(function ArtworkCard({
               <span className="card-credit" title={`Credit: ${item.credit}`}>
                 CREDIT: {formatArtworkMetadata(item.credit)}
               </span>
+              {primarySkinline ? (
+                <>
+                  <span className="card-meta-divider" aria-hidden="true">
+                    |
+                  </span>
+                  <span className="card-skinline-tag is-expanded">{primarySkinline}</span>
+                </>
+              ) : null}
             </span>
             <strong className="card-title" data-title-fit={titleFitBucket(item.name)}>
               {item.name}
@@ -231,7 +244,14 @@ const ArtworkCard = memo(function ArtworkCard({
           </>
         ) : (
           <>
-            <span className="card-meta">{item.category}</span>
+            {primarySkinline ? (
+              <span className="card-meta-row">
+                <span className="card-meta">{item.category}</span>
+                <span className="card-skinline-tag">{primarySkinline}</span>
+              </span>
+            ) : (
+              <span className="card-meta">{item.category}</span>
+            )}
             <strong className="card-title" data-title-fit={titleFitBucket(item.name)}>
               {item.name}
             </strong>
