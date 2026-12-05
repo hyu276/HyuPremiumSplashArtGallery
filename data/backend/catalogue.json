@@ -489,7 +489,7 @@
       "tags": [],
       "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-10-24T17:05:19.516Z",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/tiec-banh-keo-6443ba1b98c5959e.jpg",
         "width": 2752,
@@ -1624,9 +1624,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/sieu-pham-girl-pho-4-4d6d34a1f61a-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/sieu-pham-girl-pho-4-4d6d34a1f61a-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-09-05T06:23:51.869Z",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/sieu-pham-girl-pho-4-4d6d34a1f61a-640.webp",
@@ -1963,9 +1963,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/moc-long-chi-hoa-8a2f470ed084-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/moc-long-chi-hoa-8a2f470ed084-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-10-10T18:56:29.313Z",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/moc-long-chi-hoa-d1a08aadfd95e2e4.jpg",
         "width": 2752,
@@ -2672,9 +2672,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/suoi-nuoc-nong-2-824b93c055c8-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/suoi-nuoc-nong-2-824b93c055c8-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-09-16T04:57:53.694Z",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/suoi-nuoc-nong-2-824b93c055c8-640.webp",
@@ -3146,9 +3146,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/linh-mieu-thoi-ai-moi-fab0da794960-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/linh-mieu-thoi-ai-moi-fab0da794960-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-09-19T11:05:20.649Z",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/linh-mieu-thoi-ai-moi-fab0da794960-640.webp",
@@ -4525,9 +4525,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/iep-vu-linh-ho-be96342c7d77-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/iep-vu-linh-ho-be96342c7d77-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-09-08T12:51:18.118Z",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/iep-vu-linh-ho-be96342c7d77-640.webp",
@@ -5612,9 +5612,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/sieu-pham-girl-pho-5-5583e22a1873-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/sieu-pham-girl-pho-5-5583e22a1873-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-09-05T06:23:58.867Z",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/sieu-pham-girl-pho-5-5583e22a1873-640.webp",
@@ -9854,9 +9854,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ech-xanh-vui-ve-7d0850d29db0-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ech-xanh-vui-ve-7d0850d29db0-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-09-06T13:55:28.608Z",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ech-xanh-vui-ve-7d0850d29db0-640.webp",
@@ -9901,9 +9901,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bonnibel-e58b81f72050-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bonnibel-e58b81f72050-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-09-10T14:03:44.109Z",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bonnibel-e58b81f72050-640.webp",
@@ -11843,9 +11843,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/boi-uoc-3-54c0b5e968ef-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/boi-uoc-3-54c0b5e968ef-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-09-12T11:25:14.066Z",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/boi-uoc-3-54c0b5e968ef-640.webp",
@@ -13593,9 +13593,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/su-thanh-hoa-524a246417d7-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/su-thanh-hoa-524a246417d7-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-10-05T10:52:40.440Z",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/su-thanh-hoa-fc73fe39e466a492.jpg",
         "width": 2752,
@@ -14968,9 +14968,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/am-duong-su-2-ab76f30ff080-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/am-duong-su-2-ab76f30ff080-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-10-11T05:34:37.064Z",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/am-duong-su-2-c05db6dc80eab85e.jpg",
         "width": 2752,
@@ -15303,9 +15303,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/luu-quang-uoc-vu-8de19664ffe4-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/luu-quang-uoc-vu-8de19664ffe4-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-10-08T15:38:18.046Z",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/luu-quang-uoc-vu-404a1c44def80986.jpg",
         "width": 2752,
@@ -19883,9 +19883,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/am-duong-su-ecd505dc9590-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/am-duong-su-ecd505dc9590-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-10-11T05:34:22.594Z",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/am-duong-su-c05db6dc80eab85e.jpg",
         "width": 2752,
@@ -21721,9 +21721,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/van-co-inh-oat-aa041c60804f-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/van-co-inh-oat-aa041c60804f-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-09-12T14:19:58.622Z",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/van-co-inh-oat-aa041c60804f-640.webp",
@@ -23882,9 +23882,9 @@
         "sha256": "404a1c44def80986b2166651698ee6f30f409c97041cc124d5b795bc7b1da7a3"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-10-09T12:57:02.017Z"
+      "updatedAt": "2026-12-05T13:01:06.218Z"
     },
     {
       "id": "hoa-mong-tien-chu",
@@ -24371,9 +24371,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mi-tu-chi-nguyen-1351052954ca-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mi-tu-chi-nguyen-1351052954ca-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-09-12T16:28:41.954Z",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mi-tu-chi-nguyen-1351052954ca-640.webp",
@@ -24544,9 +24544,9 @@
         "sha256": "d910ee5a3e865815bae4d064fddb242b6459d84d7648e43e8e7fbd65de602f80"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-10-10T06:55:17.034Z"
+      "updatedAt": "2026-12-05T13:01:06.218Z"
     },
     {
       "id": "soai-ca-say-hi-3",
@@ -26595,9 +26595,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/than-ong-lap-phuong-0227a7a46726-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/than-ong-lap-phuong-0227a7a46726-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-09-16T14:53:22.813Z",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/than-ong-lap-phuong-0227a7a46726-640.webp",
@@ -26789,7 +26789,7 @@
       "tags": [],
       "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-09-04T08:56:17.389Z",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/sieu-viet-7-b48a083a2b6d-640.webp",
@@ -32177,9 +32177,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tu-nguyet-linh-ho-3dd7c5d551ec-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tu-nguyet-linh-ho-3dd7c5d551ec-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-10-05T11:42:30.171Z",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/tu-nguyet-linh-ho-d0d80ae5df12bdba.jpg",
         "width": 2752,
@@ -37155,9 +37155,9 @@
         }
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-09-19T06:54:42.862Z",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "universes": [],
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/huyet-co-nguyet-tien-389354ce1888d837.jpg",
@@ -38990,13 +38990,13 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/huyen-xa-than-quan-d417eb360061-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/huyen-xa-than-quan-d417eb360061-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "category": "Tulen",
       "rank": "SS",
       "rankOrder": 3,
       "credit": "Nhie",
       "isVietnameseSkin": false,
-      "updatedAt": "2026-08-25T16:22:24.138711+00:00",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/huyen-xa-than-quan-d417eb360061-640.webp",
@@ -41553,9 +41553,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ac-nhiem-tu-quang-3f4d1a559848-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ac-nhiem-tu-quang-3f4d1a559848-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-09-22T12:50:03.657Z",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/ac-nhiem-tu-quang-3289c2e484a22c7c.jpg",
         "width": 2752,
@@ -42592,9 +42592,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-nguc-giai-nguyen-5c14dd6b3f97-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-nguc-giai-nguyen-5c14dd6b3f97-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-09-12T16:27:15.291Z",
+      "updatedAt": "2026-12-05T13:01:06.218Z",
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-nguc-giai-nguyen-5c14dd6b3f97-640.webp",
