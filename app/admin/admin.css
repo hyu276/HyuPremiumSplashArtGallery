@@ -794,14 +794,19 @@ body {
 
 .admin-item {
   display: grid;
-  grid-template-columns: 22px 96px minmax(180px, 1.3fr) 110px 84px minmax(100px, 140px) auto;
-  gap: 12px;
+  grid-template-columns: 22px 88px minmax(0, 1fr) auto;
+  gap: 10px;
   align-items: center;
   padding: 9px 11px;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--panel2);
   transition: border-color 140ms ease, background 140ms ease;
+}
+
+.admin-item .hide-md,
+.admin-item .hide-lg {
+  display: none;
 }
 
 .admin-item:hover {
