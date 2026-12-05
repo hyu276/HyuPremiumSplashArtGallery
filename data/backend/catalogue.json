@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-05T11:45:01.449Z",
+  "generatedAt": "2026-12-05T12:05:15.424Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -487,7 +487,7 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tiec-banh-keo-2bf274fe0446-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tiec-banh-keo-2bf274fe0446-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-10-24T17:05:19.516Z",
       "expanded": {
