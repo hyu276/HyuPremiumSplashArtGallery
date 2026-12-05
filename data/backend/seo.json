@@ -15,6 +15,7 @@
     "default_title": "HYU PREMIUM - Thư viện Splash Art Game",
     "default_locale": "vi_VN",
     "llms_key_pages": [
+      "/champions",
       "/character/",
       "/artworks/",
       "/about/",

@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 const NAV_ITEMS = [
   { href: '/homepage/', label: 'Trang chủ', matches: ['/homepage'] },
   { href: '/character/', label: 'Thư viện', matches: ['/character', '/artworks'] },
-  { href: '/champions/', label: 'Tướng', matches: ['/champions'] },
+  { href: '/champions', label: 'Tướng', matches: ['/champions'] },
   { href: '/skinlines/', label: 'Trang phục theo bộ', matches: ['/skinlines'] },
   { href: '/universes/', label: 'Dòng trang phục', matches: ['/universes'] },
   { href: '/about/', label: 'Giới thiệu', matches: ['/about'] },
@@ -43,6 +43,6 @@ export function SiteHeader() {
 export function SiteFooter() {
   return <footer>
     <Link className="wordmark" href="/homepage/">HYU <span>PREMIUM</span></Link>
-    <div className="footer-links"><Link href="/homepage/">Trang chủ</Link><Link href="/character/">Thư viện</Link><Link href="/artworks/">Danh mục tác phẩm</Link><a href="#top">Lên đầu trang ↑</a></div>
+    <div className="footer-links"><Link href="/homepage/">Trang chủ</Link><Link href="/champions">Tướng</Link><Link href="/character/">Thư viện</Link><Link href="/artworks/">Danh mục tác phẩm</Link><a href="#top">Lên đầu trang ↑</a></div>
   </footer>;
 }

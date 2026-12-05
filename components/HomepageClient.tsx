@@ -18,6 +18,7 @@ import {
   artworkPreview,
   artworkSrcSet,
   normSearchText,
+  slug,
   type Artwork
 } from '@/lib/catalogue';
 import { formatArtworkMetadata } from '@/lib/gallery-labels';
@@ -526,6 +527,9 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
             >
               Tất cả {data.allChampions.length} tướng →
             </button>
+            <Link className="chapter-link" href="/champions">
+              Trang Tướng ↗
+            </Link>
           </div>
         </div>
 
@@ -535,9 +539,9 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
               <Link
                 key={champ.name}
                 className="character-card"
-                href={`/character/?category=${encodeURIComponent(champ.name)}`}
+                href={`/champions/${slug(champ.name)}`}
               >
-                <img src={champ.image} alt={champ.name} loading="lazy" decoding="async" />
+                <img src={champ.image} alt={`${champ.name} fanart`} loading="lazy" decoding="async" />
                 <span className="character-card-shade" aria-hidden="true"></span>
                 <span className="character-card-count">{champ.count} skin</span>
                 <span className="character-card-plate">
@@ -696,10 +700,10 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
                 <Link
                   key={champ.name}
                   className="champion-pill-card"
-                  href={`/character/?category=${encodeURIComponent(champ.name)}`}
+                  href={`/champions/${slug(champ.name)}`}
                   onClick={() => setChampionsModalOpen(false)}
                 >
-                  <img src={champ.image} alt={champ.name} loading="lazy" decoding="async" />
+                  <img src={champ.image} alt={`${champ.name} fanart`} loading="lazy" decoding="async" />
                   <span className="champion-pill-shade" aria-hidden="true"></span>
                   <span className="champion-pill-info">
                     <span className="champion-pill-name">{champ.name}</span>
