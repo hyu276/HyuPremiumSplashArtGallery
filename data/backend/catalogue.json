@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-05T12:05:15.424Z",
+  "generatedAt": "2026-12-05T12:43:13.942Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -26787,7 +26787,7 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/sieu-viet-7-b48a083a2b6d-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/sieu-viet-7-b48a083a2b6d-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-09-04T08:56:17.389Z",
       "variants": {
