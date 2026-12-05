@@ -68,8 +68,8 @@ export default function ChampionSkinsClient({
   }
 
   async function handleShare() {
-    const shareTitle = `${category} Fanart & Skin Sáng Tạo | HYU PREMIUM`;
-    const shareText = `Xem bộ sưu tập ${items.length} fanart, splash art và skin fanmade của ${category} tại HYU PREMIUM.`;
+    const shareTitle = `${category} Fanart & Skin Sáng Tạo | Hyu Premium`;
+    const shareText = `Xem bộ sưu tập ${items.length} fanart, splash art và skin fanmade của ${category} tại Hyu Premium.`;
     if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
       try {
         await navigator.share({ title: shareTitle, text: shareText, url: canonicalUrl });
@@ -155,7 +155,7 @@ export default function ChampionSkinsClient({
               {active.isVietnameseSkin ? ' · Skin Việt Nam' : ''}
             </span>
             <h2 className="champion-active-title">
-              {category} — {active.name}
+              {category} - {active.name}
             </h2>
             <p className="champion-active-credit">Credit ảnh: {active.credit}</p>
           </div>

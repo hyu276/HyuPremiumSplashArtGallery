@@ -4,7 +4,7 @@ import HomepageClient from '@/components/HomepageClient';
 import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
 import { artworkPreview, getCatalogue, siteUrl, slug } from '@/lib/catalogue';
 import { buildHomePageData } from '@/lib/home-data';
-import { metadataForPath } from '@/lib/seo';
+import { getSeoGlobalSettings, metadataForPath } from '@/lib/seo';
 
 export const revalidate = 300;
 
@@ -13,8 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const homeData = buildHomePageData(catalogue);
   const lead = homeData.featuredArtworks[0] || catalogue.items[0];
   const socialImage = lead ? artworkPreview(lead, 1600) : '';
-  const title = 'HYU PREMIUM - Thư viện Fanart, Skin Fanmade & Splash Art Liên Quân';
-  const description = `Khám phá ${homeData.stats.totalArtworks} tranh vẽ fanart, splash art và skin sáng tạo fanmade của ${homeData.stats.totalChampions} tướng Liên Quân Mobile, gồm ${homeData.stats.totalVietnamese} skin Việt Nam tự làm tại HYU PREMIUM.`;
+  const title = 'Hyu Premium - Thư viện Fanart, Skin Fanmade & Splash Art Liên Quân';
+  const description = `Khám phá ${homeData.stats.totalArtworks} tranh vẽ fanart, splash art và skin sáng tạo fanmade của ${homeData.stats.totalChampions} tướng Liên Quân Mobile, gồm ${homeData.stats.totalVietnamese} skin Việt Nam tự làm tại Hyu Premium.`;
 
   return metadataForPath('/homepage', {
     title: { absolute: title },
@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
       'skin Việt Nam Liên Quân',
       'trang phục Liên Quân fanmade',
       'Arena of Valor fanart',
-      'HYU PREMIUM'
+      'Hyu Premium'
     ],
     alternates: {
       canonical: `${siteUrl}/homepage`,
@@ -52,7 +52,7 @@ export async function generateMetadata(): Promise<Metadata> {
       type: 'website',
       locale: 'vi_VN',
       ...(socialImage
-        ? { images: [{ url: socialImage, alt: `${lead.category} ${lead.name} - Fanart Liên Quân HYU PREMIUM` }] }
+        ? { images: [{ url: socialImage, alt: `${lead.category} ${lead.name} - Fanart Liên Quân Hyu Premium` }] }
         : {})
     },
     twitter: {
@@ -65,7 +65,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomepageRoute() {
-  const catalogue = await getCatalogue();
+  const [catalogue, globalSeo] = await Promise.all([getCatalogue(), getSeoGlobalSettings()]);
   const homeData = buildHomePageData(catalogue);
 
   const jsonLd = {
@@ -75,9 +75,9 @@ export default async function HomepageRoute() {
         '@type': 'CollectionPage',
         '@id': `${siteUrl}/homepage#collection`,
         url: `${siteUrl}/homepage`,
-        name: 'HYU PREMIUM - Thư viện Fanart, Skin Fanmade & Splash Art Liên Quân',
+        name: 'Hyu Premium - Thư viện Fanart, Skin Fanmade & Splash Art Liên Quân',
         description: `Thư viện ${homeData.stats.totalArtworks} tác phẩm fanart và splash art của ${homeData.stats.totalChampions} tướng Liên Quân Mobile.`,
-        isPartOf: { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: `${siteUrl}/homepage` },
+        isPartOf: { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: `${siteUrl}/`, name: globalSeo.site_name },
         inLanguage: 'vi-VN',
         about: { '@type': 'VideoGame', name: 'Liên Quân Mobile', alternateName: 'Arena of Valor' },
         mainEntity: {

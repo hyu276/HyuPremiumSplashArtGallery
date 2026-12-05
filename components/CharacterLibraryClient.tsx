@@ -135,7 +135,7 @@ const DEFAULT_FILTERS: LibraryFilterState = {
 const SORT_LABELS: Record<ArchiveSortOption, string> = {
   newest: 'Mới nhất',
   rank: 'Hạng cao → thấp',
-  name: 'Tên A–Z'
+  name: 'Tên A-Z'
 };
 
 function hasActiveFilters(filters: LibraryFilterState): boolean {

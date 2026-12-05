@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: '/', destination: '/homepage/', permanent: false },
+      { source: '/', destination: '/homepage/', permanent: true },
       { source: '/characters/', destination: '/character/', permanent: true },
       { source: '/about.html', destination: '/about/', permanent: true },
       { source: '/news.html', destination: '/news/', permanent: true },
