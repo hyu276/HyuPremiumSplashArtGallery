@@ -4,10 +4,11 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import CatalogueFreshnessGuard from '@/components/CatalogueFreshnessGuard';
 import ChampionSkinsClient from '@/components/ChampionSkinsClient';
 import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
-import { championCardImage, getCatalogue, slug, type Artwork, type Catalogue } from '@/lib/catalogue';
+import { championCardImage, getCatalogue, siteUrl, slug, type Artwork, type Catalogue } from '@/lib/catalogue';
 import {
   buildChampionDetailJsonLd,
   buildChampionDetailMetadata,
+  buildChampionFaqItems,
   buildChampionsIndexJsonLd,
   buildChampionsIndexMetadata,
   pickChampionRepresentative,
@@ -60,9 +61,9 @@ function orderChampionItems(category: string, items: Artwork[], catalogue: Catal
 
 function buildChampionSummaryText(category: string, items: Artwork[]): string {
   const vnCount = items.filter((item) => item.isVietnameseSkin).length;
-  const credits = [...new Set(items.map((item) => item.credit).filter(Boolean))].slice(0, 4).join(', ');
+  const credits = [...new Set(items.map((item) => item.credit).filter(Boolean))].slice(0, 5).join(', ');
   const vnText = vnCount > 0 ? `, bao gồm ${vnCount} skin Việt Nam tự làm` : '';
-  return `Bộ sưu tập ${items.length} fanart ${category}, splash art và skin fanmade Liên Quân Mobile tại HYU PREMIUM${vnText}. Nghệ sĩ thực hiện: ${credits}.`;
+  return `Bộ sưu tập ${items.length} tác phẩm vẽ ${category} fanart, splash art và trang phục sáng tạo skin fanmade Liên Quân Mobile tại HYU PREMIUM${vnText}. Nghệ sĩ thực hiện: ${credits}.`;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -120,6 +121,7 @@ export default async function ChampionsPage({ params, searchParams }: PageProps)
       catalogue
     );
     const canonicalPath = `/champions/${canonicalSlug}`;
+    const canonicalUrl = `${siteUrl}${canonicalPath}`;
     const [global, override] = await Promise.all([
       getSeoGlobalSettings(),
       getSeoOverride(canonicalPath)
@@ -135,8 +137,10 @@ export default async function ChampionsPage({ params, searchParams }: PageProps)
         <main className="champions-page champions-detail-page">
           <ChampionSkinsClient
             category={requestedCategory}
+            canonicalUrl={canonicalUrl}
             items={items}
             summaryText={buildChampionSummaryText(requestedCategory, items)}
+            faqItems={buildChampionFaqItems(requestedCategory, items)}
           />
         </main>
         <SiteFooter />
@@ -178,16 +182,16 @@ export default async function ChampionsPage({ params, searchParams }: PageProps)
       <CatalogueFreshnessGuard revision={catalogue.revision} />
       <main className="champions-page champions-index-page">
         <section className="champions-index" aria-labelledby="champions-heading">
-          <p className="champions-kicker">Liên Quân Mobile · Character Fanart</p>
+          <p className="champions-kicker">Liên Quân Mobile · Fanart &amp; Skin Sáng Tạo</p>
           <h1 id="champions-heading">Tướng Fanart</h1>
           <p className="champions-copy">
-            Chọn một nhân vật để xem toàn bộ fanart, splash art và skin fanmade hiện có trong thư viện HYU PREMIUM.
+            Chọn một nhân vật để xem toàn bộ tranh vẽ fanart, splash art và trang phục sáng tạo skin fanmade hiện có trong thư viện HYU PREMIUM.
           </p>
           <nav className="champions-sortbar" aria-label="Sắp xếp danh sách tướng">
             <span className="champions-sort-label">Sắp xếp</span>
             <Link
               className={`champions-sort-option${sortMode === 'az' ? ' is-active' : ''}`}
-              href="/champions/?sort=az"
+              href="/champions?sort=az"
               prefetch={false}
               aria-current={sortMode === 'az' ? 'page' : undefined}
             >
@@ -195,7 +199,7 @@ export default async function ChampionsPage({ params, searchParams }: PageProps)
             </Link>
             <Link
               className={`champions-sort-option${sortMode === 'skins' ? ' is-active' : ''}`}
-              href="/champions/?sort=skins"
+              href="/champions?sort=skins"
               prefetch={false}
               aria-current={sortMode === 'skins' ? 'page' : undefined}
             >
@@ -217,7 +221,7 @@ export default async function ChampionsPage({ params, searchParams }: PageProps)
                   <span className="champion-card-media">
                     <img
                       src={cardImage}
-                      alt={`${category} fanart - ${itemCount} splash art trong HYU PREMIUM`}
+                      alt={`Tranh vẽ ${category} fanart - ${itemCount} splash art & skin fanmade`}
                       loading={index < 4 ? 'eager' : 'lazy'}
                       decoding="async"
                       fetchPriority={index === 0 ? 'high' : 'low'}

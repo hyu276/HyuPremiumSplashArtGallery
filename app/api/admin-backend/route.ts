@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import sharp from 'sharp';
 import { revalidatePath, revalidateTag } from 'next/cache';
+import { invalidateCatalogueMemoryCache } from '@/lib/catalogue';
 import { clampCrop, clampZoom, type CreditCoverConfig } from '@/lib/credit-covers-shared';
 
 const REPO='hyu276/HyuPremiumSplashArtGallery';
@@ -356,9 +357,9 @@ export async function POST(request:Request){
 
     if(!result.noop){
       const paths=new Set<string>();
-      if(catalogueRequested){revalidateTag('catalogue');for(const path of ['/','/homepage/','/character/','/artworks/','/champions/','/skinlines/','/universes/','/sitemap.xml','/image-sitemap.xml'])paths.add(path)}
-      if(teamRequested)paths.add('/about/');
-      if(seoRequested)for(const path of ['/','/character/','/artworks/','/about/','/sitemap.xml','/image-sitemap.xml'])paths.add(path);
+      if(catalogueRequested){invalidateCatalogueMemoryCache();revalidateTag('catalogue');for(const path of ['/','/homepage','/character','/artworks','/champions','/skinlines','/universes','/news','/blog','/sitemap.xml','/image-sitemap.xml','/llms.txt'])paths.add(path)}
+      if(teamRequested)paths.add('/about');
+      if(seoRequested)for(const path of ['/','/homepage','/champions','/character','/artworks','/about','/news','/blog','/sitemap.xml','/image-sitemap.xml','/llms.txt'])paths.add(path);
       for(const path of paths)revalidatePath(path);
     }
     return Response.json({ok:true,requestId,commit:result.sha,branch,by:admin.login,deployedByGit:!result.noop,noop:result.noop},{headers:responseHeaders(request,requestId)});

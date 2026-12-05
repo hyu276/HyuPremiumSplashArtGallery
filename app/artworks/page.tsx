@@ -5,7 +5,7 @@ import { metadataForPath } from '@/lib/seo';
 
 export const dynamic='force-dynamic';
 export const revalidate=0;
-export async function generateMetadata():Promise<Metadata>{return metadataForPath('/artworks/',{title:'Thư viện Splash Art Game - Danh mục tác phẩm',description:'Duyệt thư viện splash art game HYU PREMIUM theo nhân vật hoặc danh mục, hạng skin và credit ảnh.',alternates:{canonical:'https://hyupremium.vercel.app/artworks/'}})}
+export async function generateMetadata():Promise<Metadata>{return metadataForPath('/artworks',{title:'Thư viện Fanart & Splash Art Game - Danh mục tác phẩm',description:'Duyệt toàn bộ tranh vẽ fanart, skin sáng tạo và splash art game HYU PREMIUM theo nhân vật, hạng skin và nghệ sĩ.',alternates:{canonical:'https://hyupremium.vercel.app/artworks'}})}
 
 export default async function ArtworkIndex(){
   const {items}=await getCatalogue();

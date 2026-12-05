@@ -5,6 +5,8 @@ import {
   artworkPreview,
   artworkVariant,
   championCardImage,
+  factualDescription,
+  factualTags,
   siteUrl,
   slug,
   type Artwork,
@@ -91,6 +93,55 @@ function localizedAlternates(path: string) {
   return { canonical: url, languages: { vi: url, 'x-default': url } };
 }
 
+function buildNameVariants(name: string): string[] {
+  return [
+    `${name} fanart`,
+    `fanart ${name}`,
+    `${name} skin`,
+    `skin ${name}`,
+    `${name} skin fanmade`,
+    `skin fanmade ${name}`,
+    `${name} trang phục`,
+    `trang phục ${name}`,
+    `${name} splash art`,
+    `splash art ${name}`,
+    `${name} sáng tạo skin`,
+    `sáng tạo skin ${name}`,
+    `sáng tạo ${name}`,
+    `vẽ ${name}`,
+    `vẽ skin ${name}`,
+    `tranh vẽ ${name}`
+  ];
+}
+
+export type ChampionFaqItem = {
+  question: string;
+  answer: string;
+};
+
+export function buildChampionFaqItems(category: string, items: Artwork[]): ChampionFaqItem[] {
+  const highlighted = sortChampionItemsByHighlight(items);
+  const topNames = highlighted.slice(0, 5).map((item) => `${item.name} (${item.rank})`).join(', ');
+  const credits = uniqueStrings(items.map((item) => item.credit).filter(Boolean)).slice(0, 6).join(', ');
+  const vnCount = items.filter((item) => item.isVietnameseSkin).length;
+  const vnAnswer = vnCount > 0 ? `, trong đó có ${vnCount} skin Việt Nam tự làm` : '';
+
+  return [
+    {
+      question: `Bộ sưu tập ${category} fanart tại HYU PREMIUM có những skin nào?`,
+      answer: `Trang này tổng hợp ${items.length} tranh vẽ ${category} fanart, splash art và trang phục sáng tạo fanmade trong Liên Quân Mobile${vnAnswer}. Các mẫu nổi bật gồm: ${topNames}.`
+    },
+    {
+      question: `Các trang phục ${category} ở đây là skin sáng tạo fanmade hay ảnh vẽ?`,
+      answer: `Tất cả tác phẩm ${category} trên HYU PREMIUM đều là splash art và concept sáng tạo skin fanmade do các nghệ sĩ (${credits}) vẽ và tuyển chọn theo từng hạng skin.`
+    },
+    {
+      question: `Làm sao xem chi tiết ảnh lớn và lọc splash art ${category}?`,
+      answer: `Bạn có thể chọn trực tiếp từng skin ${category} trong thanh trượt bên trên để xem ảnh chất lượng cao, mở trang chi tiết của từng tác phẩm hoặc chuyển sang bộ lọc Thư viện theo hạng skin và nghệ sĩ.`
+    }
+  ];
+}
+
 export type ChampionSeoProfile = {
   category: string;
   slug: string;
@@ -103,6 +154,7 @@ export type ChampionSeoProfile = {
   socialImage: string;
   imageAlt: string;
   vietnameseCount: number;
+  faqItems: ChampionFaqItem[];
 };
 
 export function buildChampionSeoProfile(
@@ -118,38 +170,52 @@ export function buildChampionSeoProfile(
   const socialImage = artworkPreview(representative, 1600);
   const vietnameseCount = items.filter((item) => item.isVietnameseSkin).length;
   const topNames = highlighted.slice(0, 4).map((item) => item.name).join(', ');
-  const vnClause = vietnameseCount > 0 ? ` (gồm ${vietnameseCount} skin Việt Nam tự làm)` : '';
-  const title = `${category} Fanart - Splash Art & Skin Fanmade Liên Quân`;
-  const description = `Tổng hợp ${items.length} fanart ${category}, splash art và skin fanmade Liên Quân Mobile tại HYU PREMIUM${vnClause}: ${topNames}.`;
+  const vnClause = vietnameseCount > 0 ? ` (có ${vietnameseCount} skin Việt Nam tự làm)` : '';
+
+  const title = `${category} Fanart, Skin Fanmade & Splash Art Sáng Tạo`;
+  const description = `Tổng hợp ${items.length} tranh vẽ ${category} fanart, splash art và trang phục sáng tạo skin fanmade Liên Quân Mobile${vnClause}: ${topNames}.`;
+
   const asciiName = stripDiacritics(category);
-  const asciiAliases =
+  const asciiVariants =
     asciiName.toLowerCase() !== category.toLowerCase()
-      ? [`${asciiName} fanart`, `fanart ${asciiName}`, `${asciiName} splash art`]
+      ? [
+          `${asciiName} fanart`,
+          `fanart ${asciiName}`,
+          `${asciiName} skin fanmade`,
+          `${asciiName} splash art`,
+          `ve ${asciiName}`,
+          `sang tao skin ${asciiName}`,
+          `trang phuc ${asciiName}`
+        ]
       : [];
   const vnKeywords =
     vietnameseCount > 0
-      ? [`skin Việt Nam ${category}`, `skin Việt Nam tự làm ${category}`]
+      ? [`skin Việt Nam ${category}`, `skin Việt Nam tự làm ${category}`, `vẽ skin Việt Nam ${category}`]
       : [];
-  const skinKeywords = highlighted.slice(0, 6).map((item) => `${category} ${item.name}`);
+  const skinKeywords = highlighted.slice(0, 8).flatMap((item) => [
+    `${category} ${item.name}`,
+    `skin ${category} ${item.name}`,
+    `fanart ${category} ${item.name}`
+  ]);
   const itemTags = items.flatMap((item) => item.tags || []);
 
   const keywords = uniqueStrings([
-    `${category} fanart`,
-    `fanart ${category}`,
-    `${category} fanart Liên Quân`,
-    `${category} splash art`,
-    `skin ${category} fanmade`,
+    ...buildNameVariants(category),
+    `${category} Liên Quân`,
     `${category} Arena of Valor fanart`,
-    ...asciiAliases,
+    ...asciiVariants,
     'fanart Liên Quân Mobile',
     'skin fanmade Liên Quân',
     'splash art Liên Quân',
+    'sáng tạo skin Liên Quân',
+    'vẽ skin Liên Quân',
     ...vnKeywords,
     ...skinKeywords,
     ...itemTags
   ]);
 
-  const imageAlt = `${representative.name} - ${category} fanart, splash art hạng ${representative.rank}`;
+  const imageAlt = `${representative.name} - Tranh vẽ ${category} fanart, splash art skin fanmade hạng ${representative.rank}`;
+  const faqItems = buildChampionFaqItems(category, items);
 
   return {
     category,
@@ -162,7 +228,8 @@ export function buildChampionSeoProfile(
     representative,
     socialImage,
     imageAlt,
-    vietnameseCount
+    vietnameseCount,
+    faqItems
   };
 }
 
@@ -172,8 +239,8 @@ export function buildChampionsIndexMetadata(
 ): Metadata {
   const path = '/champions';
   const url = `${siteUrl}${path}`;
-  const title = 'Tướng Liên Quân Fanart & Splash Art - Danh Sách Tướng';
-  const description = `Khám phá bộ sưu tập fanart, splash art và skin fanmade của ${categories.length} tướng Liên Quân Mobile (Arena of Valor) tại HYU PREMIUM.`;
+  const title = 'Tướng Liên Quân Fanart, Skin Fanmade & Splash Art Sáng Tạo';
+  const description = `Khám phá bộ sưu tập tranh vẽ fanart, splash art và trang phục sáng tạo skin fanmade của ${categories.length} tướng Liên Quân Mobile (Arena of Valor) tại HYU PREMIUM.`;
   const leadCategory = categories[0];
   const leadItem = leadCategory ? catalogue.items.find((item) => item.category === leadCategory) : catalogue.items[0];
   const socialImage = leadItem ? artworkPreview(leadItem, 1600) : '';
@@ -185,7 +252,10 @@ export function buildChampionsIndexMetadata(
       'tướng Liên Quân fanart',
       'fanart Liên Quân Mobile',
       'skin fanmade Liên Quân',
+      'trang phục Liên Quân fanmade',
       'splash art Liên Quân',
+      'sáng tạo skin Liên Quân',
+      'vẽ skin Liên Quân',
       'Arena of Valor fanart'
     ],
     alternates: localizedAlternates(path),
@@ -262,9 +332,9 @@ export function buildChampionsIndexJsonLd(
         '@type': 'CollectionPage',
         '@id': `${pageUrl}#collection`,
         url: pageUrl,
-        name: 'Tướng Liên Quân Fanart & Splash Art - HYU PREMIUM',
-        description: `Danh sách ${categories.length} tướng có fanart và splash art trong HYU PREMIUM.`,
-        isPartOf: { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: `${siteUrl}/`, name: siteName },
+        name: 'Tướng Liên Quân Fanart, Skin Fanmade & Splash Art - HYU PREMIUM',
+        description: `Danh sách ${categories.length} tướng có tranh vẽ fanart, skin sáng tạo và splash art trong HYU PREMIUM.`,
+        isPartOf: { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: `${siteUrl}/homepage`, name: siteName },
         about: GAME_ENTITY,
         inLanguage: 'vi-VN',
         mainEntity: {
@@ -274,7 +344,7 @@ export function buildChampionsIndexJsonLd(
             '@type': 'ListItem',
             position: index + 1,
             url: `${siteUrl}/champions/${slug(category)}`,
-            name: `${category} Fanart`,
+            name: `${category} Fanart & Skin Sáng Tạo`,
             image: championCardImage(catalogue, category) || undefined
           }))
         }
@@ -283,7 +353,7 @@ export function buildChampionsIndexJsonLd(
         '@type': 'BreadcrumbList',
         '@id': `${pageUrl}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'HYU PREMIUM', item: `${siteUrl}/` },
+          { '@type': 'ListItem', position: 1, name: 'HYU PREMIUM', item: `${siteUrl}/homepage` },
           { '@type': 'ListItem', position: 2, name: 'Tướng Fanart', item: pageUrl }
         ]
       }
@@ -305,6 +375,9 @@ export function buildChampionDetailJsonLd(
     name: category,
     alternateName: uniqueStrings([
       `${category} Fanart`,
+      `${category} Skin Fanmade`,
+      `${category} Splash Art`,
+      `${category} Sáng Tạo Skin`,
       `${category} Liên Quân`,
       `${category} Arena of Valor`,
       asciiName !== category ? `${asciiName} Fanart` : ''
@@ -320,7 +393,7 @@ export function buildChampionDetailJsonLd(
         url: profile.url,
         name: profile.title,
         description: profile.description,
-        isPartOf: { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: `${siteUrl}/`, name: siteName },
+        isPartOf: { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: `${siteUrl}/homepage`, name: siteName },
         primaryImageOfPage: { '@id': `${profile.url}#primary-image` },
         breadcrumb: { '@id': `${profile.url}#breadcrumb` },
         inLanguage: 'vi-VN',
@@ -339,11 +412,22 @@ export function buildChampionDetailJsonLd(
               '@type': ['VisualArtwork', 'CreativeWork'],
               url: `${siteUrl}${artworkPath(item)}`,
               name: `${category} ${item.name}`,
-              image: artworkPreview(item, 1600),
-              artform: 'Fan art / concept skin game fanmade',
+              description: factualDescription(item),
+              keywords: factualTags(item).join(', '),
+              image: {
+                '@type': 'ImageObject',
+                contentUrl: artworkPreview(item, 1600),
+                thumbnailUrl: artworkPreview(item, 640),
+                name: `${category} ${item.name} Fanart`,
+                caption: `Tranh vẽ ${category} ${item.name} fanart, splash art skin fanmade hạng ${item.rank}`,
+                description: `${item.name} - Tranh vẽ ${category} fanart, splash art skin fanmade hạng ${item.rank}`,
+                ...(item.credit && item.credit !== 'Chưa có credit' ? { creditText: item.credit } : {})
+              },
+              artform: 'Fan art / sáng tạo skin game fanmade',
+              artMedium: 'Minh họa kỹ thuật số',
               genre: item.isVietnameseSkin
-                ? ['Fan art', 'Fanmade game skin', 'Skin Việt Nam tự làm', 'Splash art']
-                : ['Fan art', 'Fanmade game skin', 'Splash art'],
+                ? ['Fan art', 'Skin Việt Nam tự làm', 'Sáng tạo skin fanmade', 'Splash art']
+                : ['Fan art', 'Sáng tạo skin fanmade', 'Splash art'],
               ...(item.credit && item.credit !== 'Chưa có credit'
                 ? { creator: { '@type': 'Person', name: item.credit } }
                 : {})
@@ -357,7 +441,7 @@ export function buildChampionDetailJsonLd(
         contentUrl: crawlerImage?.url || profile.socialImage,
         thumbnailUrl: artworkPreview(profile.representative, 640),
         name: `${category} Fanart - ${profile.representative.name}`,
-        caption: `${category} ${profile.representative.name} fanart splash art Liên Quân Mobile`,
+        caption: `Tranh vẽ ${category} ${profile.representative.name} fanart splash art sáng tạo Liên Quân Mobile`,
         description: profile.imageAlt,
         representativeOfPage: true,
         inLanguage: 'vi-VN',
@@ -370,10 +454,22 @@ export function buildChampionDetailJsonLd(
         '@type': 'BreadcrumbList',
         '@id': `${profile.url}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'HYU PREMIUM', item: `${siteUrl}/` },
+          { '@type': 'ListItem', position: 1, name: 'HYU PREMIUM', item: `${siteUrl}/homepage` },
           { '@type': 'ListItem', position: 2, name: 'Tướng Fanart', item: `${siteUrl}/champions` },
           { '@type': 'ListItem', position: 3, name: `${category} Fanart`, item: profile.url }
         ]
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${profile.url}#faq`,
+        mainEntity: profile.faqItems.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer
+          }
+        }))
       }
     ]
   };

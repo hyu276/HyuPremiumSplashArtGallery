@@ -210,7 +210,7 @@ export default function GalleryClient({catalogue,initialCategory,initialArtworkI
   const visible=filtered;
 
   const syncUrl=useCallback((nextCategory:string,nextExpanded:Artwork|null)=>{
-    const path=nextExpanded?artworkPath(nextExpanded):nextCategory==='all'?'/character/':`/character/${slug(nextCategory)}/`;
+    const path=nextExpanded?artworkPath(nextExpanded):nextCategory==='all'?'/character':`/character/${slug(nextCategory)}`;
     if(window.location.pathname!==path)window.history.pushState({},'',path);
   },[]);
 

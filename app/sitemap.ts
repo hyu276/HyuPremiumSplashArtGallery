@@ -6,19 +6,20 @@ import { getSeoOverrides } from '@/lib/seo';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [{ items, categories }, overrides] = await Promise.all([getCatalogue(), getSeoOverrides()]);
   const now = new Date();
-  const map = new Map(overrides.map((x) => [x.path, x]));
+  const map = new Map(overrides.map((x) => [x.path.replace(/\/+$/, '') || '/', x]));
   const include = (path: string) => map.get(path)?.include_in_sitemap !== false;
   const rows: MetadataRoute.Sitemap = [];
 
   const core = [
+    ['/homepage', 'daily', 1],
     ['/champions', 'daily', 0.95],
-    ['/character/', 'daily', 1],
-    ['/artworks/', 'daily', 0.9],
-    ['/skinlines/', 'weekly', 0.7],
-    ['/universes/', 'weekly', 0.7],
-    ['/about/', 'monthly', 0.5],
-    ['/news/', 'weekly', 0.5],
-    ['/blog/', 'weekly', 0.5]
+    ['/character', 'daily', 0.9],
+    ['/artworks', 'daily', 0.85],
+    ['/skinlines', 'weekly', 0.75],
+    ['/universes', 'weekly', 0.75],
+    ['/news', 'weekly', 0.65],
+    ['/blog', 'weekly', 0.65],
+    ['/about', 'monthly', 0.55]
   ] as const;
 
   for (const [path, changeFrequency, priority] of core) {
@@ -41,7 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const championPath = `/champions/${champSlug}`;
     const championOverride = map.get(championPath);
     if (include(championPath)) {
-      const highlighted = sortChampionItemsByHighlight(champItems).slice(0, 5);
+      const highlighted = sortChampionItemsByHighlight(champItems).slice(0, 15);
       rows.push({
         url: championOverride?.canonical_url || `${siteUrl}${championPath}`,
         lastModified: latestChampionDate(champItems),
@@ -51,7 +52,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       });
     }
 
-    const characterPath = `/character/${champSlug}/`;
+    const characterPath = `/character/${champSlug}`;
     if (include(characterPath)) {
       rows.push({
         url: `${siteUrl}${characterPath}`,

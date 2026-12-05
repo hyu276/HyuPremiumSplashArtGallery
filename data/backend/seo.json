@@ -15,12 +15,15 @@
     "default_title": "HYU PREMIUM - Thư viện Splash Art Game",
     "default_locale": "vi_VN",
     "llms_key_pages": [
+      "/homepage",
       "/champions",
-      "/character/",
-      "/artworks/",
-      "/about/",
-      "/news/",
-      "/blog/"
+      "/character",
+      "/artworks",
+      "/skinlines",
+      "/universes",
+      "/about",
+      "/news",
+      "/blog"
     ],
     "title_template": "%s | HYU PREMIUM",
     "default_og_image": "",

@@ -3,24 +3,31 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { Artwork } from '@/lib/catalogue';
-import { artworkExpandedUrl, artworkPath, artworkPreview } from '@/lib/catalogue';
+import { artworkExpandedUrl, artworkPath, artworkPreview, factualDescription } from '@/lib/catalogue';
+import type { ChampionFaqItem } from '@/lib/champion-seo';
 
 const CHAMPION_THUMBNAIL_360P_WIDTH = 640 as const;
 
 type ChampionSkinsClientProps = {
   category: string;
+  canonicalUrl: string;
   items: Artwork[];
   summaryText: string;
+  faqItems: ChampionFaqItem[];
 };
 
 export default function ChampionSkinsClient({
   category,
+  canonicalUrl,
   items,
-  summaryText
+  summaryText,
+  faqItems
 }: ChampionSkinsClientProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [copied, setCopied] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const copyTimerRef = useRef<number | null>(null);
   const active = items[activeIndex] || items[0];
   const progress = items.length > 1 ? ((activeIndex + 1) / items.length) * 100 : 100;
   const expandedSrc = active ? artworkExpandedUrl(active) : '';
@@ -28,6 +35,12 @@ export default function ChampionSkinsClient({
   useEffect(() => {
     setActiveIndex(0);
   }, [category, items]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   function selectIndex(nextIndex: number, scrollToStage = false) {
     if (!items.length) return;
@@ -43,6 +56,32 @@ export default function ChampionSkinsClient({
     });
   }
 
+  async function handleCopyLink() {
+    try {
+      await navigator.clipboard.writeText(canonicalUrl);
+      setCopied(true);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.prompt('Sao chép đường dẫn trang tướng:', canonicalUrl);
+    }
+  }
+
+  async function handleShare() {
+    const shareTitle = `${category} Fanart & Skin Sáng Tạo | HYU PREMIUM`;
+    const shareText = `Xem bộ sưu tập ${items.length} fanart, splash art và skin fanmade của ${category} tại HYU PREMIUM.`;
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title: shareTitle, text: shareText, url: canonicalUrl });
+        return;
+      } catch {
+        return;
+      }
+    }
+    const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(canonicalUrl)}`;
+    window.open(fbUrl, '_blank', 'noopener,noreferrer');
+  }
+
   if (!active) {
     return <div className="champions-empty">Chưa có trang phục hiển thị cho {category}.</div>;
   }
@@ -51,7 +90,7 @@ export default function ChampionSkinsClient({
     <section className="champion-skins-section" aria-labelledby="champion-skins-heading">
       <div className="champion-skins-inner">
         <nav className="champion-breadcrumb" aria-label="Đường dẫn">
-          <Link href="/homepage/" prefetch={false}>
+          <Link href="/homepage" prefetch={false}>
             Trang chủ
           </Link>
           <span aria-hidden="true">/</span>
@@ -64,7 +103,7 @@ export default function ChampionSkinsClient({
 
         <div className="champion-skins-topline">
           <div className="champion-skins-heading-block">
-            <p className="champion-skins-kicker">{category} · Liên Quân Mobile</p>
+            <p className="champion-skins-kicker">{category} · Splash Art &amp; Sáng Tạo Skin</p>
             <h1 id="champion-skins-heading">{category} Fanart &amp; Trang Phục</h1>
             <p className="champion-skins-summary">{summaryText}</p>
           </div>
@@ -74,18 +113,34 @@ export default function ChampionSkinsClient({
             </Link>
             <Link
               className="champion-library-link"
-              href={`/character/?category=${encodeURIComponent(category)}`}
+              href={`/character?category=${encodeURIComponent(category)}`}
               prefetch={false}
             >
               Lọc trong Thư viện ↗
             </Link>
+            <button
+              type="button"
+              className="champion-share-btn"
+              onClick={handleCopyLink}
+              aria-label={`Sao chép liên kết trang ${category} fanart`}
+            >
+              {copied ? 'Đã chép link ✓' : 'Sao chép link'}
+            </button>
+            <button
+              type="button"
+              className="champion-share-btn is-primary"
+              onClick={handleShare}
+              aria-label={`Chia sẻ bộ sưu tập ${category} fanart`}
+            >
+              Chia sẻ
+            </button>
           </div>
         </div>
 
         <div ref={stageRef} className="champion-media-viewport">
           <img
             src={expandedSrc}
-            alt={`${active.name} - ${category} fanart, splash art hạng ${active.rank}`}
+            alt={`${active.name} - Tranh vẽ ${category} fanart, splash art skin fanmade hạng ${active.rank}`}
             loading="eager"
             decoding="async"
             fetchPriority="high"
@@ -120,14 +175,14 @@ export default function ChampionSkinsClient({
                   className="champion-skin-slide"
                   data-skin-index={index}
                   aria-current={selected ? 'true' : undefined}
-                  aria-label={`Xem ${category} ${item.name}`}
+                  aria-label={`Xem tranh vẽ ${category} ${item.name} - fanart hạng ${item.rank}`}
+                  title={`${category} ${item.name} (${item.rank})`}
                   onClick={() => selectIndex(index)}
                 >
                   <span className="champion-skin-thumb">
                     <img
                       src={artworkPreview(item, CHAMPION_THUMBNAIL_360P_WIDTH)}
-                      alt=""
-                      aria-hidden="true"
+                      alt={`${item.name} - Tranh vẽ ${category} fanart, splash art skin fanmade hạng ${item.rank}`}
                       loading={index < 5 ? 'eager' : 'lazy'}
                       decoding="async"
                       fetchPriority="low"
@@ -169,10 +224,10 @@ export default function ChampionSkinsClient({
         <section className="champion-directory" aria-labelledby="champion-directory-heading">
           <div className="champion-directory-head">
             <h2 id="champion-directory-heading">
-              Danh sách fanart {category} ({items.length} trang phục)
+              Danh sách tranh vẽ, splash art &amp; trang phục {category} ({items.length} skin fanmade)
             </h2>
             <p className="champion-directory-note">
-              Chọn một trang phục để xem ảnh cỡ lớn hoặc mở trang chi tiết riêng của tác phẩm.
+              Chọn một trang phục để xem ảnh cỡ lớn hoặc mở trang chi tiết riêng của từng tác phẩm sáng tạo.
             </p>
           </div>
           <ul className="champion-directory-grid">
@@ -191,10 +246,8 @@ export default function ChampionSkinsClient({
                     ) : null}
                   </div>
                   <h3 className="champion-directory-title">{item.name}</h3>
-                  <p className="champion-directory-meta">Credit ảnh: {item.credit}</p>
-                  {item.description ? (
-                    <p className="champion-directory-desc">{item.description}</p>
-                  ) : null}
+                  <p className="champion-directory-meta">Credit nghệ sĩ: {item.credit}</p>
+                  <p className="champion-directory-desc">{factualDescription(item)}</p>
                   <div className="champion-directory-actions">
                     <button
                       type="button"
@@ -212,6 +265,18 @@ export default function ChampionSkinsClient({
               );
             })}
           </ul>
+        </section>
+
+        <section className="champion-faq" aria-labelledby="champion-faq-heading">
+          <h2 id="champion-faq-heading">Thông tin &amp; câu hỏi thường gặp về {category} Fanart</h2>
+          <dl className="champion-faq-list">
+            {faqItems.map((faq) => (
+              <div key={faq.question} className="champion-faq-item">
+                <dt>{faq.question}</dt>
+                <dd>{faq.answer}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
       </div>
     </section>

@@ -50,10 +50,15 @@ export default async function RootLayout({children}:{children:React.ReactNode}){
     '@context':'https://schema.org',
     '@type':'WebSite',
     '@id':`${baseUrl}/#website`,
-    url:`${baseUrl}/`,
+    url:`${baseUrl}/homepage`,
     name:seo.site_name,
     alternateName:['HYU PREMIUM','Hyu Premium AOV Gallery'],
-    inLanguage:'vi-VN'
+    inLanguage:'vi-VN',
+    potentialAction:{
+      '@type':'SearchAction',
+      target:{'@type':'EntryPoint',urlTemplate:`${baseUrl}/character?q={search_term_string}`},
+      'query-input':'required name=search_term_string'
+    }
   };
   return <html lang="vi" className={`${hyuSans.variable} ${hyuSerif.variable}`}><body>{children}<ArtworkTitleFitter/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(websiteJsonLd).replace(/</g,'\\u003c')}}/></body></html>;
 }
