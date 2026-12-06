@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-06T05:10:43.593Z",
+  "generatedAt": "2026-12-06T05:12:56.166Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -5520,53 +5520,6 @@
       }
     },
     {
-      "id": "nguyet-hoa-tien-anh",
-      "name": "Nguyệt hoa tiên ảnh",
-      "description": "",
-      "category": "Azzen'ka",
-      "rank": "S+",
-      "rankOrder": 2,
-      "credit": "Laicute",
-      "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nguyet-hoa-tien-anh-d1cc610cd800-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nguyet-hoa-tien-anh-d1cc610cd800-1600.webp",
-      "tags": [],
-      "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-05T11:01:23.449Z",
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/nguyet-hoa-tien-anh-697949d2ba662eb0.jpg",
-        "width": 2752,
-        "height": 1536,
-        "bytes": 526696,
-        "mimeType": "image/jpeg",
-        "sha256": "697949d2ba662eb0462daf9ac923489c9fcde60c8e26e40d207908288ae757e5"
-      },
-      "variants": {
-        "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nguyet-hoa-tien-anh-d1cc610cd800-640.webp",
-          "width": 640,
-          "height": 357,
-          "bytes": 24110,
-          "mimeType": "image/webp"
-        },
-        "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nguyet-hoa-tien-anh-d1cc610cd800-960.webp",
-          "width": 960,
-          "height": 536,
-          "bytes": 43956,
-          "mimeType": "image/webp"
-        },
-        "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nguyet-hoa-tien-anh-d1cc610cd800-1600.webp",
-          "width": 1600,
-          "height": 893,
-          "bytes": 88332,
-          "mimeType": "image/webp"
-        }
-      }
-    },
-    {
       "id": "dj-tiec-bai-bien-3",
       "name": "DJ Tiệc bãi biển",
       "description": "",
@@ -5759,6 +5712,53 @@
         "mimeType": "image/jpeg",
         "sha256": "b72395ae248cf780c6e3b439a5d24511457adf3733ebc4e91ee5e0c33fee558e"
       }
+    },
+    {
+      "id": "nguyet-hoa-tien-anh",
+      "name": "Nguyệt hoa tiên ảnh",
+      "description": "",
+      "category": "Azzen'ka",
+      "rank": "SS",
+      "rankOrder": 3,
+      "credit": "Laicute",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nguyet-hoa-tien-anh-d1cc610cd800-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nguyet-hoa-tien-anh-d1cc610cd800-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nguyet-hoa-tien-anh-d1cc610cd800-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 24110,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nguyet-hoa-tien-anh-d1cc610cd800-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 43956,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nguyet-hoa-tien-anh-d1cc610cd800-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 88332,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/nguyet-hoa-tien-anh-697949d2ba662eb0.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 526696,
+        "mimeType": "image/jpeg",
+        "sha256": "697949d2ba662eb0462daf9ac923489c9fcde60c8e26e40d207908288ae757e5"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-06T05:12:08.241Z"
     },
     {
       "id": "sieu-pham-girl-pho-5",
