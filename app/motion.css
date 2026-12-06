@@ -94,7 +94,7 @@
     opacity var(--motion-base) ease,
     transform var(--motion-slow) var(--motion-emphasized);
 }
-.art-card.expanded .card-description{max-height:180px;margin-top:.8rem;opacity:1;transform:translateY(0)}
+.art-card.expanded .card-description{max-height:180px;margin-top:0;opacity:1;transform:translateY(0)}
 .art-card[aria-expanded="true"] .expand-mark{transform:rotate(180deg) scale(1.08);border-color:var(--brand);color:var(--brand)}
 .art-card[aria-expanded="true"] .tier{transform:translateY(2px)}
 

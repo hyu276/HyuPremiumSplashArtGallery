@@ -414,13 +414,15 @@
 .hero-spotlight-card.art-card.expanded .card-copy {
   left: clamp(1rem, 1.8vw, 1.85rem);
   right: clamp(1rem, 2.2vw, 2.2rem);
-  bottom: clamp(14px, 1.8vw, 26px);
+  bottom: clamp(8px, 1.05vw, 15px);
 }
 
 .hero-spotlight-card.art-card.expanded .card-meta-line {
-  gap: 8px;
-  margin-bottom: 0.42rem;
-  font-size: clamp(0.68rem, 0.95vw, 0.86rem);
+  align-items: center;
+  gap: clamp(10px, 1vw, 16px);
+  margin-bottom: clamp(0.45rem, 0.85vw, 0.85rem);
+  font-size: clamp(1rem, 1.45vw, 1.45rem);
+  line-height: 1.2;
 }
 
 .hero-spotlight-card.art-card.expanded .card-copy strong {
@@ -2443,7 +2445,13 @@ footer {
   .hero-spotlight-card.art-card.expanded .card-copy {
     left: 1rem;
     right: 1rem;
-    bottom: 13px;
+    bottom: 7px;
+  }
+
+  .hero-spotlight-card.art-card.expanded .card-meta-line {
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: clamp(13px, 3.7vw, 17px);
   }
 
   .hero-spotlight-card.art-card.expanded .card-copy strong {
