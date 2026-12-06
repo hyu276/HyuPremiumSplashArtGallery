@@ -22,7 +22,7 @@ export function SiteHeader() {
   const pathname = usePathname() || '/homepage';
 
   return <header className="site-header" id="top">
-    <Link className="wordmark" href="/homepage" aria-label="Trang chủ HYU PREMIUM">
+    <Link className="wordmark" href="/homepage" aria-label="Trang chủ Hyu Premium">
       <img className="brand-mark" src="/icon.svg" width="64" height="64" alt="" aria-hidden="true" decoding="async" />
       HYU <span>PREMIUM</span>
     </Link>

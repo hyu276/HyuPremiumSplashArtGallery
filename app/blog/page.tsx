@@ -8,14 +8,14 @@ export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
   return metadataForPath('/blog', {
-    title: 'Bài viết & Tuyển tập Skin Fanmade, Fanart Liên Quân | HYU PREMIUM',
+    title: 'Bài viết & Tuyển tập Skin Fanmade, Fanart Liên Quân',
     description:
-      'Khám phá các tuyển tập nổi bật về tranh vẽ fanart, skin Việt Nam tự làm, hạng SSS+ Tối thượng và sáng tạo trang phục Liên Quân Mobile tại HYU PREMIUM.',
+      'Khám phá các tuyển tập nổi bật về tranh vẽ fanart, skin Việt Nam tự làm, hạng SSS+ Tối thượng và sáng tạo trang phục Liên Quân Mobile tại Hyu Premium.',
     alternates: { canonical: `${siteUrl}/blog` },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
     openGraph: {
-      title: 'Bài viết & Tuyển tập Skin Fanmade Liên Quân | HYU PREMIUM',
-      description: 'Tuyển tập skin Việt Nam tự làm, splash art hạng cao và sáng tạo trang phục tại HYU PREMIUM.',
+      title: 'Bài viết & Tuyển tập Skin Fanmade Liên Quân | Hyu Premium',
+      description: 'Tuyển tập skin Việt Nam tự làm, splash art hạng cao và sáng tạo trang phục tại Hyu Premium.',
       url: `${siteUrl}/blog`,
       type: 'website',
       locale: 'vi_VN'
@@ -39,10 +39,10 @@ export default async function Blog() {
     <div className="simple-page">
       <SiteHeader />
       <main className="simple-main">
-        <p className="eyebrow">HYU PREMIUM / CHUYÊN ĐỀ &amp; TUYỂN TẬP</p>
+        <p className="eyebrow">Hyu Premium / CHUYÊN ĐỀ &amp; TUYỂN TẬP</p>
         <h1>Tuyển tập sáng tạo.</h1>
         <p className="editorial-lead">
-          Tổng hợp theo chủ đề các dự án vẽ fanart, splash art và trang phục sáng tạo skin fanmade tiêu biểu trong thư viện HYU PREMIUM.
+          Tổng hợp theo chủ đề các dự án vẽ fanart, splash art và trang phục sáng tạo skin fanmade tiêu biểu trong thư viện Hyu Premium.
         </p>
 
         <section className="editorial-section" aria-labelledby="blog-champions">
@@ -72,7 +72,7 @@ export default async function Blog() {
                 </div>
                 <h3>
                   <Link href={artworkPath(item)} prefetch={false}>
-                    {item.category} — {item.name}
+                    {item.category} - {item.name}
                   </Link>
                 </h3>
                 <p className="editorial-credit">Nghệ sĩ: {item.credit}</p>
@@ -97,7 +97,7 @@ export default async function Blog() {
                 </div>
                 <h3>
                   <Link href={artworkPath(item)} prefetch={false}>
-                    {item.category} — {item.name}
+                    {item.category} - {item.name}
                   </Link>
                 </h3>
                 <p className="editorial-credit">Nghệ sĩ: {item.credit}</p>

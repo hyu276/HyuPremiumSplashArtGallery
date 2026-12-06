@@ -50,9 +50,9 @@ export default async function RootLayout({children}:{children:React.ReactNode}){
     '@context':'https://schema.org',
     '@type':'WebSite',
     '@id':`${baseUrl}/#website`,
-    url:`${baseUrl}/homepage`,
+    url:`${baseUrl}/`,
     name:seo.site_name,
-    alternateName:['HYU PREMIUM','Hyu Premium AOV Gallery'],
+    alternateName:['Hyu Premium Gallery'],
     inLanguage:'vi-VN',
     potentialAction:{
       '@type':'SearchAction',

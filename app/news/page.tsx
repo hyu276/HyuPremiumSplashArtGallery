@@ -14,14 +14,14 @@ function updatedMs(updatedAt?: string): number {
 
 export async function generateMetadata(): Promise<Metadata> {
   return metadataForPath('/news', {
-    title: 'Tin tức & Cập nhật Fanart Liên Quân mới nhất | HYU PREMIUM',
+    title: 'Tin tức & Cập nhật Fanart Liên Quân mới nhất',
     description:
-      'Theo dõi các tác phẩm tranh vẽ fanart, splash art và skin sáng tạo fanmade mới nhất vừa cập nhật vào thư viện HYU PREMIUM.',
+      'Theo dõi các tác phẩm tranh vẽ fanart, splash art và skin sáng tạo fanmade mới nhất vừa cập nhật vào thư viện Hyu Premium.',
     alternates: { canonical: `${siteUrl}/news` },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
     openGraph: {
-      title: 'Tin tức & Cập nhật Fanart Liên Quân mới nhất | HYU PREMIUM',
-      description: 'Cập nhật mới nhất về các tác phẩm splash art và skin fanmade Liên Quân tại HYU PREMIUM.',
+      title: 'Tin tức & Cập nhật Fanart Liên Quân mới nhất | Hyu Premium',
+      description: 'Cập nhật mới nhất về các tác phẩm splash art và skin fanmade Liên Quân tại Hyu Premium.',
       url: `${siteUrl}/news`,
       type: 'website',
       locale: 'vi_VN'
@@ -40,7 +40,7 @@ export default async function News() {
     <div className="simple-page">
       <SiteHeader />
       <main className="simple-main">
-        <p className="eyebrow">HYU PREMIUM / TIN TỨC &amp; CẬP NHẬT</p>
+        <p className="eyebrow">Hyu Premium / TIN TỨC &amp; CẬP NHẬT</p>
         <h1>Cập nhật thư viện.</h1>
         <p className="editorial-lead">
           Thư viện hiện lưu trữ <strong>{catalogue.items.length}</strong> tranh vẽ fanart &amp; splash art thuộc{' '}
@@ -58,7 +58,7 @@ export default async function News() {
               </div>
               <h2>
                 <Link href={artworkPath(item)} prefetch={false}>
-                  {item.category} — {item.name}
+                  {item.category} - {item.name}
                 </Link>
               </h2>
               <p className="editorial-credit">Nghệ sĩ: {item.credit}</p>

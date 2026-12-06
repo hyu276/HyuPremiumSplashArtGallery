@@ -317,7 +317,7 @@ export function factualDescription(item: Artwork) {
   if (item.description) return item.description;
   const universeClause = item.universes.length ? ` Dòng trang phục: ${item.universes.join(', ')}.` : '';
   const vnClause = item.isVietnameseSkin ? ' Thuộc bộ sưu tập Skin Việt Nam tự làm.' : '';
-  return `${item.name} là tranh vẽ ${item.category} fanart, splash art và skin sáng tạo fanmade Liên Quân Mobile trong thư viện HYU PREMIUM. Hạng skin: ${item.rank}. Credit nghệ sĩ: ${item.credit}.${universeClause}${vnClause}`;
+  return `${item.name} là tranh vẽ ${item.category} fanart, splash art và skin sáng tạo fanmade Liên Quân Mobile trong thư viện Hyu Premium. Hạng skin: ${item.rank}. Credit nghệ sĩ: ${item.credit}.${universeClause}${vnClause}`;
 }
 export function factualTags(item: Artwork): string[] {
   const base = [
