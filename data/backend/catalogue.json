@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-05T16:49:53.184Z",
+  "generatedAt": "2026-12-06T03:38:32.662Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -354,47 +354,47 @@
       "rank": "S+",
       "rankOrder": 2,
       "credit": "Nhie",
+      "skinline": "Giáng sinh an lành",
       "universes": [
         "Lễ hội & Cổ tích"
       ],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giang-sinh-ngot-ngao-8f1eaf2d9813-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giang-sinh-ngot-ngao-8f1eaf2d9813-1600.webp",
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giang-sinh-ngot-ngao-0d663f37fe5c-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giang-sinh-ngot-ngao-0d663f37fe5c-1600.webp",
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-05T15:11:59.122Z",
+      "updatedAt": "2026-12-06T03:37:43.054Z",
       "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/giang-sinh-ngot-ngao-999fd2f58b7951ff.png",
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/giang-sinh-ngot-ngao-8b7220e7e326d8f6.jpg",
         "width": 2752,
         "height": 1536,
-        "bytes": 6257532,
-        "mimeType": "image/png",
-        "sha256": "999fd2f58b7951ff1da4bcb9ff454ccf93b40518e307f6d268d861e55b965996"
+        "bytes": 530677,
+        "mimeType": "image/jpeg",
+        "sha256": "8b7220e7e326d8f6a54909e3e31beafa98bbf1fa59f104f0c32ea3c2f14a78ba"
       },
       "variants": {
         "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giang-sinh-ngot-ngao-8f1eaf2d9813-640.webp",
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giang-sinh-ngot-ngao-0d663f37fe5c-640.webp",
           "width": 640,
           "height": 357,
-          "bytes": 24608,
+          "bytes": 24594,
           "mimeType": "image/webp"
         },
         "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giang-sinh-ngot-ngao-8f1eaf2d9813-960.webp",
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giang-sinh-ngot-ngao-0d663f37fe5c-960.webp",
           "width": 960,
           "height": 536,
-          "bytes": 44600,
+          "bytes": 44212,
           "mimeType": "image/webp"
         },
         "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giang-sinh-ngot-ngao-8f1eaf2d9813-1600.webp",
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giang-sinh-ngot-ngao-0d663f37fe5c-1600.webp",
           "width": 1600,
           "height": 893,
-          "bytes": 91136,
+          "bytes": 90774,
           "mimeType": "image/webp"
         }
-      },
-      "skinline": "Giáng sinh an lành"
+      }
     },
     {
       "id": "nang-tien-dua-hau",
