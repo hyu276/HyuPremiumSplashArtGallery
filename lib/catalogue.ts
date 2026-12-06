@@ -74,7 +74,6 @@ export type ArchiveQueryParams = {
   vietnameseOnly?: boolean;
   sort?: ArchiveSortOption;
   page?: number;
-  offset?: number;
   limit?: number;
   all?: boolean;
 };
@@ -363,8 +362,7 @@ export function queryArchiveArtworks(catalogue: Catalogue, params: ArchiveQueryP
   const vietnameseOnly = Boolean(params.vietnameseOnly);
   const sort = params.sort || 'newest';
   const page = Math.max(1, Math.floor(Number(params.page) || 1));
-  const maxLimit = Math.max(50, catalogue.items.length);
-  const limit = Math.min(maxLimit, Math.max(1, Math.floor(Number(params.limit) || 50)));
+  const limit = Math.min(100, Math.max(1, Math.floor(Number(params.limit) || 35)));
 
   const filtered = catalogue.items.filter((item) => {
     if (category !== 'all' && item.category !== category) return false;
@@ -389,115 +387,64 @@ export function queryArchiveArtworks(catalogue: Catalogue, params: ArchiveQueryP
     return { total, page: 1, limit: total, hasMore: false, items: filtered };
   }
 
-  const hasOffset =
-    params.offset !== undefined &&
-    params.offset !== null &&
-    Number.isFinite(Number(params.offset));
-  const start = hasOffset
-    ? Math.max(0, Math.floor(Number(params.offset)))
-    : (page - 1) * limit;
+  const start = (page - 1) * limit;
   const items = filtered.slice(start, start + limit);
   const hasMore = start + items.length < total;
   return { total, page, limit, hasMore, items };
 }
 
-export function computeDynamicFacets(catalogue: Catalogue, params: ArchiveQueryParams = {}): FilterFacetData {
-  const allCategoryCounts = new Map<string, number>();
-  const allRankCounts = new Map<string, number>();
+export function buildFilterFacets(catalogue: Catalogue): FilterFacetData {
+  const categoryCounts = new Map<string, number>();
+  const rankCounts = new Map<string, number>();
   const rankOrderMap = new Map<string, number>();
   const rankBadgeMap = new Map<string, string>();
-  const allCreditCounts = new Map<string, number>();
-  const allUniverseCounts = new Map<string, number>();
-
-  const availCategoryCounts = new Map<string, number>();
-  const availRankCounts = new Map<string, number>();
-  const availCreditCounts = new Map<string, number>();
-  const availUniverseCounts = new Map<string, number>();
-  let availVietnameseCount = 0;
-
-  const query = String(params.query || '').trim();
-  const category = params.category || 'all';
-  const rank = params.rank || 'all';
-  const credit = params.credit || 'all';
-  const universe = params.universe || 'all';
-  const vietnameseOnly = Boolean(params.vietnameseOnly);
+  const creditCounts = new Map<string, number>();
+  const universeCounts = new Map<string, number>();
+  let vietnameseCount = 0;
 
   for (const item of catalogue.items) {
-    allCategoryCounts.set(item.category, (allCategoryCounts.get(item.category) || 0) + 1);
-    allRankCounts.set(item.rank, (allRankCounts.get(item.rank) || 0) + 1);
+    categoryCounts.set(item.category, (categoryCounts.get(item.category) || 0) + 1);
+    rankCounts.set(item.rank, (rankCounts.get(item.rank) || 0) + 1);
     if (!rankOrderMap.has(item.rank) || item.rankOrder > (rankOrderMap.get(item.rank) || 0)) {
       rankOrderMap.set(item.rank, item.rankOrder);
     }
     if (item.rankBadge && !rankBadgeMap.has(item.rank)) {
       rankBadgeMap.set(item.rank, item.rankBadge);
     }
-    allCreditCounts.set(item.credit, (allCreditCounts.get(item.credit) || 0) + 1);
+    creditCounts.set(item.credit, (creditCounts.get(item.credit) || 0) + 1);
     for (const uni of item.universes) {
-      allUniverseCounts.set(uni, (allUniverseCounts.get(uni) || 0) + 1);
+      universeCounts.set(uni, (universeCounts.get(uni) || 0) + 1);
     }
-
-    const mQuery = !query || matchesArtworkQuery(item, query);
-    const mCat = category === 'all' || item.category === category;
-    const mRank = rank === 'all' || item.rank === rank;
-    const mCredit = credit === 'all' || item.credit === credit;
-    const mUni = universe === 'all' || item.universes.includes(universe);
-    const mVn = !vietnameseOnly || item.isVietnameseSkin;
-
-    if (mQuery && mRank && mCredit && mUni && mVn) {
-      availCategoryCounts.set(item.category, (availCategoryCounts.get(item.category) || 0) + 1);
-    }
-    if (mQuery && mCat && mCredit && mUni && mVn) {
-      availRankCounts.set(item.rank, (availRankCounts.get(item.rank) || 0) + 1);
-    }
-    if (mQuery && mCat && mRank && mUni && mVn) {
-      availCreditCounts.set(item.credit, (availCreditCounts.get(item.credit) || 0) + 1);
-    }
-    if (mQuery && mCat && mRank && mCredit && mVn) {
-      for (const uni of item.universes) {
-        availUniverseCounts.set(uni, (availUniverseCounts.get(uni) || 0) + 1);
-      }
-    }
-    if (mQuery && mCat && mRank && mCredit && mUni && item.isVietnameseSkin) {
-      availVietnameseCount += 1;
-    }
+    if (item.isVietnameseSkin) vietnameseCount += 1;
   }
 
-  const categories = [...allCategoryCounts.keys()]
-    .sort(alphaCompare)
-    .map((name) => ({ name, count: availCategoryCounts.get(name) || 0 }));
+  const categories = [...categoryCounts.entries()]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => alphaCompare(a.name, b.name));
 
-  const topCategories = [...allCategoryCounts.entries()]
-    .sort((a, b) => b[1] - a[1] || alphaCompare(a[0], b[0]))
-    .slice(0, 6)
-    .map(([name]) => ({ name, count: availCategoryCounts.get(name) || 0 }));
+  const topCategories = [...categories]
+    .sort((a, b) => b.count - a.count || alphaCompare(a.name, b.name))
+    .slice(0, 6);
 
-  const ranks = [...allRankCounts.keys()]
-    .sort((a, b) => (rankOrderMap.get(b) || 0) - (rankOrderMap.get(a) || 0))
-    .map((name) => ({
-      name,
-      count: availRankCounts.get(name) || 0,
-      badgeUrl: rankBadgeMap.get(name)
-    }));
+  const ranks = [...rankCounts.entries()]
+    .map(([name, count]) => ({ name, count, badgeUrl: rankBadgeMap.get(name) }))
+    .sort((a, b) => (rankOrderMap.get(b.name) || 0) - (rankOrderMap.get(a.name) || 0));
 
-  const credits = [...allCreditCounts.entries()]
-    .sort((a, b) => b[1] - a[1] || alphaCompare(a[0], b[0]))
-    .map(([name]) => ({ name, count: availCreditCounts.get(name) || 0 }));
+  const credits = [...creditCounts.entries()]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || alphaCompare(a.name, b.name));
 
-  const universes = [...allUniverseCounts.entries()]
-    .sort((a, b) => b[1] - a[1] || alphaCompare(a[0], b[0]))
-    .map(([name]) => ({ name, count: availUniverseCounts.get(name) || 0 }));
+  const universes = [...universeCounts.entries()]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || alphaCompare(a.name, b.name));
 
   return {
     totalArtworks: catalogue.items.length,
-    vietnameseCount: availVietnameseCount,
+    vietnameseCount,
     categories,
     topCategories,
     ranks,
     credits,
     universes
   };
-}
-
-export function buildFilterFacets(catalogue: Catalogue): FilterFacetData {
-  return computeDynamicFacets(catalogue, {});
 }
