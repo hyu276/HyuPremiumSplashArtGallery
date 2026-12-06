@@ -128,12 +128,12 @@ export function buildChampionFaqItems(category: string, items: Artwork[]): Champ
 
   return [
     {
-      question: `Bộ sưu tập ${category} fanart tại HYU PREMIUM có những skin nào?`,
+      question: `Bộ sưu tập ${category} fanart tại Hyu Premium có những skin nào?`,
       answer: `Trang này tổng hợp ${items.length} tranh vẽ ${category} fanart, splash art và trang phục sáng tạo fanmade trong Liên Quân Mobile${vnAnswer}. Các mẫu nổi bật gồm: ${topNames}.`
     },
     {
       question: `Các trang phục ${category} ở đây là skin sáng tạo fanmade hay ảnh vẽ?`,
-      answer: `Tất cả tác phẩm ${category} trên HYU PREMIUM đều là splash art và concept sáng tạo skin fanmade do các nghệ sĩ (${credits}) vẽ và tuyển chọn theo từng hạng skin.`
+      answer: `Tất cả tác phẩm ${category} trên Hyu Premium đều là splash art và concept sáng tạo skin fanmade do các nghệ sĩ (${credits}) vẽ và tuyển chọn theo từng hạng skin.`
     },
     {
       question: `Làm sao xem chi tiết ảnh lớn và lọc splash art ${category}?`,
@@ -240,7 +240,7 @@ export function buildChampionsIndexMetadata(
   const path = '/champions';
   const url = `${siteUrl}${path}`;
   const title = 'Tướng Liên Quân Fanart, Skin Fanmade & Splash Art Sáng Tạo';
-  const description = `Khám phá bộ sưu tập tranh vẽ fanart, splash art và trang phục sáng tạo skin fanmade của ${categories.length} tướng Liên Quân Mobile (Arena of Valor) tại HYU PREMIUM.`;
+  const description = `Khám phá bộ sưu tập tranh vẽ fanart, splash art và trang phục sáng tạo skin fanmade của ${categories.length} tướng Liên Quân Mobile (Arena of Valor) tại Hyu Premium.`;
   const leadCategory = categories[0];
   const leadItem = leadCategory ? catalogue.items.find((item) => item.category === leadCategory) : catalogue.items[0];
   const socialImage = leadItem ? artworkPreview(leadItem, 1600) : '';
@@ -332,9 +332,9 @@ export function buildChampionsIndexJsonLd(
         '@type': 'CollectionPage',
         '@id': `${pageUrl}#collection`,
         url: pageUrl,
-        name: 'Tướng Liên Quân Fanart, Skin Fanmade & Splash Art - HYU PREMIUM',
-        description: `Danh sách ${categories.length} tướng có tranh vẽ fanart, skin sáng tạo và splash art trong HYU PREMIUM.`,
-        isPartOf: { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: `${siteUrl}/homepage`, name: siteName },
+        name: 'Tướng Liên Quân Fanart, Skin Fanmade & Splash Art - Hyu Premium',
+        description: `Danh sách ${categories.length} tướng có tranh vẽ fanart, skin sáng tạo và splash art trong Hyu Premium.`,
+        isPartOf: { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: `${siteUrl}/`, name: siteName },
         about: GAME_ENTITY,
         inLanguage: 'vi-VN',
         mainEntity: {
@@ -353,7 +353,7 @@ export function buildChampionsIndexJsonLd(
         '@type': 'BreadcrumbList',
         '@id': `${pageUrl}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'HYU PREMIUM', item: `${siteUrl}/homepage` },
+          { '@type': 'ListItem', position: 1, name: 'Hyu Premium', item: `${siteUrl}/homepage` },
           { '@type': 'ListItem', position: 2, name: 'Tướng Fanart', item: pageUrl }
         ]
       }
@@ -393,7 +393,7 @@ export function buildChampionDetailJsonLd(
         url: profile.url,
         name: profile.title,
         description: profile.description,
-        isPartOf: { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: `${siteUrl}/homepage`, name: siteName },
+        isPartOf: { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: `${siteUrl}/`, name: siteName },
         primaryImageOfPage: { '@id': `${profile.url}#primary-image` },
         breadcrumb: { '@id': `${profile.url}#breadcrumb` },
         inLanguage: 'vi-VN',
@@ -454,7 +454,7 @@ export function buildChampionDetailJsonLd(
         '@type': 'BreadcrumbList',
         '@id': `${profile.url}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'HYU PREMIUM', item: `${siteUrl}/homepage` },
+          { '@type': 'ListItem', position: 1, name: 'Hyu Premium', item: `${siteUrl}/homepage` },
           { '@type': 'ListItem', position: 2, name: 'Tướng Fanart', item: `${siteUrl}/champions` },
           { '@type': 'ListItem', position: 3, name: `${category} Fanart`, item: profile.url }
         ]

@@ -170,7 +170,7 @@ export default async function ChampionsPage({ params, searchParams }: PageProps)
           <p className="champions-kicker">Character catalogue</p>
           <h1 id="champions-heading">Tướng</h1>
           <p className="champions-copy">
-            Chọn một nhân vật để xem toàn bộ trang phục hiện có trong thư viện HYU PREMIUM.
+            Chọn một nhân vật để xem toàn bộ trang phục hiện có trong thư viện Hyu Premium.
           </p>
           <nav className="champions-sortbar" aria-label="Sắp xếp danh sách tướng">
             <span className="champions-sort-label">Sắp xếp</span>

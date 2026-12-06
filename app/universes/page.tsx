@@ -5,15 +5,18 @@ import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
 import TaxonomyGalleryClient from '@/components/TaxonomyGalleryClient';
 import { artworkTaxonomyGroups, getCatalogue, siteUrl } from '@/lib/catalogue';
 import '../taxonomy-redesign.css';
+import { metadataForPath } from '@/lib/seo';
 
 export const revalidate=300;
 
-export const metadata:Metadata={
-  title:'Dòng trang phục - Fanart & Splash Art Đa Vũ Trụ | HYU PREMIUM',
-  description:'Khám phá tranh vẽ fanart, splash art và skin sáng tạo HYU PREMIUM theo từng dòng trang phục đa vũ trụ.',
-  alternates:{canonical:`${siteUrl}/universes`},
-  openGraph:{title:'Dòng trang phục - HYU PREMIUM',description:'Khám phá splash art HYU PREMIUM theo từng dòng trang phục.',url:`${siteUrl}/universes`,type:'website',locale:'vi_VN'}
-};
+export async function generateMetadata():Promise<Metadata>{
+  return metadataForPath('/universes',{
+    title:'Dòng trang phục - Fanart & Splash Art Đa Vũ Trụ',
+    description:'Khám phá tranh vẽ fanart, splash art và skin sáng tạo Hyu Premium theo từng dòng trang phục đa vũ trụ.',
+    alternates:{canonical:`${siteUrl}/universes`},
+    openGraph:{title:'Dòng trang phục - Hyu Premium',description:'Khám phá splash art Hyu Premium theo từng dòng trang phục.',url:`${siteUrl}/universes`,type:'website',locale:'vi_VN'}
+  });
+}
 
 export default async function UniversesPage(){
   const catalogue=await getCatalogue();
@@ -28,9 +31,9 @@ export default async function UniversesPage(){
     <main className="tax-page">
       <section className="tax-hero">
         <div className="tax-hero-main">
-          <p className="tax-kicker"><i aria-hidden="true"/> HYU PREMIUM / Universe catalogue</p>
+          <p className="tax-kicker"><i aria-hidden="true"/> Hyu Premium / Universe catalogue</p>
           <h1>Dòng trang phục<br/><em>đa vũ trụ.</em></h1>
-          <p className="tax-hero-desc">Khám phá các thế giới và tuyến bối cảnh lớn nơi nhiều bộ trang phục giao thoa — lọc nhanh từng skinline bên trong mỗi vũ trụ.</p>
+          <p className="tax-hero-desc">Khám phá các thế giới và tuyến bối cảnh lớn nơi nhiều bộ trang phục giao thoa - lọc nhanh từng skinline bên trong mỗi vũ trụ.</p>
         </div>
         <div className="tax-hero-aside">
           <div className="tax-stats" aria-label="Thống kê dòng trang phục">
@@ -46,7 +49,7 @@ export default async function UniversesPage(){
 
       <section className="tax-closing">
         <div>
-          <p className="tax-closing-eyebrow">HYU PREMIUM / UNIVERSES</p>
+          <p className="tax-closing-eyebrow">Hyu Premium / UNIVERSES</p>
           <h2>Từ một thế giới lớn<br/>đến từng <em>khoảnh khắc.</em></h2>
         </div>
         <div className="tax-closing-aside">

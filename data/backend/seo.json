@@ -1,7 +1,7 @@
 {
   "global": {
     "site_url": "https://hyupremium.vercel.app",
-    "site_name": "Hyu Premium's AOV Gallery",
+    "site_name": "Hyu Premium",
     "ai_crawlers": {
       "GPTBot": true,
       "bingbot": true,
@@ -11,8 +11,8 @@
       "PerplexityBot": true,
       "Google-Extended": true
     },
-    "llms_summary": "HYU PREMIUM là thư viện splash art game được tuyển chọn và quản lý thủ công, với các trang tác phẩm cố định được tổ chức theo nhân vật, hạng skin và credit ảnh.",
-    "default_title": "HYU PREMIUM - Thư viện Splash Art Game",
+    "llms_summary": "Hyu Premium là thư viện splash art game được tuyển chọn và quản lý thủ công, với các trang tác phẩm cố định được tổ chức theo nhân vật, hạng skin và credit ảnh.",
+    "default_title": "Hyu Premium - Thư viện Splash Art Game",
     "default_locale": "vi_VN",
     "llms_key_pages": [
       "/homepage",
@@ -25,7 +25,7 @@
       "/news",
       "/blog"
     ],
-    "title_template": "%s | HYU PREMIUM",
+    "title_template": "%s | Hyu Premium",
     "default_og_image": "",
     "default_description": "Thư viện splash art game được tuyển chọn, có thể tìm kiếm và lọc theo nhân vật, danh mục, hạng skin và credit ảnh.",
     "google_site_verification": "KMBRePIo30hKHau-mQc3tM_H0bELdtJRxXfo8I1PDGE"

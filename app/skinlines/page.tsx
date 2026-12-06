@@ -5,15 +5,18 @@ import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
 import TaxonomyGalleryClient from '@/components/TaxonomyGalleryClient';
 import { artworkTaxonomyGroups, getCatalogue, siteUrl } from '@/lib/catalogue';
 import '../taxonomy-redesign.css';
+import { metadataForPath } from '@/lib/seo';
 
 export const revalidate=300;
 
-export const metadata:Metadata={
-  title:'Trang phục theo bộ - Fanart & Skin Sáng Tạo | HYU PREMIUM',
-  description:'Khám phá tranh vẽ fanart, splash art và skin sáng tạo HYU PREMIUM theo từng bộ trang phục.',
-  alternates:{canonical:`${siteUrl}/skinlines`},
-  openGraph:{title:'Trang phục theo bộ - HYU PREMIUM',description:'Khám phá splash art HYU PREMIUM theo từng bộ trang phục.',url:`${siteUrl}/skinlines`,type:'website',locale:'vi_VN'}
-};
+export async function generateMetadata():Promise<Metadata>{
+  return metadataForPath('/skinlines',{
+    title:'Trang phục theo bộ - Fanart & Skin Sáng Tạo',
+    description:'Khám phá tranh vẽ fanart, splash art và skin sáng tạo Hyu Premium theo từng bộ trang phục.',
+    alternates:{canonical:`${siteUrl}/skinlines`},
+    openGraph:{title:'Trang phục theo bộ - Hyu Premium',description:'Khám phá splash art Hyu Premium theo từng bộ trang phục.',url:`${siteUrl}/skinlines`,type:'website',locale:'vi_VN'}
+  });
+}
 
 export default async function SkinlinesPage(){
   const catalogue=await getCatalogue();
@@ -28,7 +31,7 @@ export default async function SkinlinesPage(){
     <main className="tax-page">
       <section className="tax-hero">
         <div className="tax-hero-main">
-          <p className="tax-kicker"><i aria-hidden="true"/> HYU PREMIUM / Skinline catalogue</p>
+          <p className="tax-kicker"><i aria-hidden="true"/> Hyu Premium / Skinline catalogue</p>
           <h1>Trang phục<br/><em>theo bộ.</em></h1>
           <p className="tax-hero-desc">Khám phá từng bộ trang phục fanart và skin sáng tạo qua lưới trưng bày 16:9, tìm kiếm tức thì và trình xem độ phân giải cao.</p>
         </div>
@@ -46,7 +49,7 @@ export default async function SkinlinesPage(){
 
       <section className="tax-closing">
         <div>
-          <p className="tax-closing-eyebrow">HYU PREMIUM / SKINLINES</p>
+          <p className="tax-closing-eyebrow">Hyu Premium / SKINLINES</p>
           <h2>Mỗi bộ sưu tập mang<br/>một dấu ấn <em>riêng.</em></h2>
         </div>
         <div className="tax-closing-aside">
