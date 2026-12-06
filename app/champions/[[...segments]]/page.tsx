@@ -8,7 +8,6 @@ import { championCardImage, getCatalogue, siteUrl, slug, type Artwork, type Cata
 import {
   buildChampionDetailJsonLd,
   buildChampionDetailMetadata,
-  buildChampionFaqItems,
   buildChampionsIndexJsonLd,
   buildChampionsIndexMetadata,
   pickChampionRepresentative,
@@ -57,13 +56,6 @@ function orderChampionItems(category: string, items: Artwork[], catalogue: Catal
   const highlighted = sortChampionItemsByHighlight(items);
   const representative = pickChampionRepresentative(category, items, catalogue);
   return [representative, ...highlighted.filter((item) => item.id !== representative.id)];
-}
-
-function buildChampionSummaryText(category: string, items: Artwork[]): string {
-  const vnCount = items.filter((item) => item.isVietnameseSkin).length;
-  const credits = [...new Set(items.map((item) => item.credit).filter(Boolean))].slice(0, 5).join(', ');
-  const vnText = vnCount > 0 ? `, bao gồm ${vnCount} skin Việt Nam tự làm` : '';
-  return `Bộ sưu tập ${items.length} tác phẩm vẽ ${category} fanart, splash art và trang phục sáng tạo skin fanmade Liên Quân Mobile tại HYU PREMIUM${vnText}. Nghệ sĩ thực hiện: ${credits}.`;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -121,7 +113,6 @@ export default async function ChampionsPage({ params, searchParams }: PageProps)
       catalogue
     );
     const canonicalPath = `/champions/${canonicalSlug}`;
-    const canonicalUrl = `${siteUrl}${canonicalPath}`;
     const [global, override] = await Promise.all([
       getSeoGlobalSettings(),
       getSeoOverride(canonicalPath)
@@ -135,13 +126,7 @@ export default async function ChampionsPage({ params, searchParams }: PageProps)
         <SiteHeader />
         <CatalogueFreshnessGuard revision={catalogue.revision} />
         <main className="champions-page champions-detail-page">
-          <ChampionSkinsClient
-            category={requestedCategory}
-            canonicalUrl={canonicalUrl}
-            items={items}
-            summaryText={buildChampionSummaryText(requestedCategory, items)}
-            faqItems={buildChampionFaqItems(requestedCategory, items)}
-          />
+          <ChampionSkinsClient category={requestedCategory} items={items} />
         </main>
         <SiteFooter />
         <script
@@ -182,10 +167,10 @@ export default async function ChampionsPage({ params, searchParams }: PageProps)
       <CatalogueFreshnessGuard revision={catalogue.revision} />
       <main className="champions-page champions-index-page">
         <section className="champions-index" aria-labelledby="champions-heading">
-          <p className="champions-kicker">Liên Quân Mobile · Fanart &amp; Skin Sáng Tạo</p>
-          <h1 id="champions-heading">Tướng Fanart</h1>
+          <p className="champions-kicker">Character catalogue</p>
+          <h1 id="champions-heading">Tướng</h1>
           <p className="champions-copy">
-            Chọn một nhân vật để xem toàn bộ tranh vẽ fanart, splash art và trang phục sáng tạo skin fanmade hiện có trong thư viện HYU PREMIUM.
+            Chọn một nhân vật để xem toàn bộ trang phục hiện có trong thư viện HYU PREMIUM.
           </p>
           <nav className="champions-sortbar" aria-label="Sắp xếp danh sách tướng">
             <span className="champions-sort-label">Sắp xếp</span>
@@ -228,7 +213,7 @@ export default async function ChampionsPage({ params, searchParams }: PageProps)
                     />
                   </span>
                   <strong>{category}</strong>
-                  <span>{itemCount} fanart · trang phục</span>
+                  <span>{itemCount} trang phục</span>
                 </Link>
               );
             })}
