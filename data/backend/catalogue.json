@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-06T03:38:32.662Z",
+  "generatedAt": "2026-12-06T05:10:43.593Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -10833,22 +10833,10 @@
       "category": "Butterfly",
       "rank": "S+",
       "rankOrder": 2,
-      "credit": "Sol",
+      "credit": "Nhie",
       "universes": [],
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/xich-diem-long-kiem-c42a7db72f1f-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/xich-diem-long-kiem-c42a7db72f1f-1600.webp",
-      "tags": [],
-      "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-11-13T14:07:14.751Z",
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/xich-diem-long-kiem-3c18cc9f7314fa1a.jpg",
-        "width": 2048,
-        "height": 1143,
-        "bytes": 341227,
-        "mimeType": "image/jpeg",
-        "sha256": "3c18cc9f7314fa1a8cd4348c418b1b2e24040682c17c1b63e5d7ee18cc423cc7"
-      },
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/xich-diem-long-kiem-c42a7db72f1f-640.webp",
@@ -10871,7 +10859,19 @@
           "bytes": 119400,
           "mimeType": "image/webp"
         }
-      }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/xich-diem-long-kiem-3c18cc9f7314fa1a.jpg",
+        "width": 2048,
+        "height": 1143,
+        "bytes": 341227,
+        "mimeType": "image/jpeg",
+        "sha256": "3c18cc9f7314fa1a8cd4348c418b1b2e24040682c17c1b63e5d7ee18cc423cc7"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-06T05:09:57.818Z"
     },
     {
       "id": "yokynslayder",
