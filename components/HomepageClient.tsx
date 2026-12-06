@@ -18,6 +18,7 @@ import {
   artworkPreview,
   artworkSrcSet,
   normSearchText,
+  slug,
   type Artwork
 } from '@/lib/catalogue';
 import { formatArtworkMetadata } from '@/lib/gallery-labels';
@@ -131,7 +132,7 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
   const handleHeroSearch = (event: React.FormEvent) => {
     event.preventDefault();
     const q = searchDraft.trim();
-    router.push(q ? `/character/?q=${encodeURIComponent(q)}` : '/character/');
+    router.push(q ? `/character?q=${encodeURIComponent(q)}` : '/character');
   };
 
   const stepSpotlight = (delta: number) => {
@@ -246,19 +247,19 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
             </form>
 
             <div className="prism-quick-links" aria-label="Lối tắt khám phá">
-              <Link className="prism-chip" href="/character/">
+              <Link className="prism-chip" href="/character">
                 Tạo bộ lọc thư viện
               </Link>
-              <Link className="prism-chip" href="/character/?vn=1">
+              <Link className="prism-chip" href="/character?vn=1">
                 Skin Việt Nam <span>{data.stats.totalVietnamese}</span>
               </Link>
               <Link
                 className="prism-chip"
-                href={`/character/?rank=${encodeURIComponent(data.stats.topRankLabel)}&sort=newest`}
+                href={`/character?rank=${encodeURIComponent(data.stats.topRankLabel)}&sort=newest`}
               >
                 {data.stats.topRankLabel} <span>{data.stats.totalTopRank}</span>
               </Link>
-              <Link className="prism-chip" href="/character/?view=all">
+              <Link className="prism-chip" href="/character?view=all">
                 Xem toàn bộ <span>{data.stats.totalArtworks}</span>
               </Link>
             </div>
@@ -423,7 +424,7 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
             </div>
             <Link
               className="chapter-link"
-              href={dropsTab === 'topRank' ? '/character/?view=all&sort=rank' : '/character/?view=all&sort=newest'}
+              href={dropsTab === 'topRank' ? '/character?view=all&sort=rank' : '/character?view=all&sort=newest'}
             >
               Xem tất cả →
             </Link>
@@ -456,7 +457,7 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
             <span className="chapter-count">{String(data.universes.length).padStart(2, '0')}</span>
           </div>
           <span className="chapter-line" aria-hidden="true"></span>
-          <Link className="chapter-link" href="/universes/">
+          <Link className="chapter-link" href="/universes">
             Trang Dòng trang phục ↗
           </Link>
         </div>
@@ -466,7 +467,7 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
             <Link
               key={uni.name}
               className={`portal-card${index < 3 ? ' is-lead' : ''}`}
-              href={`/character/?universe=${encodeURIComponent(uni.name)}`}
+              href={`/character?universe=${encodeURIComponent(uni.name)}`}
             >
               <img src={uni.coverUrl} alt={uni.name} loading="lazy" decoding="async" />
               <span className="portal-card-scrim" aria-hidden="true"></span>
@@ -526,6 +527,9 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
             >
               Tất cả {data.allChampions.length} tướng →
             </button>
+            <Link className="chapter-link" href="/champions">
+              Trang Tướng ↗
+            </Link>
           </div>
         </div>
 
@@ -535,9 +539,9 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
               <Link
                 key={champ.name}
                 className="character-card"
-                href={`/character/?category=${encodeURIComponent(champ.name)}`}
+                href={`/champions/${slug(champ.name)}`}
               >
-                <img src={champ.image} alt={champ.name} loading="lazy" decoding="async" />
+                <img src={champ.image} alt={`${champ.name} fanart`} loading="lazy" decoding="async" />
                 <span className="character-card-shade" aria-hidden="true"></span>
                 <span className="character-card-count">{champ.count} skin</span>
                 <span className="character-card-plate">
@@ -646,10 +650,10 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
           </p>
         </div>
         <div className="portal-closing-actions">
-          <Link className="portal-cta-primary" href="/character/">
+          <Link className="portal-cta-primary" href="/character">
             Tạo bộ lọc trong Thư viện →
           </Link>
-          <Link className="portal-cta-secondary" href="/character/?view=all">
+          <Link className="portal-cta-secondary" href="/character?view=all">
             Xem toàn bộ {data.stats.totalArtworks} tác phẩm
           </Link>
         </div>
@@ -696,10 +700,10 @@ export default function HomepageClient({ data }: { data: HomePageData }) {
                 <Link
                   key={champ.name}
                   className="champion-pill-card"
-                  href={`/character/?category=${encodeURIComponent(champ.name)}`}
+                  href={`/champions/${slug(champ.name)}`}
                   onClick={() => setChampionsModalOpen(false)}
                 >
-                  <img src={champ.image} alt={champ.name} loading="lazy" decoding="async" />
+                  <img src={champ.image} alt={`${champ.name} fanart`} loading="lazy" decoding="async" />
                   <span className="champion-pill-shade" aria-hidden="true"></span>
                   <span className="champion-pill-info">
                     <span className="champion-pill-name">{champ.name}</span>

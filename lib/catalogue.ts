@@ -7,6 +7,15 @@ import {
 } from '@/lib/credit-covers-shared';
 const CATALOGUE_SOURCE='https://raw.githubusercontent.com/hyu276/HyuPremiumSplashArtGallery/main/data/backend/catalogue.json';
 const CATALOGUE_CACHE_SECONDS=60;
+const CATALOGUE_CACHE_TTL_MS=CATALOGUE_CACHE_SECONDS*1000;
+
+let cachedCatalogueEntry:{value:Catalogue;expiresAt:number}|null=null;
+let inFlightCataloguePromise:Promise<Catalogue>|null=null;
+
+export function invalidateCatalogueMemoryCache(){
+  cachedCatalogueEntry=null;
+  inFlightCataloguePromise=null;
+}
 
 export type MediaVariant = {
   url: string;
@@ -242,10 +251,26 @@ function authoritativeCatalogue(source: BackendCatalogue): Catalogue {
 }
 
 export async function getCatalogue(): Promise<Catalogue> {
-  const response=await fetch(CATALOGUE_SOURCE,{next:{revalidate:CATALOGUE_CACHE_SECONDS,tags:['catalogue']}});
-  if(!response.ok)throw new Error(`Không thể tải catalogue mới từ GitHub (HTTP ${response.status}).`);
-  const source=await response.json() as BackendCatalogue;
-  return authoritativeCatalogue(source);
+  const now=Date.now();
+  if(cachedCatalogueEntry&&now<cachedCatalogueEntry.expiresAt){
+    return cachedCatalogueEntry.value;
+  }
+  if(inFlightCataloguePromise)return inFlightCataloguePromise;
+
+  inFlightCataloguePromise=(async ()=>{
+    try{
+      const response=await fetch(CATALOGUE_SOURCE,{cache:'no-store'});
+      if(!response.ok)throw new Error(`Không thể tải catalogue mới từ GitHub (HTTP ${response.status}).`);
+      const source=await response.json() as BackendCatalogue;
+      const value=authoritativeCatalogue(source);
+      cachedCatalogueEntry={value,expiresAt:Date.now()+CATALOGUE_CACHE_TTL_MS};
+      return value;
+    }finally{
+      inFlightCataloguePromise=null;
+    }
+  })();
+
+  return inFlightCataloguePromise;
 }
 
 function fallbackTaxonomyRepresentative(items:Artwork[]){return [...items].sort((a,b)=>b.rankOrder-a.rankOrder||alpha(a.id,b.id))[0];}
@@ -286,8 +311,40 @@ export function findArtwork(items: Artwork[], categorySlug?: string, artworkSlug
   return{category,artwork};
 }
 
-export function artworkPath(item: Artwork) { return `/character/${slug(item.category)}/${slug(item.name || item.id)}/`; }
-export function factualDescription(item: Artwork) { return item.description || `${item.name} là splash art của ${item.category} trong thư viện HYU PREMIUM. Hạng skin: ${item.rank}. Credit ảnh: ${item.credit}.`; }
+export function artworkPath(item: Artwork) { return `/character/${slug(item.category)}/${slug(item.name || item.id)}`; }
+export function factualDescription(item: Artwork) {
+  if (item.description) return item.description;
+  const universeClause = item.universes.length ? ` Dòng trang phục: ${item.universes.join(', ')}.` : '';
+  const vnClause = item.isVietnameseSkin ? ' Thuộc bộ sưu tập Skin Việt Nam tự làm.' : '';
+  return `${item.name} là tranh vẽ ${item.category} fanart, splash art và skin sáng tạo fanmade Liên Quân Mobile trong thư viện HYU PREMIUM. Hạng skin: ${item.rank}. Credit nghệ sĩ: ${item.credit}.${universeClause}${vnClause}`;
+}
+export function factualTags(item: Artwork): string[] {
+  const base = [
+    ...item.tags,
+    `${item.category} fanart`,
+    `${item.category} skin`,
+    `${item.category} splash art`,
+    `sáng tạo skin ${item.category}`,
+    `vẽ ${item.category}`,
+    `${item.category} ${item.name}`,
+    'skin fanmade Liên Quân',
+    'splash art Liên Quân',
+    ...item.skinlines,
+    ...item.universes,
+    ...(item.isVietnameseSkin ? ['skin Việt Nam Liên Quân', 'skin Việt Nam tự làm'] : [])
+  ];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const raw of base) {
+    const clean = String(raw || '').trim();
+    if (!clean) continue;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(clean);
+  }
+  return out;
+}
 
 export function normSearchText(value: string): string {
   return String(value ?? '')

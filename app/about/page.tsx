@@ -5,7 +5,7 @@ import { metadataForPath } from '@/lib/seo';
 import './about.css';
 
 export const revalidate=300;
-export async function generateMetadata():Promise<Metadata>{return metadataForPath('/about/',{title:'Giới thiệu',description:'Giới thiệu HYU PREMIUM và thư viện splash art kỹ thuật số được tuyển chọn, quản lý thủ công.',alternates:{canonical:'https://hyupremium.vercel.app/about/'}})}
+export async function generateMetadata():Promise<Metadata>{return metadataForPath('/about',{title:'Giới thiệu HYU PREMIUM - Cộng đồng vẽ & sáng tạo Skin Liên Quân',description:'Giới thiệu HYU PREMIUM và đội ngũ nghệ sĩ sáng tạo tranh vẽ fanart, skin fanmade và splash art Liên Quân Mobile.',alternates:{canonical:'https://hyupremium.vercel.app/about'}})}
 
 const SOCIALS=[['facebook','Facebook'],['tiktok','TikTok'],['instagram','Instagram'],['x','X'],['linkedin','LinkedIn'],['pinterest','Pinterest'],['artstation','ArtStation'],['deviantart','DeviantArt']] as const;
 type SocialKey=(typeof SOCIALS)[number][0];
