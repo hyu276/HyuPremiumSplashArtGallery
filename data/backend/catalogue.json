@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-06T18:13:07.250Z",
+  "generatedAt": "2026-12-06T18:17:39.044Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -5699,6 +5699,53 @@
       }
     },
     {
+      "id": "thanh-nguyet-tien-co",
+      "name": "Thanh Nguyệt Tiên Cơ",
+      "description": "",
+      "category": "Azzen'ka",
+      "rank": "S",
+      "rankOrder": 1,
+      "credit": "Laicute",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-nguyet-tien-co-0ae73a46819a-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-nguyet-tien-co-0ae73a46819a-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-nguyet-tien-co-0ae73a46819a-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 14390,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-nguyet-tien-co-0ae73a46819a-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 26708,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-nguyet-tien-co-0ae73a46819a-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 57052,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/thanh-nguyet-tien-co-43c1ab25429904a2.jpg",
+        "width": 2560,
+        "height": 1429,
+        "bytes": 317481,
+        "mimeType": "image/jpeg",
+        "sha256": "43c1ab25429904a2a260669aeb64b805d6621997b2b61383d0d3ae3a8ed13795"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-06T18:17:35.222Z"
+    },
+    {
       "id": "bach-khue-chien-giap",
       "name": "Bạch khuê chiến giáp",
       "description": "",
@@ -6429,53 +6476,6 @@
         "sha256": "d013196a7b308f95a822b0a21b96ed7651514f7e3dd3303bfccc6a338e22cf2d"
       },
       "skinline": "Nhật Nguyệt Đoạn Duyên"
-    },
-    {
-      "id": "thanh-nguyet-tien-co",
-      "name": "Thanh Nguyệt Tiên Cơ",
-      "description": "",
-      "category": "Azzen'ka",
-      "rank": "SS+",
-      "rankOrder": 4,
-      "credit": "Laicute",
-      "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-nguyet-tien-co-0ae73a46819a-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-nguyet-tien-co-0ae73a46819a-1600.webp",
-      "variants": {
-        "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-nguyet-tien-co-0ae73a46819a-640.webp",
-          "width": 640,
-          "height": 357,
-          "bytes": 14390,
-          "mimeType": "image/webp"
-        },
-        "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-nguyet-tien-co-0ae73a46819a-960.webp",
-          "width": 960,
-          "height": 536,
-          "bytes": 26708,
-          "mimeType": "image/webp"
-        },
-        "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-nguyet-tien-co-0ae73a46819a-1600.webp",
-          "width": 1600,
-          "height": 893,
-          "bytes": 57052,
-          "mimeType": "image/webp"
-        }
-      },
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/thanh-nguyet-tien-co-43c1ab25429904a2.jpg",
-        "width": 2560,
-        "height": 1429,
-        "bytes": 317481,
-        "mimeType": "image/jpeg",
-        "sha256": "43c1ab25429904a2a260669aeb64b805d6621997b2b61383d0d3ae3a8ed13795"
-      },
-      "tags": [],
-      "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-06T18:05:23.107Z"
     },
     {
       "id": "wave-hang-hieu-2",
@@ -30439,7 +30439,7 @@
     },
     {
       "id": "pentakill",
-      "name": "Pentakill",
+      "name": "Quét sạch",
       "description": "",
       "category": "Marja",
       "rank": "S+",
@@ -30482,7 +30482,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-06T18:05:41.292Z"
+      "updatedAt": "2026-12-06T18:17:15.769Z"
     },
     {
       "id": "quy-tan-nuong",
