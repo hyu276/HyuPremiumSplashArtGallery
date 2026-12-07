@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-07T03:41:54.132Z",
+  "generatedAt": "2026-12-07T03:42:37.939Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -15733,6 +15733,53 @@
       "skinline": "Hầu gái & Maid"
     },
     {
+      "id": "hau-gai-4",
+      "name": "Hầu Gái Cà Phê",
+      "description": "",
+      "category": "Dyadia",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Sol",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hau-gai-4-c42197a421a6-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hau-gai-4-c42197a421a6-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hau-gai-4-c42197a421a6-640.webp",
+          "width": 640,
+          "height": 358,
+          "bytes": 23172,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hau-gai-4-c42197a421a6-960.webp",
+          "width": 960,
+          "height": 537,
+          "bytes": 40704,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hau-gai-4-c42197a421a6-1600.webp",
+          "width": 1600,
+          "height": 895,
+          "bytes": 79258,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/hau-gai-4-651b05f0c0d11cd6.jpg",
+        "width": 1888,
+        "height": 1056,
+        "bytes": 424704,
+        "mimeType": "image/jpeg",
+        "sha256": "651b05f0c0d11cd64398c7d75f52b2134343f3e1574c812afded4c4c0c3f97fa"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-07T03:41:54.215Z"
+    },
+    {
       "id": "loi-he-thong",
       "name": "Lỗi hệ thống",
       "description": "",
@@ -24751,53 +24798,6 @@
           "mimeType": "image/webp"
         }
       }
-    },
-    {
-      "id": "hau-gai-4",
-      "name": "Hầu Gái",
-      "description": "",
-      "category": "Keera",
-      "rank": "S+",
-      "rankOrder": 2,
-      "credit": "Sol",
-      "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hau-gai-4-c42197a421a6-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hau-gai-4-c42197a421a6-1600.webp",
-      "variants": {
-        "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hau-gai-4-c42197a421a6-640.webp",
-          "width": 640,
-          "height": 358,
-          "bytes": 23172,
-          "mimeType": "image/webp"
-        },
-        "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hau-gai-4-c42197a421a6-960.webp",
-          "width": 960,
-          "height": 537,
-          "bytes": 40704,
-          "mimeType": "image/webp"
-        },
-        "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hau-gai-4-c42197a421a6-1600.webp",
-          "width": 1600,
-          "height": 895,
-          "bytes": 79258,
-          "mimeType": "image/webp"
-        }
-      },
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/hau-gai-4-651b05f0c0d11cd6.jpg",
-        "width": 1888,
-        "height": 1056,
-        "bytes": 424704,
-        "mimeType": "image/jpeg",
-        "sha256": "651b05f0c0d11cd64398c7d75f52b2134343f3e1574c812afded4c4c0c3f97fa"
-      },
-      "tags": [],
-      "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-07T03:40:40.850Z"
     },
     {
       "id": "he-ma-quai",
