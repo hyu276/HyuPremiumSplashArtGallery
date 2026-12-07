@@ -155,9 +155,6 @@ export default async function About() {
               <p className="about-section-eyebrow">Thành viên &amp; Tác giả</p>
               <h2 id="team-heading">Đội ngũ Hyu Premium</h2>
             </div>
-            <p className="about-team-note">
-              Từ vị trí #08 trở đi được sắp xếp theo số lượng tác phẩm đóng góp trên thư viện.
-            </p>
           </div>
 
           {team.length ? (
