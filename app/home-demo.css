@@ -421,7 +421,7 @@
   align-items: center;
   gap: clamp(10px, 1vw, 16px);
   margin-bottom: clamp(0.45rem, 0.85vw, 0.85rem);
-  font-size: clamp(1rem, 1.45vw, 1.45rem);
+  font-size: clamp(1.33rem, 1.93vw, 1.93rem);
   line-height: 1.2;
 }
 
@@ -2451,7 +2451,7 @@ footer {
   .hero-spotlight-card.art-card.expanded .card-meta-line {
     gap: 8px;
     margin-bottom: 8px;
-    font-size: clamp(13px, 3.7vw, 17px);
+    font-size: clamp(17px, 4.9vw, 23px);
   }
 
   .hero-spotlight-card.art-card.expanded .card-copy strong {

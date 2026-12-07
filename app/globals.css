@@ -93,20 +93,22 @@
 .art-card.expanded .card-copy{bottom:clamp(8px,1.15vw,18px)}
 .art-card.expanded .card-copy strong,
 .taxonomy-expanded-copy>.taxonomy-expanded-title{line-height:1.06!important;padding-block:.04em .02em}
-.art-card.expanded .card-meta-line{align-items:center;gap:clamp(12px,1.2vw,20px);margin-bottom:clamp(.55rem,1.15vw,1.15rem);font-size:clamp(1.15rem,1.9vw,1.85rem);line-height:1.2}
+.art-card.expanded .card-meta-line{align-items:center;gap:clamp(12px,1.2vw,20px);margin-bottom:clamp(.55rem,1.15vw,1.15rem);font-size:clamp(1.53rem,2.53vw,2.47rem);line-height:1.2}
+.art-card.expanded .card-meta-line .card-credit,
+.taxonomy-expanded-copy .card-meta-line .card-credit{padding-inline:.08em}
 .art-card.expanded .card-description{order:-1;margin-top:0;margin-bottom:.6rem}
 .art-card.expanded .expand-mark{bottom:clamp(10px,1.25vw,20px);right:clamp(1rem,1.6vw,1.8rem)}
-.taxonomy-expanded-copy .card-meta-line{align-items:center;gap:clamp(12px,1.2vw,20px);margin-bottom:clamp(.55rem,1.15vw,1.15rem);font-size:clamp(1.15rem,1.9vw,1.85rem);line-height:1.2}
+.taxonomy-expanded-copy .card-meta-line{align-items:center;gap:clamp(12px,1.2vw,20px);margin-bottom:clamp(.55rem,1.15vw,1.15rem);font-size:clamp(1.53rem,2.53vw,2.47rem);line-height:1.2}
 .taxonomy-expanded-copy{bottom:clamp(8px,1.15vw,18px)}
 .taxonomy-expanded-description{position:relative}
 @media(max-width:760px){
   
   .art-card .card-meta-line{gap:4px;margin-bottom:3px;font-size:clamp(7px,2vw,9px)}
   .art-card.expanded .card-copy{bottom:7px}
-  .art-card.expanded .card-meta-line{gap:8px;margin-bottom:8px;font-size:clamp(13px,3.7vw,17px);line-height:1.2}
+  .art-card.expanded .card-meta-line{gap:8px;margin-bottom:8px;font-size:clamp(17px,4.9vw,23px);line-height:1.2}
   .art-card.expanded .expand-mark{bottom:10px;right:12px}
   .taxonomy-expanded-copy{bottom:7px}
-  .taxonomy-expanded-copy .card-meta-line{gap:8px;margin-bottom:8px;font-size:clamp(13px,3.7vw,17px);line-height:1.2}
+  .taxonomy-expanded-copy .card-meta-line{gap:8px;margin-bottom:8px;font-size:clamp(17px,4.9vw,23px);line-height:1.2}
 }
 
 /* Gallery text contrast, approved demo: 55% compact edge shadow (no opaque plate). */
@@ -133,11 +135,10 @@
 /* paint-order fills glyph interiors after the black stroke is drawn. */
 .art-card.expanded .card-copy .card-title,
 .taxonomy-expanded-stage .taxonomy-expanded-copy .taxonomy-expanded-title {
-  -webkit-text-stroke: min(0.075em, 50pt) #000;
+  -webkit-text-stroke: min(0.08em, 50pt) #000;
   paint-order: stroke fill;
-  text-shadow: 0 0 12px rgba(0,0,0,.9),
-               0 0 26px rgba(0,0,0,.72),
-               0 3px 42px rgba(0,0,0,.55);
+  text-shadow: none;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.95)) drop-shadow(0 4px 10px rgba(0,0,0,.85));
 }
 .art-card.expanded .card-copy .card-meta-line,
 .art-card.expanded .card-copy .card-meta-line *,
@@ -145,11 +146,10 @@
 .taxonomy-expanded-stage .taxonomy-expanded-copy .card-meta-line,
 .taxonomy-expanded-stage .taxonomy-expanded-copy .card-meta-line *,
 .taxonomy-expanded-stage .taxonomy-expanded-copy .taxonomy-expanded-description {
-  -webkit-text-stroke: min(0.08em, 50pt) #000;
+  -webkit-text-stroke: min(0.09em, 50pt) #000;
   paint-order: stroke fill;
-  text-shadow: 0 0 9px rgba(0,0,0,.92),
-               0 0 20px rgba(0,0,0,.72),
-               0 2px 32px rgba(0,0,0,.52);
+  text-shadow: none;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.95)) drop-shadow(0 3px 8px rgba(0,0,0,.85));
 }
 
 
