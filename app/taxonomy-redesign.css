@@ -164,7 +164,7 @@
 
 .tax-toolbar {
   position: sticky;
-  top: 0;
+  top: var(--sticky-toolbar-top, 0px);
   z-index: 50;
   background: rgba(8, 9, 8, 0.94);
   backdrop-filter: blur(14px);
@@ -175,6 +175,7 @@
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
+  transition: top 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .tax-search-box {
@@ -905,6 +906,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .tax-toolbar,
   .tax-drawer,
   .tax-card-img,
   .tax-index-toggle {

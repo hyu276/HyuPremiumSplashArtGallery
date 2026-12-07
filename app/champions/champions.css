@@ -1,4 +1,4 @@
-.champions-page{--champ-ink:#0a1428;--champ-gold:#c8aa6e;--champ-gold-hover:#d3bb8b;--champ-muted:#818893;--champ-line:#d5d7d8;--champ-edge:clamp(20px,4vw,64px);min-height:calc(100vh - 74px);background:#fff;color:var(--champ-ink)}
+.champions-page{--champ-ink:#0a1428;--champ-gold:#c8aa6e;--champ-gold-hover:#d3bb8b;--champ-muted:#818893;--champ-line:#d5d7d8;--champ-edge:clamp(20px,4vw,64px);min-height:calc(100vh - var(--site-header-h, 64px));background:#fff;color:var(--champ-ink)}
 .champions-page img{display:block;width:100%;height:100%}
 .champions-index{max-width:1600px;margin:0 auto;padding:clamp(52px,7vw,96px) var(--champ-edge) 88px}
 .champions-kicker,.champion-skins-kicker{margin:0 0 12px;color:var(--champ-gold);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
@@ -14,8 +14,8 @@
 .champion-card strong{display:block;margin-top:14px;color:var(--champ-gold);font-family:var(--font-hyu-serif),Georgia,"Times New Roman",serif;font-size:17px;font-style:italic;font-weight:700;letter-spacing:.045em;line-height:1.2;text-transform:uppercase}
 .champion-card>span:last-child{display:block;margin-top:5px;color:#929292;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 
-.champions-detail-page{min-height:calc(100vh - 74px)}
-.champion-skins-section{--carousel-n-up:5;--carousel-gap:16px;min-height:calc(100vh - 74px);padding:clamp(38px,5vw,64px) 0 clamp(44px,6vw,80px);background:#fff}
+.champions-detail-page{min-height:calc(100vh - var(--site-header-h, 64px))}
+.champion-skins-section{--carousel-n-up:5;--carousel-gap:16px;min-height:calc(100vh - var(--site-header-h, 64px));padding:clamp(38px,5vw,64px) 0 clamp(44px,6vw,80px);background:#fff}
 .champion-skins-inner{position:relative;max-width:1600px;margin:0 auto;padding:0 var(--champ-edge)}
 .champion-skins-topline{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:28px}
 .champion-skins-topline h1{margin:0;font-family:var(--font-hyu-serif),Georgia,"Times New Roman",serif;font-size:clamp(28px,3vw,42px);font-style:italic;font-weight:700;line-height:1.1;text-transform:uppercase}
@@ -50,11 +50,11 @@
 
 @media(max-width:1100px){.champions-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){
-  .champions-page{min-height:calc(100vh - 61px)}
+  .champions-page{min-height:calc(100vh - var(--site-header-h, 56px))}
   .champions-index{padding-top:42px}
   .champions-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
   .champion-card strong{font-size:14px}
-  .champion-skins-section{--carousel-n-up:4;min-height:calc(100vh - 61px);padding-top:24px}
+  .champion-skins-section{--carousel-n-up:4;min-height:calc(100vh - var(--site-header-h, 56px));padding-top:24px}
   .champion-skins-topline{align-items:flex-end;margin-bottom:18px}
   .champion-back-link{font-size:10px}
   .champion-skin-label{min-height:30px;font-size:10px;line-height:14px}

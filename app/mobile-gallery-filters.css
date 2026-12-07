@@ -2,7 +2,7 @@
   .desktop-filter-deck{display:none!important}
   body:has(.mobile-filter-layer.is-open){overflow:hidden}
 
-  .mobile-filter-launcher-shell{position:sticky;top:0;z-index:85;display:grid;grid-template-columns:minmax(0,1fr);width:calc(100% - 8vw);margin:.72rem 4vw .35rem;isolation:isolate}
+  .mobile-filter-launcher-shell{position:sticky;top:var(--sticky-toolbar-top, 0px);z-index:85;display:grid;grid-template-columns:minmax(0,1fr);width:calc(100% - 8vw);margin:.72rem 4vw .35rem;isolation:isolate;transition:top 200ms cubic-bezier(.22,1,.36,1)}
   .mobile-filter-launcher-shell.has-search{grid-template-columns:minmax(0,1fr) 48px}
   .mobile-filter-launcher{position:relative;display:flex;width:100%;min-height:48px;margin:0;padding:0 14px;align-items:center;gap:10px;border:1px solid rgba(67,220,255,.34);background:rgba(8,9,8,.99);color:var(--paper);text-align:left;font-size:.62rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 8px 20px rgba(0,0,0,.24);isolation:isolate}
   .mobile-filter-launcher:hover,.mobile-filter-launcher:focus-visible{border-color:var(--brand);outline:none}
