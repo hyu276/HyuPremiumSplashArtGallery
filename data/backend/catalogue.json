@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-07T06:42:49.873Z",
+  "generatedAt": "2026-12-07T06:56:17.306Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -20912,6 +20912,53 @@
           "width": 1600,
           "height": 893,
           "bytes": 123808,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
+      "id": "o-cong-lang-tu-2027",
+      "name": "Đồ công lãng tử: 2027",
+      "description": "",
+      "category": "Hayate",
+      "rank": "SSS+",
+      "rankOrder": 6,
+      "credit": "Hyu",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/o-cong-lang-tu-2027-2502c5553ac4-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/o-cong-lang-tu-2027-2502c5553ac4-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": true,
+      "updatedAt": "2026-12-07T06:56:03.994Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/o-cong-lang-tu-2027-0eb2723f883d3c1e.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 1092983,
+        "mimeType": "image/jpeg",
+        "sha256": "0eb2723f883d3c1e3f2b6e40c71c2d1eebc726155fd92c9d3c6a25bdc1dae6f4"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/o-cong-lang-tu-2027-2502c5553ac4-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 26194,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/o-cong-lang-tu-2027-2502c5553ac4-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 47430,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/o-cong-lang-tu-2027-2502c5553ac4-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 97558,
           "mimeType": "image/webp"
         }
       }
