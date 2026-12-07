@@ -145,9 +145,6 @@ export default async function About() {
               <span className="about-count-pill">
                 <strong>{team.length}</strong> Thành viên &amp; Nghệ sĩ
               </span>
-              <Link className="about-gallery-link" href="/character">
-                Khám phá thư viện tác phẩm →
-              </Link>
             </div>
           </div>
         </section>
@@ -178,7 +175,10 @@ export default async function About() {
                 const visibleSocials = getVisibleSocials(member);
 
                 return (
-                  <article className={`team-card${src ? '' : ' is-placeholder'}`} key={member.id}>
+                  <article
+                    className={`team-card${src ? '' : ' is-placeholder'}${member.artworkCount > 0 ? ' is-linked' : ''}`}
+                    key={member.id}
+                  >
                     {src ? (
                       <img
                         src={src}
@@ -190,25 +190,24 @@ export default async function About() {
                       />
                     ) : (
                       <div className="team-placeholder" aria-hidden="true">
-                        <span className="team-placeholder-badge">Chưa có ảnh</span>
                         <span className="team-placeholder-monogram">{initialsForName(member.name)}</span>
                       </div>
                     )}
                     <div className="team-fade" aria-hidden="true" />
+                    {member.artworkCount > 0 ? (
+                      <Link
+                        className="team-card-cover"
+                        href={`/character?credit=${encodeURIComponent(member.name)}`}
+                        prefetch={false}
+                        aria-label={`Xem ${member.artworkCount} tác phẩm của ${member.name}`}
+                      />
+                    ) : null}
                     <div className="team-overlay">
-                      <div className="team-topline">
-                        <span className="team-index">{String(index + 1).padStart(2, '0')}</span>
-                        {member.artworkCount > 0 ? (
-                          <Link
-                            className="team-work-link"
-                            href={`/character?credit=${encodeURIComponent(member.name)}`}
-                            prefetch={false}
-                          >
-                            {member.artworkCount} tác phẩm →
-                          </Link>
-                        ) : null}
-                      </div>
+                      <span className="team-index">{String(index + 1).padStart(2, '0')}</span>
                       <h3>{member.name}</h3>
+                      {member.artworkCount > 0 ? (
+                        <p className="team-work-count">{member.artworkCount} tác phẩm</p>
+                      ) : null}
                       {visibleSocials.length ? (
                         <div className="team-socials" aria-label={`Liên kết của ${member.name}`}>
                           {visibleSocials.map(({ key, label, url }) => (
