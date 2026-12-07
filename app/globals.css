@@ -105,10 +105,10 @@
   
   .art-card .card-meta-line{gap:4px;margin-bottom:3px;font-size:clamp(7px,2vw,9px)}
   .art-card.expanded .card-copy{bottom:7px}
-  .art-card.expanded .card-meta-line{gap:8px;margin-bottom:8px;font-size:clamp(17px,4.9vw,23px);line-height:1.2}
+  .art-card.expanded .card-meta-line{gap:6px;margin-bottom:4px;font-size:clamp(11px,3vw,14px);line-height:1.2}
   .art-card.expanded .expand-mark{bottom:10px;right:12px}
   .taxonomy-expanded-copy{bottom:7px}
-  .taxonomy-expanded-copy .card-meta-line{gap:8px;margin-bottom:8px;font-size:clamp(17px,4.9vw,23px);line-height:1.2}
+  .taxonomy-expanded-copy .card-meta-line{gap:6px;margin-bottom:4px;font-size:clamp(11px,3vw,14px);line-height:1.2}
 }
 
 /* Gallery text contrast, approved demo: 55% compact edge shadow (no opaque plate). */

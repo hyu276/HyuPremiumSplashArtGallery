@@ -2449,9 +2449,9 @@ footer {
   }
 
   .hero-spotlight-card.art-card.expanded .card-meta-line {
-    gap: 8px;
-    margin-bottom: 8px;
-    font-size: clamp(17px, 4.9vw, 23px);
+    gap: 6px;
+    margin-bottom: 4px;
+    font-size: clamp(11px, 3vw, 14px);
   }
 
   .hero-spotlight-card.art-card.expanded .card-copy strong {
