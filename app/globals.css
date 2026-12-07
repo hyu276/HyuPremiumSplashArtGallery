@@ -90,7 +90,7 @@
 .card-meta-divider{flex:none;color:#c6d1cd;opacity:.83}
 .card-meta-line .card-credit{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#f5f7f1;font-size:inherit;font-weight:750;letter-spacing:.02em;text-transform:none}
 
-.art-card.expanded .card-copy{bottom:clamp(8px,1.15vw,18px)}
+.art-card.expanded .card-copy{bottom:clamp(8px,1.15vw,18px);transform:scale(.9);transform-origin:left bottom}
 .art-card.expanded .card-copy strong,
 .taxonomy-expanded-copy>.taxonomy-expanded-title{line-height:1.06!important;padding-block:.04em .02em}
 .art-card.expanded .card-meta-line{align-items:center;gap:clamp(12px,1.2vw,20px);margin-bottom:clamp(.55rem,1.15vw,1.15rem);font-size:clamp(1.53rem,2.53vw,2.47rem);line-height:1.2}
@@ -99,7 +99,7 @@
 .art-card.expanded .card-description{order:-1;margin-top:0;margin-bottom:.6rem}
 .art-card.expanded .expand-mark{bottom:clamp(10px,1.25vw,20px);right:clamp(1rem,1.6vw,1.8rem)}
 .taxonomy-expanded-copy .card-meta-line{align-items:center;gap:clamp(12px,1.2vw,20px);margin-bottom:clamp(.55rem,1.15vw,1.15rem);font-size:clamp(1.53rem,2.53vw,2.47rem);line-height:1.2}
-.taxonomy-expanded-copy{bottom:clamp(8px,1.15vw,18px)}
+.taxonomy-expanded-copy{bottom:clamp(8px,1.15vw,18px);transform:scale(.9);transform-origin:left bottom}
 .taxonomy-expanded-description{position:relative}
 @media(max-width:760px){
   
