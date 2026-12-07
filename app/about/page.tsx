@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
-import { getTeamMembers, safeSocialUrl } from '@/lib/team';
+import { getTeamMembers, safeSocialUrl, type TeamMember } from '@/lib/team';
 import { metadataForPath } from '@/lib/seo';
 import './about.css';
 
@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return metadataForPath('/about', {
     title: 'Đội ngũ Hyu Premium - Những người đứng sau thư viện',
     description:
-      'Gặp gỡ đội ngũ nghệ sĩ và thành viên đứng sau Hyu Premium — những người xây dựng, tuyển chọn và phát triển thư viện fanart, skin fanmade và splash art Liên Quân Mobile.',
+      'Gặp gỡ đội ngũ nghệ sĩ và toàn bộ các tác giả đứng sau Hyu Premium — những người sáng tạo, tuyển chọn và đóng góp tranh vẽ splash art Liên Quân Mobile.',
     alternates: { canonical: 'https://hyupremium.vercel.app/about' }
   });
 }
@@ -30,14 +30,26 @@ const SOCIALS = [
 type SocialKey = (typeof SOCIALS)[number][0];
 type VisibleSocial = { key: SocialKey; label: string; url: string };
 
-function getVisibleSocials(member: Awaited<ReturnType<typeof getTeamMembers>>[number]): VisibleSocial[] {
+function getVisibleSocials(member: TeamMember): VisibleSocial[] {
   const result: VisibleSocial[] = [];
   for (const [key, label] of SOCIALS) {
-    const hidden = Boolean(member[`${key}_hidden` as keyof typeof member]);
-    const url = safeSocialUrl(String(member[`${key}_url` as keyof typeof member] || ''));
+    const hidden = Boolean(member[`${key}_hidden` as keyof TeamMember]);
+    const url = safeSocialUrl(String(member[`${key}_url` as keyof TeamMember] || ''));
     if (!hidden && url) result.push({ key, label, url });
   }
   return result;
+}
+
+function initialsForName(name: string): string {
+  const parts = String(name || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (parts.length >= 2) {
+    return `${Array.from(parts[0])[0] || ''}${Array.from(parts[parts.length - 1])[0] || ''}`.toLocaleUpperCase('vi');
+  }
+  const chars = Array.from(parts[0] || '');
+  return chars.slice(0, 2).join('').toLocaleUpperCase('vi') || '?';
 }
 
 function SocialIcon({ social }: { social: SocialKey }) {
@@ -127,11 +139,11 @@ export default async function About() {
               <em>Hyu Premium.</em>
             </h1>
             <p className="about-lead">
-              Gặp gỡ các nghệ sĩ và thành viên trực tiếp sáng tạo, tuyển chọn và duy trì không gian lưu trữ splash art của Hyu Premium.
+              Gặp gỡ đội ngũ cốt lõi cùng toàn bộ các nghệ sĩ đóng góp tranh vẽ splash art và skin sáng tạo làm nên thư viện Hyu Premium.
             </p>
             <div className="about-hero-meta">
               <span className="about-count-pill">
-                <strong>{team.length}</strong> Thành viên
+                <strong>{team.length}</strong> Thành viên &amp; Nghệ sĩ
               </span>
               <Link className="about-gallery-link" href="/character">
                 Khám phá thư viện tác phẩm →
@@ -143,11 +155,11 @@ export default async function About() {
         <section className="about-team-section" id="our-team" aria-labelledby="team-heading">
           <div className="about-team-head">
             <div>
-              <p className="about-section-eyebrow">Thành viên cốt lõi</p>
+              <p className="about-section-eyebrow">Thành viên &amp; Tác giả</p>
               <h2 id="team-heading">Đội ngũ Hyu Premium</h2>
             </div>
             <p className="about-team-note">
-              Theo dõi trang cá nhân và kênh sáng tác của từng thành viên bên dưới.
+              Từ vị trí #08 trở đi được sắp xếp theo số lượng tác phẩm đóng góp trên thư viện.
             </p>
           </div>
 
@@ -163,22 +175,39 @@ export default async function About() {
                 ]
                   .filter(Boolean)
                   .join(', ');
-
                 const visibleSocials = getVisibleSocials(member);
 
                 return (
-                  <article className="team-card" key={member.id}>
-                    <img
-                      src={src}
-                      srcSet={srcSet || undefined}
-                      sizes="(max-width: 760px) 50vw, 320px"
-                      alt={member.name}
-                      loading={index < 4 ? 'eager' : 'lazy'}
-                      decoding="async"
-                    />
+                  <article className={`team-card${src ? '' : ' is-placeholder'}`} key={member.id}>
+                    {src ? (
+                      <img
+                        src={src}
+                        srcSet={srcSet || undefined}
+                        sizes="(max-width: 760px) 50vw, 320px"
+                        alt={member.name}
+                        loading={index < 4 ? 'eager' : 'lazy'}
+                        decoding="async"
+                      />
+                    ) : (
+                      <div className="team-placeholder" aria-hidden="true">
+                        <span className="team-placeholder-badge">Chưa có ảnh</span>
+                        <span className="team-placeholder-monogram">{initialsForName(member.name)}</span>
+                      </div>
+                    )}
                     <div className="team-fade" aria-hidden="true" />
                     <div className="team-overlay">
-                      <span className="team-index">{String(index + 1).padStart(2, '0')}</span>
+                      <div className="team-topline">
+                        <span className="team-index">{String(index + 1).padStart(2, '0')}</span>
+                        {member.artworkCount > 0 ? (
+                          <Link
+                            className="team-work-link"
+                            href={`/character?credit=${encodeURIComponent(member.name)}`}
+                            prefetch={false}
+                          >
+                            {member.artworkCount} tác phẩm →
+                          </Link>
+                        ) : null}
+                      </div>
                       <h3>{member.name}</h3>
                       {visibleSocials.length ? (
                         <div className="team-socials" aria-label={`Liên kết của ${member.name}`}>
