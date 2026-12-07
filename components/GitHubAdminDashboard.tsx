@@ -16,8 +16,20 @@ type ArtworkForm={editingId:string;name:string;description:string;category:strin
 type TeamForm={id:string;name:string;order:string;hidden:boolean;image:string;facebook:string;facebookHidden:boolean;tiktok:string;tiktokHidden:boolean;instagram:string;instagramHidden:boolean;x:string;xHidden:boolean;linkedin:string;linkedinHidden:boolean;pinterest:string;pinterestHidden:boolean;artstation:string;artstationHidden:boolean;deviantart:string;deviantartHidden:boolean};
 type BackendResponse={user:{login:string};branch:string;catalogue:{items:Artwork[];categories:string[];ranks:string[];credits:string[];skinlines?:string[];universes?:AdminUniverse[];taxonomyRepresentatives?:Partial<AdminTaxonomyRepresentatives>;rankBadges?:Record<string,string>};team:TeamMember[];seo:Record<string,unknown>;storage:{provider?:string;publicBaseUrl?:string;bucket?:string}};
 
-type AdminTab='artworks'|'taxonomy'|'options'|'optimizer'|'champions'|'credits'|'team'|'auth';
+type AdminTab='artworks'|'taxonomy'|'options'|'recentUploads'|'optimizer'|'champions'|'credits'|'team'|'auth';
 type ArtworkQuickFilter='all'|'visible'|'hidden'|'vn'|'unoptimized';
+type RecentUploadFilter='all'|'pending'|'published';
+type RecentUploadEntry={
+  id:string;
+  title:string;
+  subtitle:string;
+  previewUrl:string;
+  copyUrl:string;
+  status:'pending'|'published'|'hidden';
+  timestampMs:number;
+  timeLabel:string;
+  artwork?:Artwork;
+};
 
 const MAX_IMAGE_BYTES=10*1024*1024;
 const ACCEPTED=new Set(['image/jpeg','image/png','image/webp','image/gif']);
@@ -62,6 +74,63 @@ function matchesSearch(item:Artwork,needle:string){
   return haystack.includes(needle);
 }
 
+function formatUploadTime(iso?:string){
+  if(!iso)return 'Chưa rõ thời gian';
+  const ms=Date.parse(iso);
+  if(!Number.isFinite(ms))return 'Chưa rõ thời gian';
+  const diffMin=Math.floor((Date.now()-ms)/60000);
+  const formatted=new Intl.DateTimeFormat('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(ms);
+  if(diffMin<1)return `Vừa xong · ${formatted}`;
+  if(diffMin<60)return `${diffMin} phút trước · ${formatted}`;
+  const diffHours=Math.floor(diffMin/60);
+  if(diffHours<24)return `${diffHours} giờ trước · ${formatted}`;
+  const diffDays=Math.floor(diffHours/24);
+  if(diffDays<=7)return `${diffDays} ngày trước · ${formatted}`;
+  return formatted;
+}
+
+function buildRecentUploads(
+  items:Artwork[],
+  pending:Map<string,PendingUpload>
+):RecentUploadEntry[]{
+  const entries:RecentUploadEntry[]=[];
+  const seenPending=new Set<string>();
+  for(const [id,upload] of pending.entries()){
+    seenPending.add(id);
+    const linked=items.find(item=>item.id===id);
+    entries.push({
+      id:`pending-${id}`,
+      title:linked?.name||upload.file.name,
+      subtitle:linked?`${linked.category} · ${linked.rank} · ${upload.file.name}`:upload.file.name,
+      previewUrl:upload.previewUrl,
+      copyUrl:'',
+      status:'pending',
+      timestampMs:Date.now(),
+      timeLabel:'Chờ tải lên R2 khi xuất bản',
+      artwork:linked
+    });
+  }
+  for(const item of items){
+    if(seenPending.has(item.id))continue;
+    const ms=item.updatedAt?Date.parse(item.updatedAt):0;
+    const previewUrl=item.variants?.['640']?.url||item.thumbnail||item.image;
+    const copyUrl=item.variants?.['1600']?.url||item.image||previewUrl;
+    if(!previewUrl)continue;
+    entries.push({
+      id:item.id,
+      title:item.name,
+      subtitle:`${item.category} · ${item.rank} · ${item.credit}`,
+      previewUrl,
+      copyUrl,
+      status:item.hidden?'hidden':'published',
+      timestampMs:Number.isFinite(ms)?ms:0,
+      timeLabel:formatUploadTime(item.updatedAt),
+      artwork:item
+    });
+  }
+  return entries.sort((a,b)=>(a.status==='pending'?1:0)===(b.status==='pending'?1:0)?b.timestampMs-a.timestampMs:(a.status==='pending'?-1:1));
+}
+
 export default function GitHubAdminDashboard(){
   const [token,setToken]=useState('');const [restoringSession,setRestoringSession]=useState(true);const sessionEpoch=useRef(0);const [user,setUser]=useState('');const [branch,setBranch]=useState('');const [storageBase,setStorageBase]=useState('');const [seo,setSeo]=useState<Record<string,unknown>>({});
   const [status,setStatus]=useState<Status>({text:'Chưa đăng nhập. Nhập GitHub fine-grained access token.'});
@@ -75,6 +144,10 @@ export default function GitHubAdminDashboard(){
   const [team,setTeam]=useState<TeamMember[]>([]);const [teamForm,setTeamForm]=useState<TeamForm>(EMPTY_TEAM);const [teamFile,setTeamFile]=useState<File|null>(null);const [teamPreview,setTeamPreview]=useState('');const [teamStatus,setTeamStatus]=useState<Status>({text:'Đăng nhập để quản lý mục Đội ngũ.'});const dragIndex=useRef<number|null>(null);
 
   const [activeTab,setActiveTab]=useState<AdminTab>('artworks');
+  const [recentFilter,setRecentFilter]=useState<RecentUploadFilter>('all');
+  const [recentLimit,setRecentLimit]=useState<number>(24);
+  const [recentQuery,setRecentQuery]=useState('');
+  const [copiedUploadId,setCopiedUploadId]=useState('');
   const [mobileNavOpen,setMobileNavOpen]=useState(false);
   const [securityExpanded,setSecurityExpanded]=useState(false);
   const editorPanelRef=useRef<HTMLElement|null>(null);
@@ -136,7 +209,7 @@ export default function GitHubAdminDashboard(){
   const onArtworkFile=(file:File|null)=>{if(selectedPreview.startsWith('blob:'))URL.revokeObjectURL(selectedPreview);setSelectedFile(null);setSelectedPreview('');if(!file)return;if(file.size>MAX_IMAGE_BYTES)return setStatus({text:'Ảnh đã chọn vượt quá giới hạn 10 MB.',type:'err'});if(!ACCEPTED.has(file.type))return setStatus({text:'Vui lòng dùng JPG, PNG, WebP hoặc GIF.',type:'err'});setSelectedFile(file);setSelectedPreview(URL.createObjectURL(file))};
 
   const applyForm=()=>{try{const name=form.name.trim(),category=choiceByName(categories,form.category),rank=choiceByName(ranks,form.rank),credit=choiceByName(credits,form.credit),requestedSkinline=form.skinline.trim();if(!name||!category||!rank||!credit||(!form.image.trim()&&!selectedFile&&!form.editingId))throw new Error('Tên, danh mục, hạng skin, credit ảnh và ảnh là bắt buộc.');if(requestedSkinline&&!skinlines.some(line=>sameName(line,requestedSkinline)))throw new Error('Skinline đã chọn không còn tồn tại. Hãy chọn lại.');const skinline=skinlines.find(line=>sameName(line,requestedSkinline))||'';const old=form.editingId?items.find(x=>x.id===form.editingId):undefined;let id=form.editingId||slug(name)||('art-'+Date.now());if(!form.editingId){const base=id;let n=2;while(items.some(x=>x.id===id))id=base+'-'+n++};let image=form.image.trim()||old?.image||'';const imageChanged=Boolean(selectedFile)||(Boolean(old)&&old!.image!==image);if(imageChanged&&old)queueUnusedArtworkMedia(old,items.filter(x=>x.id!==old.id));if(selectedFile){pendingUploads.current.set(id,{file:selectedFile,path:chooseUploadPath(id,selectedFile),previewUrl:selectedPreview});image=old?.image||image}const record:Artwork={id,source:'owner',sourceId:old?.sourceId||id,name,description:form.description.trim(),category:category.name,rank:rank.name,rankOrder:ranks.findIndex(r=>r.name===rank.name),credit:credit.name,skinline,universes:skinline?universes.filter(universe=>universe.skinlines.some(line=>sameName(line,skinline))).map(universe=>universe.name):[],image,thumbnail:imageChanged?'':old?.thumbnail||'',variants:imageChanged?undefined:old?.variants,media:imageChanged?undefined:old?.media,expanded:imageChanged?undefined:old?.expanded,tags:old?.tags||[],hidden:Boolean(old?.hidden),isVietnameseSkin:form.isVietnameseSkin,updatedAt:new Date().toISOString()};setItems(current=>form.editingId?current.map(x=>x.id===form.editingId?record:x):[record,...current]);setDirty(true);if(!form.editingId)try{sessionStorage.setItem(LAST_CHOICES_KEY,JSON.stringify({category:category.name,rank:rank.name,credit:credit.name,skinline}))}catch{};setStatus({text:form.editingId?'Đã cập nhật tác phẩm trong bản nháp.':'Đã thêm tác phẩm vào bản nháp.',type:'ok'});resetArtworkForm(!form.editingId&&keepName)}catch(error:unknown){setStatus({text:error instanceof Error?error.message:'Không thể lưu tác phẩm vào bản nháp.',type:'err'})}};
-  const editItem=(x:Artwork)=>{setForm({editingId:x.id,name:x.name,description:x.description,category:x.category,rank:x.rank,credit:x.credit,skinline:x.skinline||x.skinlines?.[0]||'',image:x.image,isVietnameseSkin:x.isVietnameseSkin});setSelectedPreview(x.image);setSelectedFile(null);setActiveTab('artworks');if(typeof window!=='undefined'&&window.innerWidth<1120)editorPanelRef.current?.scrollIntoView({behavior:'smooth',block:'start'})};
+  const editItem=(x:Artwork)=>{setForm({editingId:x.id,name:x.name,description:x.description,category:x.category,rank:x.rank,credit:x.credit,skinline:x.skinline||x.skinlines?.[0]||'',image:x.image,isVietnameseSkin:x.isVietnameseSkin});setSelectedPreview(x.image);setSelectedFile(null);setActiveTab('artworks');requestAnimationFrame(()=>editorPanelRef.current?.scrollIntoView({behavior:'smooth',block:'start'}))};
   const toggleHidden=(id:string)=>{setItems(v=>v.map(x=>x.id===id?{...x,hidden:!x.hidden}:x));setDirty(true)};
   const deleteItem=(id:string)=>{const x=items.find(v=>v.id===id);if(!x||!confirm(`Xóa “${x.name}”? Thay đổi chỉ được áp dụng khi bấm Xuất bản.`))return;queueUnusedArtworkMedia(x,items.filter(other=>other.id!==id));pendingUploads.current.delete(id);setItems(v=>v.filter(x=>x.id!==id));setDirty(true);if(form.editingId===id)resetArtworkForm(false)};
 
@@ -267,6 +340,26 @@ export default function GitHubAdminDashboard(){
   const saveTeamOrder=async()=>{try{ensureAdmin();await commitTeam(team);setTeamStatus({text:'Đã lưu thứ tự đội ngũ.',type:'ok'})}catch(error:unknown){setTeamStatus({text:error instanceof Error?error.message:'Không thể lưu thứ tự đội ngũ.',type:'err'})}};
 
   const selectTab=(tab:AdminTab)=>{setActiveTab(tab);setMobileNavOpen(false)};
+  const copyUploadUrl=async(entry:RecentUploadEntry)=>{
+    if(!entry.copyUrl||!navigator.clipboard)return;
+    try{
+      await navigator.clipboard.writeText(entry.copyUrl);
+      setCopiedUploadId(entry.id);
+      setTimeout(()=>setCopiedUploadId(current=>current===entry.id?'':current),1600);
+    }catch{}
+  };
+  const recentEntries=useMemo(()=>{
+    const all=buildRecentUploads(items,pendingUploads.current);
+    const needle=recentQuery.trim().toLowerCase();
+    return all.filter(entry=>{
+      if(recentFilter==='pending'&&entry.status!=='pending')return false;
+      if(recentFilter==='published'&&entry.status==='pending')return false;
+      if(!needle)return true;
+      return `${entry.title} ${entry.subtitle}`.toLowerCase().includes(needle);
+    });
+  },[items,dirty,recentFilter,recentQuery]);
+  const visibleRecent=useMemo(()=>recentEntries.slice(0,recentLimit),[recentEntries,recentLimit]);
+  const pendingUploadCount=pendingUploads.current.size;
   const previewSrc=selectedPreview||form.image;
   const teamPreviewSrc=teamPreview||teamForm.image;
   const pendingSummary=[pendingUploads.current.size&&`${pendingUploads.current.size} ảnh tải lên`,storageDeletes.current.size&&`${storageDeletes.current.size} object dọn dẹp`,Object.keys(pendingRankBadges).length&&`${Object.keys(pendingRankBadges).length} badge mới`].filter(Boolean).join(' · ');
@@ -319,6 +412,10 @@ export default function GitHubAdminDashboard(){
 
         <div className="admin-nav-group">
           <div className="admin-nav-heading">Hình ảnh &amp; Hiển thị</div>
+          <button type="button" className={`admin-nav-item${activeTab==='recentUploads'?' is-active':''}`} aria-current={activeTab==='recentUploads'?'page':undefined} onClick={()=>selectTab('recentUploads')}>
+            <span>Ảnh upload gần đây</span>
+            {pendingUploadCount>0?<span className="admin-nav-count warn">{pendingUploadCount} chờ</span>:<span className="admin-nav-count">{Math.min(items.length,recentLimit)}</span>}
+          </button>
           <button type="button" className={`admin-nav-item${activeTab==='optimizer'?' is-active':''}`} aria-current={activeTab==='optimizer'?'page':undefined} onClick={()=>selectTab('optimizer')}>
             <span>Tối ưu Derivative</span>
             <span className={`admin-nav-count${stats.unoptimized>0?' warn':''}`}>{stats.unoptimized>0?`-${stats.unoptimized}`:`${optimizerPct}%`}</span>
@@ -364,11 +461,83 @@ export default function GitHubAdminDashboard(){
           </section>
 
           <div className="admin-grid">
+            <aside className="admin-inspector">
+              <section id="admin-artwork-editor" ref={editorPanelRef} className="admin-panel admin-editor-panel">
+                <div className="admin-panel-head">
+                  <h2>{form.editingId?'Chỉnh sửa tác phẩm':'Thêm tác phẩm mới'}</h2>
+                  {form.editingId?<button type="button" className="admin-btn ghost small" onClick={()=>resetArtworkForm(false)}>Hủy sửa</button>:null}
+                </div>
+                <div className="admin-editor-layout">
+                  <div className="admin-editor-media">
+                    {previewSrc?<img className="admin-preview" src={previewSrc} alt="Xem trước tác phẩm"/>:<div className="admin-preview admin-preview-empty"><span>Chưa có ảnh xem trước (16:9)</span></div>}
+                    <div className="admin-field">
+                      <label htmlFor="artwork-url-input">URL ảnh <span>không bắt buộc nếu tải tệp lên</span></label>
+                      <input id="artwork-url-input" className="admin-input" value={form.image} onChange={e=>{setForm(v=>({...v,image:e.target.value}));if(!selectedFile)setSelectedPreview(e.target.value)}} placeholder="https://..."/>
+                    </div>
+                    <div className="admin-filebox">
+                      <input type="file" aria-label="Tải ảnh tác phẩm lên Cloudflare R2" accept="image/jpeg,image/png,image/webp,image/gif" onChange={e=>onArtworkFile(e.target.files?.[0]||null)}/>
+                      <div className="admin-note">JPG, PNG, WebP hoặc GIF · tối đa 10 MB · ảnh mới được tải lên Cloudflare R2 khi xuất bản.</div>
+                    </div>
+                  </div>
+                  <div className="admin-editor-fields">
+                    <div className="admin-field">
+                      <label htmlFor="artwork-name-input">Tên tác phẩm</label>
+                      <input id="artwork-name-input" className="admin-input" value={form.name} onChange={e=>setForm(v=>({...v,name:e.target.value}))} placeholder="Ví dụ: Nakroth Thứ Nguyên Vệ Thần"/>
+                      <label className="admin-check">
+                        <input type="checkbox" checked={keepName} onChange={e=>{setKeepName(e.target.checked);try{sessionStorage.setItem(KEEP_NAME_KEY,e.target.checked?'1':'0')}catch{}}}/>
+                        <span>Giữ tên cho tác phẩm tiếp theo</span>
+                      </label>
+                    </div>
+                    <div className="admin-field">
+                      <label htmlFor="artwork-desc-input">Mô tả <span>hiển thị khi mở rộng</span></label>
+                      <textarea id="artwork-desc-input" className="admin-textarea" value={form.description} onChange={e=>setForm(v=>({...v,description:e.target.value}))} placeholder="Mô tả bối cảnh hoặc ghi chú splash art..."/>
+                    </div>
+                    <div className="admin-row">
+                      <div className="admin-field">
+                        <label htmlFor="artwork-category-input">Danh mục (Tướng)</label>
+                        <input id="artwork-category-input" className="admin-input" list="admin-categories" value={form.category} onChange={e=>setForm(v=>({...v,category:e.target.value}))}/>
+                        <datalist id="admin-categories">{categories.map(x=><option key={x.name} value={x.name}/>)}</datalist>
+                      </div>
+                      <div className="admin-field">
+                        <label htmlFor="artwork-skinline-select">Skinline</label>
+                        <select id="artwork-skinline-select" className="admin-select" value={form.skinline} onChange={e=>setForm(v=>({...v,skinline:e.target.value}))}>
+                          <option value="">Chưa gán skinline</option>
+                          {skinlines.map(name=><option key={name} value={name}>{name}</option>)}
+                        </select>
+                      </div>
+                    </div>
+                    <div className="admin-row">
+                      <div className="admin-field">
+                        <label htmlFor="artwork-rank-select">Hạng skin</label>
+                        <select id="artwork-rank-select" className="admin-select" value={form.rank} onChange={e=>setForm(v=>({...v,rank:e.target.value}))}>
+                          <option value="">Chọn hạng</option>
+                          {ranks.map(x=><option key={x.name}>{x.name}</option>)}
+                        </select>
+                      </div>
+                      <div className="admin-field">
+                        <label htmlFor="artwork-credit-input">Credit ảnh</label>
+                        <input id="artwork-credit-input" className="admin-input" list="admin-credits" value={form.credit} onChange={e=>setForm(v=>({...v,credit:e.target.value}))}/>
+                        <datalist id="admin-credits">{credits.map(x=><option key={x.name} value={x.name}/>)}</datalist>
+                      </div>
+                    </div>
+                    <label className="admin-check">
+                      <input type="checkbox" checked={form.isVietnameseSkin} onChange={e=>setForm(v=>({...v,isVietnameseSkin:e.target.checked}))}/>
+                      <strong>Đây là skin Việt Nam</strong>
+                    </label>
+                    <div className="admin-actions admin-editor-actions">
+                      <button type="button" className="admin-btn primary" onClick={applyForm}>{form.editingId?'Cập nhật bản nháp':'Thêm vào bản nháp'}</button>
+                      <button type="button" className="admin-btn ghost" onClick={()=>resetArtworkForm(false)}>Xóa form</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </aside>
+
             <section id="admin-artwork-list" className="admin-panel admin-catalogue-panel">
               <div className="admin-panel-head">
                 <div>
                   <h2>Danh sách tác phẩm</h2>
-                  <div className="admin-note">Chọn dòng để sửa ở bảng bên phải, hoặc tick nhiều mục để thao tác hàng loạt.</div>
+                  <div className="admin-note">Chọn dòng để sửa ở khung phía trên, hoặc tick nhiều mục để thao tác hàng loạt.</div>
                 </div>
                 <span className="admin-badge">{visibleItems.length} / {items.length} mục</span>
               </div>
@@ -448,72 +617,6 @@ export default function GitHubAdminDashboard(){
                 </div>}
               </div>
             </section>
-
-            <aside className="admin-inspector">
-              <section id="admin-artwork-editor" ref={editorPanelRef} className="admin-panel admin-editor-panel">
-                <div className="admin-panel-head">
-                  <h2>{form.editingId?'Chỉnh sửa tác phẩm':'Thêm tác phẩm mới'}</h2>
-                  {form.editingId?<button type="button" className="admin-btn ghost small" onClick={()=>resetArtworkForm(false)}>Hủy sửa</button>:null}
-                </div>
-                {previewSrc?<img className="admin-preview" src={previewSrc} alt="Xem trước tác phẩm"/>:<div className="admin-preview admin-preview-empty"><span>Chưa có ảnh xem trước (16:9)</span></div>}
-                <div className="admin-field">
-                  <label htmlFor="artwork-name-input">Tên tác phẩm</label>
-                  <input id="artwork-name-input" className="admin-input" value={form.name} onChange={e=>setForm(v=>({...v,name:e.target.value}))} placeholder="Ví dụ: Nakroth Thứ Nguyên Vệ Thần"/>
-                  <label className="admin-check">
-                    <input type="checkbox" checked={keepName} onChange={e=>{setKeepName(e.target.checked);try{sessionStorage.setItem(KEEP_NAME_KEY,e.target.checked?'1':'0')}catch{}}}/>
-                    <span>Giữ tên cho tác phẩm tiếp theo</span>
-                  </label>
-                </div>
-                <div className="admin-field">
-                  <label htmlFor="artwork-desc-input">Mô tả <span>hiển thị khi mở rộng</span></label>
-                  <textarea id="artwork-desc-input" className="admin-textarea" value={form.description} onChange={e=>setForm(v=>({...v,description:e.target.value}))} placeholder="Mô tả bối cảnh hoặc ghi chú splash art..."/>
-                </div>
-                <div className="admin-row">
-                  <div className="admin-field">
-                    <label htmlFor="artwork-category-input">Danh mục (Tướng)</label>
-                    <input id="artwork-category-input" className="admin-input" list="admin-categories" value={form.category} onChange={e=>setForm(v=>({...v,category:e.target.value}))}/>
-                    <datalist id="admin-categories">{categories.map(x=><option key={x.name} value={x.name}/>)}</datalist>
-                  </div>
-                  <div className="admin-field">
-                    <label htmlFor="artwork-skinline-select">Skinline</label>
-                    <select id="artwork-skinline-select" className="admin-select" value={form.skinline} onChange={e=>setForm(v=>({...v,skinline:e.target.value}))}>
-                      <option value="">Chưa gán skinline</option>
-                      {skinlines.map(name=><option key={name} value={name}>{name}</option>)}
-                    </select>
-                  </div>
-                </div>
-                <div className="admin-row">
-                  <div className="admin-field">
-                    <label htmlFor="artwork-rank-select">Hạng skin</label>
-                    <select id="artwork-rank-select" className="admin-select" value={form.rank} onChange={e=>setForm(v=>({...v,rank:e.target.value}))}>
-                      <option value="">Chọn hạng</option>
-                      {ranks.map(x=><option key={x.name}>{x.name}</option>)}
-                    </select>
-                  </div>
-                  <div className="admin-field">
-                    <label htmlFor="artwork-credit-input">Credit ảnh</label>
-                    <input id="artwork-credit-input" className="admin-input" list="admin-credits" value={form.credit} onChange={e=>setForm(v=>({...v,credit:e.target.value}))}/>
-                    <datalist id="admin-credits">{credits.map(x=><option key={x.name} value={x.name}/>)}</datalist>
-                  </div>
-                </div>
-                <label className="admin-check">
-                  <input type="checkbox" checked={form.isVietnameseSkin} onChange={e=>setForm(v=>({...v,isVietnameseSkin:e.target.checked}))}/>
-                  <strong>Đây là skin Việt Nam</strong>
-                </label>
-                <div className="admin-field">
-                  <label htmlFor="artwork-url-input">URL ảnh <span>không bắt buộc nếu tải tệp lên</span></label>
-                  <input id="artwork-url-input" className="admin-input" value={form.image} onChange={e=>{setForm(v=>({...v,image:e.target.value}));if(!selectedFile)setSelectedPreview(e.target.value)}} placeholder="https://..."/>
-                </div>
-                <div className="admin-filebox">
-                  <input type="file" aria-label="Tải ảnh tác phẩm lên Cloudflare R2" accept="image/jpeg,image/png,image/webp,image/gif" onChange={e=>onArtworkFile(e.target.files?.[0]||null)}/>
-                  <div className="admin-note">JPG, PNG, WebP hoặc GIF · tối đa 10 MB · ảnh mới được tải lên Cloudflare R2 khi xuất bản.</div>
-                </div>
-                <div className="admin-actions admin-editor-actions">
-                  <button type="button" className="admin-btn primary" onClick={applyForm}>{form.editingId?'Cập nhật bản nháp':'Thêm vào bản nháp'}</button>
-                  <button type="button" className="admin-btn ghost" onClick={()=>resetArtworkForm(false)}>Xóa form</button>
-                </div>
-              </section>
-            </aside>
           </div>
         </div>
 
@@ -558,6 +661,59 @@ export default function GitHubAdminDashboard(){
               </div>
             </section>
           </div>
+        </div>
+
+        <div id="admin-recent-uploads" className={`admin-view${activeTab==='recentUploads'?'':' is-hidden'}`}>
+          <section className="admin-panel">
+            <div className="admin-panel-head">
+              <div>
+                <h2>Ảnh upload gần đây</h2>
+                <div className="admin-note">Hiển thị ảnh đang chờ tải lên trong bản nháp và các tác phẩm mới cập nhật/tải lên gần nhất (dùng derivative 640px, không tốn băng thông ảnh gốc).</div>
+              </div>
+              <span className="admin-badge">{visibleRecent.length} / {recentEntries.length} ảnh</span>
+            </div>
+
+            <div className="recent-uploads-toolbar">
+              <input className="admin-input" type="search" value={recentQuery} onChange={e=>setRecentQuery(e.target.value)} placeholder="Lọc theo tên tác phẩm, tướng, credit hoặc tên tệp..." aria-label="Tìm ảnh upload gần đây"/>
+              <div className="admin-filter-chips" role="group" aria-label="Lọc trạng thái upload">
+                {([
+                  ['all','Tất cả'],
+                  ['pending',`Chờ tải lên (${pendingUploadCount})`],
+                  ['published','Đã xuất bản']
+                ] as const).map(([key,label])=>
+                  <button key={key} type="button" className={`admin-chip${recentFilter===key?' is-active':''}`} onClick={()=>setRecentFilter(key)}>{label}</button>
+                )}
+              </div>
+              <select className="admin-select recent-limit-select" aria-label="Số lượng ảnh hiển thị" value={recentLimit} onChange={e=>setRecentLimit(Number(e.target.value))}>
+                <option value={24}>24 ảnh gần nhất</option>
+                <option value={48}>48 ảnh gần nhất</option>
+                <option value={96}>96 ảnh gần nhất</option>
+              </select>
+            </div>
+
+            {visibleRecent.length?<div className="recent-uploads-grid">
+              {visibleRecent.map(entry=><article key={entry.id} className={`recent-upload-card${entry.status==='pending'?' is-pending':entry.status==='hidden'?' is-hidden':''}`}>
+                <div className="recent-upload-thumb">
+                  <img src={entry.previewUrl} alt={entry.title} loading="lazy" decoding="async"/>
+                  <span className={`recent-upload-status ${entry.status}`}>
+                    {entry.status==='pending'?'Chờ tải lên':entry.status==='hidden'?'Đang ẩn':'Đã lưu'}
+                  </span>
+                </div>
+                <div className="recent-upload-body">
+                  <strong className="recent-upload-title" title={entry.title}>{entry.title}</strong>
+                  <div className="recent-upload-meta" title={entry.subtitle}>{entry.subtitle}</div>
+                  <div className="recent-upload-time">{entry.timeLabel}</div>
+                  <div className="recent-upload-actions">
+                    {entry.artwork?<button type="button" className="admin-btn small" onClick={()=>editItem(entry.artwork!)}>Sửa</button>:null}
+                    {entry.copyUrl?<button type="button" className="admin-btn small ghost" onClick={()=>copyUploadUrl(entry)}>{copiedUploadId===entry.id?'Đã chép URL':'Chép URL'}</button>:null}
+                  </div>
+                </div>
+              </article>)}
+            </div>:<div className="admin-empty">
+              <strong>{items.length||pendingUploadCount?'Không có ảnh upload phù hợp':'Chưa có dữ liệu ảnh'}</strong>
+              <p>{items.length||pendingUploadCount?'Thử đổi bộ lọc hoặc xóa từ khóa tìm kiếm.':'Đăng nhập ở tab Xác thực để tải danh sách ảnh đã upload.'}</p>
+            </div>}
+          </section>
         </div>
 
         <div id="admin-optimizer" className={`admin-view${activeTab==='optimizer'?'':' is-hidden'}`}>
