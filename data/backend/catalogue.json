@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-07T17:02:51.748Z",
+  "generatedAt": "2026-12-07T17:06:27.038Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -3208,6 +3208,53 @@
           "width": 1600,
           "height": 893,
           "bytes": 117436,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
+      "id": "la-thu-bi-mat",
+      "name": "Lá thư bí mật",
+      "description": "",
+      "category": "Astrid",
+      "rank": "S",
+      "rankOrder": 1,
+      "credit": "Senere",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/la-thu-bi-mat-354004ca1fe8-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/la-thu-bi-mat-354004ca1fe8-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-07T17:04:11.027Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/la-thu-bi-mat-95f12934d04dc4c7.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 866569,
+        "mimeType": "image/jpeg",
+        "sha256": "95f12934d04dc4c7d7f1a059786b60f0d0855b37598dee121af020b88edc6476"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/la-thu-bi-mat-354004ca1fe8-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 23530,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/la-thu-bi-mat-354004ca1fe8-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 43282,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/la-thu-bi-mat-354004ca1fe8-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 89194,
           "mimeType": "image/webp"
         }
       }
@@ -31460,6 +31507,53 @@
       "skinline": "Boy phố"
     },
     {
+      "id": "cuon-phim-ky-quai",
+      "name": "Cuộn phim kỳ quái",
+      "description": "",
+      "category": "Marja",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Senere",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cuon-phim-ky-quai-f45441ad0d02-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cuon-phim-ky-quai-f45441ad0d02-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-07T17:04:44.558Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/cuon-phim-ky-quai-0e62a7b7e982e98c.jpg",
+        "width": 1888,
+        "height": 1056,
+        "bytes": 367898,
+        "mimeType": "image/jpeg",
+        "sha256": "0e62a7b7e982e98c938d04631173ac4b99f4a2559d65df1dddc247f69814a583"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cuon-phim-ky-quai-f45441ad0d02-640.webp",
+          "width": 640,
+          "height": 358,
+          "bytes": 14974,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cuon-phim-ky-quai-f45441ad0d02-960.webp",
+          "width": 960,
+          "height": 537,
+          "bytes": 28668,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cuon-phim-ky-quai-f45441ad0d02-1600.webp",
+          "width": 1600,
+          "height": 895,
+          "bytes": 59760,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
       "id": "inh-cao-xao-mi",
       "name": "Đỉnh cao xào mì",
       "description": "",
@@ -38718,6 +38812,53 @@
         }
       },
       "skinline": "Francisokyo"
+    },
+    {
+      "id": "giai-ieu-hac-am",
+      "name": "Giai điệu hắc ám",
+      "description": "",
+      "category": "Sephera",
+      "rank": "S",
+      "rankOrder": 1,
+      "credit": "Senere",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giai-ieu-hac-am-ad4e9e1a121e-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giai-ieu-hac-am-ad4e9e1a121e-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-07T17:04:28.059Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/giai-ieu-hac-am-f185e4f84ae3a035.jpg",
+        "width": 2560,
+        "height": 1429,
+        "bytes": 263531,
+        "mimeType": "image/jpeg",
+        "sha256": "f185e4f84ae3a03518c918515b0698352e4403e92e603ffd6a25a4aab1a8ad46"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giai-ieu-hac-am-ad4e9e1a121e-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 10664,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giai-ieu-hac-am-ad4e9e1a121e-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 20016,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giai-ieu-hac-am-ad4e9e1a121e-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 44498,
+          "mimeType": "image/webp"
+        }
+      }
     },
     {
       "id": "co-dau-hao-mon",
