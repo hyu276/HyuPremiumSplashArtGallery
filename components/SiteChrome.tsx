@@ -14,6 +14,7 @@ import {
 type NavLinkItem = {
   href: string;
   label: string;
+  mobileLabel?: string;
   description: string;
   matches: readonly string[];
 };
@@ -55,12 +56,14 @@ const NAV_GROUPS: readonly NavGroupItem[] = [
       {
         href: '/skinlines',
         label: 'Trang phục theo bộ',
+        mobileLabel: 'Theo bộ',
         description: 'Xem các tướng cùng chung chủ đề skin',
         matches: ['/skinlines']
       },
       {
         href: '/universes',
         label: 'Dòng trang phục',
+        mobileLabel: 'Vũ trụ',
         description: 'Khám phá các tuyến bối cảnh đa vũ trụ',
         matches: ['/universes']
       }
@@ -91,6 +94,17 @@ const NAV_GROUPS: readonly NavGroupItem[] = [
       }
     ]
   }
+];
+
+const MOBILE_RAIL_LINKS: readonly NavLinkItem[] = [
+  ...PRIMARY_LINKS,
+  ...NAV_GROUPS[0].items,
+  NAV_GROUPS[1].items[2]
+];
+
+const MOBILE_MORE_LINKS: readonly NavLinkItem[] = [
+  NAV_GROUPS[1].items[0],
+  NAV_GROUPS[1].items[1]
 ];
 
 const QUICK_SHORTCUTS = [
@@ -194,21 +208,6 @@ function ChevronIcon() {
   return (
     <svg className="hyu-nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
       <path d="M4 6l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function MenuIcon({ open }: { open: boolean }) {
-  if (open) {
-    return (
-      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
-        <path d="M5 5l10 10M15 5L5 15" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13" strokeLinecap="round" />
     </svg>
   );
 }
@@ -359,81 +358,96 @@ function QuickSearchForm({
   );
 }
 
-function MobileNavDrawer({
+function MobileMoreMenu({
   pathname,
-  query,
-  onQueryChange,
-  onSubmit,
-  onClose
+  isOpen,
+  onToggle,
+  onClose,
+  triggerRef
 }: {
   pathname: string;
-  query: string;
-  onQueryChange: (value: string) => void;
-  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
+  isOpen: boolean;
+  onToggle: () => void;
   onClose: () => void;
+  triggerRef: React.RefObject<HTMLButtonElement | null>;
 }) {
-  const exploreItems = [...PRIMARY_LINKS, ...NAV_GROUPS[0].items];
-  const communityItems = NAV_GROUPS[1].items;
+  const active = isActivePath(pathname, ['/news', '/blog']);
 
   return (
-    <nav
-      id="hyu-mobile-nav-drawer"
-      className="hyu-mobile-drawer"
-      aria-label="Điều hướng di động"
-    >
-      <div className="hyu-mobile-quick-form">
-        <QuickSearchForm
-          query={query}
-          onQueryChange={onQueryChange}
-          onSubmit={onSubmit}
-        />
-      </div>
+    <div className={`hyu-mobile-more${isOpen ? ' is-open' : ''}`}>
+      <button
+        ref={triggerRef}
+        type="button"
+        className={`hyu-mobile-more-trigger${active ? ' is-active' : ''}`}
+        aria-expanded={isOpen}
+        aria-haspopup="menu"
+        aria-controls="hyu-mobile-more-menu"
+        onClick={onToggle}
+      >
+        <span>Khác</span>
+        <ChevronIcon />
+      </button>
+      {isOpen ? (
+        <div
+          id="hyu-mobile-more-menu"
+          className="hyu-mobile-more-popover"
+          role="menu"
+          aria-label="Tin tức và bài viết"
+        >
+          {MOBILE_MORE_LINKS.map((item) => {
+            const itemActive = isActivePath(pathname, item.matches);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                role="menuitem"
+                className={`hyu-popover-link${itemActive ? ' is-active' : ''}`}
+                aria-current={itemActive ? 'page' : undefined}
+                onClick={onClose}
+              >
+                <span className="hyu-popover-title">{item.label}</span>
+                <span className="hyu-popover-desc">{item.description}</span>
+              </Link>
+            );
+          })}
+        </div>
+      ) : null}
+    </div>
+  );
+}
 
-      <div className="hyu-mobile-section">
-        <p className="hyu-mobile-section-title">Khám phá tác phẩm</p>
-        {exploreItems.map((item) => {
-          const active =
-            isActivePath(pathname, item.matches) ||
-            (item.href === '/homepage' && pathname === '/');
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`hyu-mobile-link${active ? ' is-active' : ''}`}
-              aria-current={active ? 'page' : undefined}
-              onClick={onClose}
-            >
-              <span className="hyu-mobile-link-text">
-                <span className="hyu-mobile-link-title">{item.label}</span>
-                <span className="hyu-mobile-link-desc">{item.description}</span>
-              </span>
-              <span className="hyu-mobile-link-dot" aria-hidden="true" />
-            </Link>
-          );
-        })}
-      </div>
+function MobileNavRail({ pathname }: { pathname: string }) {
+  const railRef = useRef<HTMLElement>(null);
 
-      <div className="hyu-mobile-section">
-        <p className="hyu-mobile-section-title">Cộng đồng &amp; Thông tin</p>
-        {communityItems.map((item) => {
-          const active = isActivePath(pathname, item.matches);
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`hyu-mobile-link${active ? ' is-active' : ''}`}
-              aria-current={active ? 'page' : undefined}
-              onClick={onClose}
-            >
-              <span className="hyu-mobile-link-text">
-                <span className="hyu-mobile-link-title">{item.label}</span>
-                <span className="hyu-mobile-link-desc">{item.description}</span>
-              </span>
-              <span className="hyu-mobile-link-dot" aria-hidden="true" />
-            </Link>
-          );
-        })}
-      </div>
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const activeLink = rail.querySelector<HTMLAnchorElement>('[aria-current="page"]');
+    if (!activeLink) return;
+    const targetLeft =
+      activeLink.offsetLeft - rail.clientWidth / 2 + activeLink.offsetWidth / 2;
+    rail.scrollTo({ left: Math.max(0, targetLeft), behavior: 'auto' });
+  }, [pathname]);
+
+  return (
+    <nav ref={railRef} className="hyu-nav-mobile-rail" aria-label="Điều hướng nhanh">
+      {MOBILE_RAIL_LINKS.map((item) => {
+        const active =
+          isActivePath(pathname, item.matches) ||
+          (item.href === '/homepage' && pathname === '/');
+        const text = item.mobileLabel || item.label;
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            className={`hyu-rail-pill${active ? ' is-active' : ''}`}
+            aria-label={item.mobileLabel ? item.label : undefined}
+            aria-current={active ? 'page' : undefined}
+          >
+            {text}
+          </Link>
+        );
+      })}
     </nav>
   );
 }
@@ -443,42 +457,27 @@ export function SiteHeader() {
   const router = useRouter();
   const headerRef = useRef<HTMLElement>(null);
   const searchTriggerRef = useRef<HTMLButtonElement>(null);
-  const mobileTriggerRef = useRef<HTMLButtonElement>(null);
+  const moreTriggerRef = useRef<HTMLButtonElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   const [openGroup, setOpenGroup] = useState<NavGroupItem['id'] | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [focusInside, setFocusInside] = useState(false);
 
-  const isPaused = Boolean(openGroup || searchOpen || mobileOpen || focusInside);
+  const isPaused = Boolean(openGroup || searchOpen || moreOpen || focusInside);
   const { hidden, scrolled } = useSmartHeaderScroll(isPaused, pathname);
 
   const closeAllPanels = useCallback(() => {
     setOpenGroup(null);
     setSearchOpen(false);
-    setMobileOpen(false);
+    setMoreOpen(false);
   }, []);
 
   useEffect(() => {
     closeAllPanels();
   }, [pathname, closeAllPanels]);
-
-  useEffect(() => {
-    if (!mobileOpen) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const media = window.matchMedia('(min-width: 901px)');
-    const onViewportChange = () => {
-      if (media.matches) setMobileOpen(false);
-    };
-    media.addEventListener('change', onViewportChange);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      media.removeEventListener('change', onViewportChange);
-    };
-  }, [mobileOpen]);
 
   useEffect(() => {
     if (!searchOpen) return;
@@ -489,8 +488,7 @@ export function SiteHeader() {
   useEffect(() => {
     const onPointerDown = (event: PointerEvent) => {
       if (!headerRef.current?.contains(event.target as Node)) {
-        setOpenGroup(null);
-        setSearchOpen(false);
+        closeAllPanels();
       }
     };
 
@@ -499,23 +497,21 @@ export function SiteHeader() {
         if (searchOpen) {
           setSearchOpen(false);
           searchTriggerRef.current?.focus();
-          return;
+        } else if (moreOpen) {
+          setMoreOpen(false);
+          moreTriggerRef.current?.focus();
+        } else if (openGroup) {
+          setOpenGroup(null);
         }
-        if (mobileOpen) {
-          setMobileOpen(false);
-          mobileTriggerRef.current?.focus();
-          return;
-        }
-        if (openGroup) setOpenGroup(null);
         return;
       }
 
-      const isSlashShortcut = event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey;
+      const isSlash = event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey;
       const isCmdK = event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey);
-      if ((isSlashShortcut && !isEditableElement(event.target)) || isCmdK) {
+      if ((isSlash && !isEditableElement(event.target)) || isCmdK) {
         event.preventDefault();
         setOpenGroup(null);
-        setMobileOpen(false);
+        setMoreOpen(false);
         setSearchOpen(true);
       }
     };
@@ -526,7 +522,7 @@ export function SiteHeader() {
       document.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('keydown', onKeyDown);
     };
-  }, [openGroup, searchOpen, mobileOpen]);
+  }, [openGroup, searchOpen, moreOpen, closeAllPanels]);
 
   const handleQuickSearchSubmit = useCallback(
     (event: FormEvent<HTMLFormElement>) => {
@@ -602,6 +598,17 @@ export function SiteHeader() {
         </nav>
 
         <div className="hyu-header-actions">
+          <MobileMoreMenu
+            pathname={pathname}
+            isOpen={moreOpen}
+            triggerRef={moreTriggerRef}
+            onToggle={() => {
+              setSearchOpen(false);
+              setMoreOpen((prev) => !prev);
+            }}
+            onClose={() => setMoreOpen(false)}
+          />
+
           <button
             ref={searchTriggerRef}
             type="button"
@@ -611,7 +618,7 @@ export function SiteHeader() {
             aria-label="Tìm kiếm nhanh"
             onClick={() => {
               setOpenGroup(null);
-              setMobileOpen(false);
+              setMoreOpen(false);
               setSearchOpen((prev) => !prev);
             }}
           >
@@ -619,24 +626,9 @@ export function SiteHeader() {
             <span className="hyu-search-label">Tìm kiếm</span>
             <kbd className="hyu-search-kbd" aria-hidden="true">/</kbd>
           </button>
-
-          <button
-            ref={mobileTriggerRef}
-            type="button"
-            className="hyu-mobile-trigger"
-            aria-expanded={mobileOpen}
-            aria-controls="hyu-mobile-nav-drawer"
-            aria-label={mobileOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
-            onClick={() => {
-              setSearchOpen(false);
-              setOpenGroup(null);
-              setMobileOpen((prev) => !prev);
-            }}
-          >
-            <MenuIcon open={mobileOpen} />
-            <span>{mobileOpen ? 'Đóng' : 'Menu'}</span>
-          </button>
         </div>
+
+        <MobileNavRail pathname={pathname} />
 
         {searchOpen ? (
           <div
@@ -664,16 +656,6 @@ export function SiteHeader() {
               ))}
             </div>
           </div>
-        ) : null}
-
-        {mobileOpen ? (
-          <MobileNavDrawer
-            pathname={pathname}
-            query={searchQuery}
-            onQueryChange={setSearchQuery}
-            onSubmit={handleQuickSearchSubmit}
-            onClose={() => setMobileOpen(false)}
-          />
         ) : null}
       </header>
       <span id="hyu-content-start" className="hyu-skip-anchor" tabIndex={-1} />
