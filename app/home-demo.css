@@ -1,8 +1,6 @@
 ﻿/* =========================================================
    Global Focus & Reduced Motion Hygiene
    ========================================================= */
-.site-header nav a:focus-visible,
-.site-header .wordmark:focus-visible,
 .prism-search-submit:focus-visible,
 .prism-chip:focus-visible,
 .hero-spotlight-card:focus-visible,
@@ -109,24 +107,6 @@
     opacity: 1;
     transform: translateY(0) scale(1);
   }
-}
-
-/* =========================================================
-   Header Navigation (8-Item Production Nav, Legible & Tactile)
-   ========================================================= */
-.site-header nav {
-  justify-self: center;
-  white-space: nowrap;
-  gap: clamp(0.85rem, 1.35vw, 1.45rem);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-}
-
-.site-header nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: 6px 0;
 }
 
 /* =========================================================
@@ -2369,11 +2349,6 @@ footer {
    Responsive Breakpoints
    ========================================================= */
 @media (max-width: 1180px) {
-  .site-header nav {
-    gap: 0.9rem;
-    font-size: 0.66rem;
-  }
-
   .home-hero-grid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
@@ -2415,25 +2390,6 @@ footer {
 }
 
 @media (max-width: 760px) {
-  .site-header {
-    grid-template-columns: 1fr;
-    height: auto;
-    padding: 10px 4vw 8px;
-    gap: 6px;
-  }
-
-  .site-header nav {
-    grid-column: 1 / -1;
-    justify-self: start;
-    overflow-x: auto;
-    max-width: 100%;
-    padding-right: 28px;
-    gap: 1rem;
-    font-size: 0.72rem;
-    -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
-    mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
-  }
-
   .home-hero {
     padding: 1.25rem 4vw 1.5rem;
   }
