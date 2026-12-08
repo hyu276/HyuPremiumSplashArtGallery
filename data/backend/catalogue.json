@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-08T16:57:13.090Z",
+  "generatedAt": "2026-12-08T17:08:11.081Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -16183,8 +16183,8 @@
       "name": "Vũ Điệu Cocktail",
       "description": "",
       "category": "Dolia",
-      "rank": "SS",
-      "rankOrder": 3,
+      "rank": "S",
+      "rankOrder": 1,
       "credit": "Tuni",
       "universes": [],
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/vu-ieu-cocktail-6f71f42139fe-1600.webp",
@@ -16223,7 +16223,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-08T16:56:17.157Z"
+      "updatedAt": "2026-12-08T17:08:11.081Z"
     },
     {
       "id": "wave",
@@ -25285,8 +25285,8 @@
       "name": "Thánh Nữ Lưu Sa",
       "description": "",
       "category": "Ilumia",
-      "rank": "SS",
-      "rankOrder": 3,
+      "rank": "S",
+      "rankOrder": 1,
       "credit": "Tuni",
       "universes": [],
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-nu-luu-sa-290495c19088-1600.webp",
@@ -25325,7 +25325,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-08T16:56:20.921Z"
+      "updatedAt": "2026-12-08T17:08:11.081Z"
     },
     {
       "id": "thuy-long-bo-tat",
@@ -25426,8 +25426,8 @@
       "name": "Tục Tương Tư",
       "description": "",
       "category": "Ilumia",
-      "rank": "SS",
-      "rankOrder": 3,
+      "rank": "S",
+      "rankOrder": 1,
       "credit": "Sol",
       "universes": [],
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tuc-tuong-tu-0c47201a7a6f-1600.webp",
@@ -25466,7 +25466,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-08T16:55:54.197Z"
+      "updatedAt": "2026-12-08T17:08:11.081Z"
     },
     {
       "id": "ty-muoi-thien-hoa",
