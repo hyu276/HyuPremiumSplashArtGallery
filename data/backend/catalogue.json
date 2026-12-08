@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-08T13:47:16.988Z",
+  "generatedAt": "2026-12-08T13:50:51.100Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -26517,8 +26517,8 @@
       "name": "U Minh Linh Nữ",
       "description": "",
       "category": "Keera",
-      "rank": "SS+",
-      "rankOrder": 4,
+      "rank": "SS",
+      "rankOrder": 3,
       "credit": "Laicute",
       "universes": [],
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/u-minh-linh-nu-3c039205aac1-1600.webp",
@@ -26526,7 +26526,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-09-23T14:00:18.521Z",
+      "updatedAt": "2026-12-08T13:50:51.100Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/u-minh-linh-nu-e15e5178cd616951.jpg",
         "width": 2752,
@@ -38279,13 +38279,13 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-mieu-hang-hieu-4cd8f3838c93-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-mieu-hang-hieu-4cd8f3838c93-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "category": "Richter",
       "rank": "SS+",
       "rankOrder": 4,
       "credit": "Hyu",
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-05T15:11:59.122Z",
+      "updatedAt": "2026-12-08T13:50:51.100Z",
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hoa-mieu-hang-hieu-4cd8f3838c93-640.webp",
@@ -38522,11 +38522,11 @@
       "tags": [],
       "hidden": false,
       "category": "Rouie",
-      "rank": "SS+",
-      "rankOrder": 4,
+      "rank": "SS",
+      "rankOrder": 3,
       "credit": "Raphena",
       "isVietnameseSkin": false,
-      "updatedAt": "2026-08-25T16:22:24.138711+00:00",
+      "updatedAt": "2026-12-08T13:50:51.100Z",
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bach-ve-su-5b536c39e377-640.webp",
