@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-08T11:23:58.345Z",
+  "generatedAt": "2026-12-08T13:37:55.857Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -16252,40 +16252,40 @@
       "rankOrder": 7,
       "credit": "Hyu",
       "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ban-giao-huong-toi-thuong-94e2a6cdaadb-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ban-giao-huong-toi-thuong-94e2a6cdaadb-1600.webp",
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ban-giao-huong-toi-thuong-f7ae0ca5262e-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ban-giao-huong-toi-thuong-f7ae0ca5262e-1600.webp",
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-08T11:22:56.919Z",
+      "updatedAt": "2026-12-08T13:36:14.305Z",
       "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/ban-giao-huong-toi-thuong-0590146d47087f8a.jpg",
-        "width": 2752,
-        "height": 1536,
-        "bytes": 1164348,
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/ban-giao-huong-toi-thuong-0d7e26e43b0c74b3.jpg",
+        "width": 8600,
+        "height": 4800,
+        "bytes": 5262565,
         "mimeType": "image/jpeg",
-        "sha256": "0590146d47087f8a9d01c3d569f2bc78478b98873b856aef99a8399a4cd1b8b6"
+        "sha256": "0d7e26e43b0c74b305216c14dabd758af30bc2f28f09c674d2b8efbd95526488"
       },
       "variants": {
         "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ban-giao-huong-toi-thuong-94e2a6cdaadb-640.webp",
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ban-giao-huong-toi-thuong-f7ae0ca5262e-640.webp",
           "width": 640,
           "height": 357,
-          "bytes": 42500,
+          "bytes": 40958,
           "mimeType": "image/webp"
         },
         "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ban-giao-huong-toi-thuong-94e2a6cdaadb-960.webp",
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ban-giao-huong-toi-thuong-f7ae0ca5262e-960.webp",
           "width": 960,
           "height": 536,
-          "bytes": 89550,
+          "bytes": 84156,
           "mimeType": "image/webp"
         },
         "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ban-giao-huong-toi-thuong-94e2a6cdaadb-1600.webp",
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ban-giao-huong-toi-thuong-f7ae0ca5262e-1600.webp",
           "width": 1600,
           "height": 893,
-          "bytes": 229090,
+          "bytes": 195584,
           "mimeType": "image/webp"
         }
       }
