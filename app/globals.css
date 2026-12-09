@@ -221,3 +221,17 @@
 .empty-cta-secondary:hover,.empty-cta-secondary:focus-visible{border-color:var(--brand);color:var(--brand);background:rgba(67,220,255,.08);outline:none}
 @media(max-width:960px){.editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.editorial-grid{grid-template-columns:1fr}}
+
+/* Expanded artwork download control */
+.art-card.expanded .card-copy{right:clamp(9.5rem,13vw,12.5rem)}
+.art-download-btn{position:absolute;z-index:4;bottom:clamp(10px,1.25vw,20px);right:calc(clamp(1rem,1.6vw,1.8rem) + 34px);height:26px;padding:0 11px;border-radius:999px;border:1px solid rgba(67,220,255,.55);background:rgba(8,9,8,.74);color:#f5f7f1;display:inline-flex;align-items:center;gap:6px;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:border-color 150ms ease,color 150ms ease,background-color 150ms ease}
+.art-download-btn:hover:not(:disabled),.art-download-btn:focus-visible:not(:disabled){border-color:var(--brand);color:var(--brand);background:rgba(8,9,8,.92)}
+.art-download-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.art-download-btn:disabled{opacity:.55;cursor:progress}
+.art-download-icon{flex:none;display:block}
+.art-download-label{white-space:nowrap}
+@media(max-width:760px){
+  .art-card.expanded .card-copy{right:5rem}
+  .art-download-btn{bottom:8px;right:44px;width:30px;height:30px;padding:0;justify-content:center}
+  .art-download-label{display:none}
+}
