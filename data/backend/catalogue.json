@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-09T06:57:54.417Z",
+  "generatedAt": "2026-12-09T11:13:14.919Z",
   "items": [
     {
       "id": "cuoc-chien-loi-he",
@@ -16696,6 +16696,53 @@
       "skinline": "Giáng sinh an lành"
     },
     {
+      "id": "tim-ve-ky-uc",
+      "name": "Tìm về ký ức",
+      "description": "",
+      "category": "Dolia",
+      "rank": "SS",
+      "rankOrder": 3,
+      "credit": "Hyu",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tim-ve-ky-uc-a96ca6e7f201-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tim-ve-ky-uc-a96ca6e7f201-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-09T11:10:15.373Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/tim-ve-ky-uc-134b072fd7d09380.jpg",
+        "width": 2720,
+        "height": 1530,
+        "bytes": 859258,
+        "mimeType": "image/jpeg",
+        "sha256": "134b072fd7d0938061c18c90061e382803f55769dc7b5ff20cd55f02fa1c175d"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tim-ve-ky-uc-a96ca6e7f201-640.webp",
+          "width": 640,
+          "height": 360,
+          "bytes": 35992,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tim-ve-ky-uc-a96ca6e7f201-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 69512,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tim-ve-ky-uc-a96ca6e7f201-1600.webp",
+          "width": 1600,
+          "height": 900,
+          "bytes": 146572,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
       "id": "tu-linh-lan",
       "name": "Tử Linh Lan",
       "description": "",
@@ -23036,6 +23083,53 @@
         "sha256": "d5cc813eef90c3f48a5fbba994b8c60292e8ea9a49d59f9cd8b243036eebcd9d"
       },
       "skinline": "Giáng sinh an lành"
+    },
+    {
+      "id": "tim-ve-ky-uc-2",
+      "name": "Tìm về ký ức",
+      "description": "",
+      "category": "Heino",
+      "rank": "SS",
+      "rankOrder": 3,
+      "credit": "Hyu",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tim-ve-ky-uc-2-b0a290c3a58d-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tim-ve-ky-uc-2-b0a290c3a58d-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-09T11:10:26.835Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/tim-ve-ky-uc-2-134b072fd7d09380.jpg",
+        "width": 2720,
+        "height": 1530,
+        "bytes": 859258,
+        "mimeType": "image/jpeg",
+        "sha256": "134b072fd7d0938061c18c90061e382803f55769dc7b5ff20cd55f02fa1c175d"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tim-ve-ky-uc-2-b0a290c3a58d-640.webp",
+          "width": 640,
+          "height": 360,
+          "bytes": 35992,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tim-ve-ky-uc-2-b0a290c3a58d-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 69512,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tim-ve-ky-uc-2-b0a290c3a58d-1600.webp",
+          "width": 1600,
+          "height": 900,
+          "bytes": 146572,
+          "mimeType": "image/webp"
+        }
+      }
     },
     {
       "id": "nguu-lang-chuc-nu",
