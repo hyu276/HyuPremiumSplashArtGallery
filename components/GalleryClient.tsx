@@ -2,10 +2,12 @@
 
 import { formatArtworkMetadata } from '@/lib/gallery-labels';
 
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import ExpandedDownloadButton from '@/components/ExpandedDownloadButton';
 import SkinRankBadge from '@/components/SkinRankBadge';
 import type { Artwork, Catalogue } from '@/lib/catalogue';
 import { artworkExpandedUrl, artworkPath, artworkPreview, artworkSrcSet, slug } from '@/lib/catalogue';
+import { supportsCrossOriginImage } from '@/lib/expanded-artwork-download';
 
 const INITIAL_EAGER_COUNT=6;
 
@@ -130,6 +132,7 @@ const ExpandedArtwork=memo(function ExpandedArtwork({src,onReady}:{src:string;on
     className={`full${ready?' ready':''}`}
     style={{transition:'none'}}
     src={src}
+    crossOrigin={supportsCrossOriginImage(src)?'anonymous':undefined}
     alt=""
     aria-hidden="true"
     loading="eager"
@@ -146,7 +149,7 @@ const ExpandedArtwork=memo(function ExpandedArtwork({src,onReady}:{src:string;on
 
 
 const ArtworkCard = memo(function ArtworkCard({item,index,expanded,pending,onToggle,onOriginalReady}:{item:Artwork;index:number;expanded:boolean;pending:boolean;onToggle:(item:Artwork)=>void;onOriginalReady:(itemId:string)=>void}){
-  const cardNode=useRef<HTMLButtonElement>(null);
+  const cardNode=useRef<HTMLDivElement>(null);
   const [previewHold,setPreviewHold]=useState<PreviewHold|null>(null);
   const imageAlt=`${item.name} - ${item.category}, splash art game, hạng skin ${item.rank}`;
   const motionStyle={'--art-motion-delay':`${Math.min(index,12)*18}ms`} as CSSProperties;
@@ -165,7 +168,14 @@ const ArtworkCard = memo(function ArtworkCard({item,index,expanded,pending,onTog
     }
     onToggle(item);
   };
-  return <button ref={cardNode} style={motionStyle} className={`art-card${expanded?' expanded':''}${pending?' pending-expand':''}`} data-id={item.id} aria-expanded={expanded} aria-busy={pending} aria-label={`${actionLabel} ${item.name}`} onClick={toggleCard}>
+  const handleCardKeyDown=(event:ReactKeyboardEvent<HTMLDivElement>)=>{
+    if(event.target!==event.currentTarget)return;
+    if(event.key==='Enter'||event.key===' '){
+      event.preventDefault();
+      toggleCard();
+    }
+  };
+  return <div ref={cardNode} role="button" tabIndex={0} style={motionStyle} className={`art-card${expanded?' expanded':''}${pending?' pending-expand':''}`} data-id={item.id} aria-expanded={expanded} aria-busy={pending} aria-label={`${actionLabel} ${item.name}`} onClick={toggleCard} onKeyDown={handleCardKeyDown}>
     <span className="art-image-layer" style={loadingLayerStyle}>
       <ViewportPreview src={previewSrc} srcSet={previewSrcSet} sizes={previewSizes} alt={imageAlt} eager={index<INITIAL_EAGER_COUNT&&!expanded} suspendLoad={expanded} holdSize={expanded?previewHold:null}/>
       {expanded?<ExpandedArtwork src={expandedSrc} onReady={()=>onOriginalReady(item.id)}/>:null}
@@ -173,6 +183,7 @@ const ArtworkCard = memo(function ArtworkCard({item,index,expanded,pending,onTog
     <span className="shade" aria-hidden="true"></span>
     <span className="card-number">{String(index+1).padStart(2,'0')}</span>
     <SkinRankBadge rank={item.rank} imageUrl={item.rankBadge}/>
+    {expanded?<ExpandedDownloadButton cardRef={cardNode} item={item} expandedSrc={expandedSrc} pending={pending}/>:null}
     <span className="expand-mark" aria-hidden="true">{pending?'…':expanded?'−':'+'}</span>
     <span className="card-copy">
       {expanded ? <>
@@ -181,7 +192,7 @@ const ArtworkCard = memo(function ArtworkCard({item,index,expanded,pending,onTog
         <span className="card-meta">{item.category}</span><strong className="card-title" data-title-fit={titleFitBucket(item.name)}>{item.name}</strong>{item.description?<span className="card-description">{item.description}</span>:null}<span className="card-bottom"><span className="credit">CREDIT ẢNH · {item.credit}</span></span>
       </>}
     </span>
-  </button>;
+  </div>;
 });
 
 export default function GalleryClient({catalogue,initialCategory,initialArtworkId}:{catalogue:Catalogue;initialCategory:string|null;initialArtworkId:string|null}){

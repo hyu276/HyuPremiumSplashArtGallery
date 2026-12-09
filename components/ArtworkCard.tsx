@@ -1,8 +1,10 @@
 ﻿'use client';
 
-import { memo, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { memo, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import ExpandedDownloadButton from '@/components/ExpandedDownloadButton';
 import SkinRankBadge from '@/components/SkinRankBadge';
 import { formatArtworkMetadata } from '@/lib/gallery-labels';
+import { supportsCrossOriginImage } from '@/lib/expanded-artwork-download';
 import {
   artworkExpandedUrl,
   artworkPreview,
@@ -124,6 +126,7 @@ const ExpandedArtwork = memo(function ExpandedArtwork({
       className={`full${ready ? ' ready' : ''}`}
       style={{ transition: 'none' }}
       src={src}
+      crossOrigin={supportsCrossOriginImage(src) ? 'anonymous' : undefined}
       alt=""
       aria-hidden="true"
       loading="eager"
@@ -159,7 +162,7 @@ const ArtworkCard = memo(function ArtworkCard({
   onToggle,
   onOriginalReady
 }: ArtworkCardProps) {
-  const cardNode = useRef<HTMLButtonElement>(null);
+  const cardNode = useRef<HTMLDivElement>(null);
   const [previewHold, setPreviewHold] = useState<PreviewHold | null>(null);
   const imageAlt = `${item.name} - ${item.category}, splash art game, hạng skin ${item.rank}`;
   const motionStyle = { '--art-motion-delay': `${Math.min(index, 12) * 18}ms` } as CSSProperties;
@@ -187,10 +190,19 @@ const ArtworkCard = memo(function ArtworkCard({
     onToggle(item);
   };
 
+  const handleCardKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.target !== event.currentTarget) return;
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      toggleCard();
+    }
+  };
+
   return (
-    <button
+    <div
       ref={cardNode}
-      type="button"
+      role="button"
+      tabIndex={0}
       style={motionStyle}
       className={`art-card${expanded ? ' expanded' : ''}${pending ? ' pending-expand' : ''}`}
       data-id={item.id}
@@ -198,6 +210,7 @@ const ArtworkCard = memo(function ArtworkCard({
       aria-busy={pending}
       aria-label={`${actionLabel} ${item.name}`}
       onClick={toggleCard}
+      onKeyDown={handleCardKeyDown}
     >
       <span className="art-image-layer" style={loadingLayerStyle}>
         <ViewportPreview
@@ -214,6 +227,14 @@ const ArtworkCard = memo(function ArtworkCard({
       <span className="shade" aria-hidden="true"></span>
       <span className="card-number">{String(index + 1).padStart(2, '0')}</span>
       <SkinRankBadge rank={item.rank} imageUrl={item.rankBadge} />
+      {expanded ? (
+        <ExpandedDownloadButton
+          cardRef={cardNode}
+          item={item}
+          expandedSrc={expandedSrc}
+          pending={pending}
+        />
+      ) : null}
       <span className="expand-mark" aria-hidden="true">
         {pending ? '…' : expanded ? '−' : '+'}
       </span>
@@ -262,7 +283,7 @@ const ArtworkCard = memo(function ArtworkCard({
           </>
         )}
       </span>
-    </button>
+    </div>
   );
 });
 
