@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-11T04:03:38.696Z",
+  "generatedAt": "2026-12-11T04:14:40.855Z",
   "items": [
     {
       "id": "hai-tac",
@@ -33238,7 +33238,7 @@
       "id": "bach-li-ao-lam",
       "name": "Bách lí đào lâm",
       "description": "",
-      "category": "Liliana",
+      "category": "Điêu Thuyền",
       "rank": "S",
       "rankOrder": 1,
       "credit": "Kerrie",
@@ -33248,7 +33248,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-01T15:57:52.508Z",
+      "updatedAt": "2026-12-11T04:14:40.855Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/bach-li-ao-lam-7cbcfeafe4aeebea.jpg",
         "width": 2560,
@@ -33761,7 +33761,7 @@
       "id": "giai-nu-hac-co",
       "name": "Giai nữ hạc cơ",
       "description": "",
-      "category": "Liliana",
+      "category": "Điêu Thuyền",
       "rank": "S+",
       "rankOrder": 2,
       "credit": "Kerrie",
@@ -33771,7 +33771,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-01T15:55:31.521Z",
+      "updatedAt": "2026-12-11T04:14:40.855Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/giai-nu-hac-co-0140fb2e2975df9c.jpg",
         "width": 1632,
