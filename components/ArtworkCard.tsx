@@ -213,85 +213,74 @@ const ArtworkCard = memo(function ArtworkCard({
       onKeyDown={handleCardKeyDown}
     >
       {expanded ? (
-        <>
-          <span className="art-expanded-top">
-            <span className="card-number">{String(index + 1).padStart(2, '0')}</span>
-            <span className="art-expanded-badges">
-              {item.isVietnameseSkin ? (
-                <span className="vn-skin-badge" title="Skin Việt Nam">
-                  <img
-                    src="/brand/vietnam-skin-badge.webp"
-                    alt="Skin Việt Nam"
-                    loading="eager"
-                    decoding="async"
-                  />
-                </span>
+        <span className="art-expanded-top">
+          <span className="card-number">{String(index + 1).padStart(2, '0')}</span>
+          <span className="art-expanded-badges">
+            {item.isVietnameseSkin ? (
+              <span className="vn-skin-badge" title="Skin Việt Nam">
+                <img
+                  src="/brand/vietnam-skin-badge.webp"
+                  alt="Skin Việt Nam"
+                  loading="eager"
+                  decoding="async"
+                />
+              </span>
+            ) : null}
+            <SkinRankBadge rank={item.rank} imageUrl={item.rankBadge} centered />
+          </span>
+        </span>
+      ) : null}
+      <span className="art-image-layer" style={loadingLayerStyle}>
+        <ViewportPreview
+          src={previewSrc}
+          srcSet={previewSrcSet}
+          sizes={previewSizes}
+          alt={imageAlt}
+          eager={index < INITIAL_EAGER_COUNT && !expanded}
+          suspendLoad={expanded}
+          holdSize={expanded ? previewHold : null}
+        />
+        {expanded ? <ExpandedArtwork src={expandedSrc} onReady={() => onOriginalReady(item.id)} /> : null}
+      </span>
+      {expanded ? (
+        <span className="art-expanded-bottom">
+          <span className="card-copy">
+            <span className="card-meta-line">
+              <span className="card-meta">{formatArtworkMetadata(item.category)}</span>
+              <span className="card-meta-divider" aria-hidden="true">
+                |
+              </span>
+              <span className="card-credit" title={`Credit: ${item.credit}`}>
+                CREDIT: {formatArtworkMetadata(item.credit)}
+              </span>
+              {primarySkinline ? (
+                <>
+                  <span className="card-meta-divider" aria-hidden="true">
+                    |
+                  </span>
+                  <span className="card-skinline-tag is-expanded">{primarySkinline}</span>
+                </>
               ) : null}
-              <SkinRankBadge rank={item.rank} imageUrl={item.rankBadge} centered />
             </span>
+            <strong className="card-title" data-title-fit={titleFitBucket(item.name)}>
+              {item.name}
+            </strong>
+            {item.description ? <span className="card-description">{item.description}</span> : null}
           </span>
-          <span className="art-image-layer" style={loadingLayerStyle}>
-            <ViewportPreview
-              src={previewSrc}
-              srcSet={previewSrcSet}
-              sizes={previewSizes}
-              alt={imageAlt}
-              eager={false}
-              suspendLoad={true}
-              holdSize={previewHold}
+          <span className="art-expanded-actions">
+            <ExpandedDownloadButton
+              cardRef={cardNode}
+              item={item}
+              expandedSrc={expandedSrc}
+              pending={pending}
             />
-            <ExpandedArtwork src={expandedSrc} onReady={() => onOriginalReady(item.id)} />
-          </span>
-          <span className="art-expanded-bottom">
-            <span className="card-copy">
-              <span className="card-meta-line">
-                <span className="card-meta">{formatArtworkMetadata(item.category)}</span>
-                <span className="card-meta-divider" aria-hidden="true">
-                  |
-                </span>
-                <span className="card-credit" title={`Credit: ${item.credit}`}>
-                  CREDIT: {formatArtworkMetadata(item.credit)}
-                </span>
-                {primarySkinline ? (
-                  <>
-                    <span className="card-meta-divider" aria-hidden="true">
-                      |
-                    </span>
-                    <span className="card-skinline-tag is-expanded">{primarySkinline}</span>
-                  </>
-                ) : null}
-              </span>
-              <strong className="card-title" data-title-fit={titleFitBucket(item.name)}>
-                {item.name}
-              </strong>
-              {item.description ? <span className="card-description">{item.description}</span> : null}
-            </span>
-            <span className="art-expanded-actions">
-              <ExpandedDownloadButton
-                cardRef={cardNode}
-                item={item}
-                expandedSrc={expandedSrc}
-                pending={pending}
-              />
-              <span className="expand-mark" aria-hidden="true">
-                {pending ? '…' : '−'}
-              </span>
+            <span className="expand-mark" aria-hidden="true">
+              {pending ? '…' : '−'}
             </span>
           </span>
-        </>
+        </span>
       ) : (
         <>
-          <span className="art-image-layer" style={loadingLayerStyle}>
-            <ViewportPreview
-              src={previewSrc}
-              srcSet={previewSrcSet}
-              sizes={previewSizes}
-              alt={imageAlt}
-              eager={index < INITIAL_EAGER_COUNT}
-              suspendLoad={false}
-              holdSize={null}
-            />
-          </span>
           <span className="shade" aria-hidden="true"></span>
           <span className="card-number">{String(index + 1).padStart(2, '0')}</span>
           <SkinRankBadge rank={item.rank} imageUrl={item.rankBadge} />
