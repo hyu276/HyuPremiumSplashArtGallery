@@ -29,7 +29,7 @@ function buildDownloadFilename(item: Artwork): string {
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
-  return `${normalized || 'hyupremium-artwork'}-expanded.png`;
+  return `${normalized || 'hyupremium-artwork'}-expanded.jpg`;
 }
 
 function drawCoverImage(
@@ -196,16 +196,23 @@ function drawStyledTextElement(
     return;
   }
 
-  const x = (rect.left - cardRect.left) * canvasScale;
+  const baseX = (rect.left - cardRect.left) * canvasScale;
   const totalBlockHeight = lines.length * lineHeight;
   const rectHeight = rect.height * canvasScale;
   const startY = (rect.top - cardRect.top) * canvasScale + Math.max(0, (rectHeight - totalBlockHeight) / 2);
+  const isCentered = style.textAlign === 'center';
 
+  const cssStrokeWidth = parseFloat(style.webkitTextStrokeWidth) || 0;
   const strokeRatio = options?.strokeRatio ?? 0;
-  const strokeWidth = strokeRatio > 0 ? Math.min(fontSize * strokeRatio * 2, 50 * (96 / 72) * canvasScale) : 0;
+  const strokeWidth =
+    cssStrokeWidth > 0.5 && strokeRatio > 0
+      ? Math.min(fontSize * strokeRatio * 2, 50 * (96 / 72) * canvasScale)
+      : 0;
 
   for (let i = 0; i < lines.length; i += 1) {
     const lineY = startY + i * lineHeight;
+    const lineWidth = isCentered ? measureTrackedText(ctx, lines[i], letterSpacingPx) : 0;
+    const x = isCentered ? baseX + Math.max(0, (maxWidth - lineWidth) / 2) : baseX;
     if (strokeWidth > 0) {
       ctx.save();
       ctx.lineJoin = 'round';
@@ -228,6 +235,27 @@ function drawStyledTextElement(
     drawTrackedText(ctx, lines[i], x, lineY, letterSpacingPx, 'fill');
   }
 
+  ctx.restore();
+}
+
+function drawVietnamBadge(
+  ctx: CanvasRenderingContext2D,
+  cardEl: HTMLElement,
+  cardRect: DOMRect,
+  canvasScale: number
+) {
+  const vnImg = cardEl.querySelector<HTMLImageElement>('.vn-skin-badge img');
+  if (!vnImg || !vnImg.complete || vnImg.naturalWidth <= 0) return;
+  const imgRect = vnImg.getBoundingClientRect();
+  if (imgRect.width <= 0 || imgRect.height <= 0) return;
+  ctx.save();
+  ctx.drawImage(
+    vnImg,
+    (imgRect.left - cardRect.left) * canvasScale,
+    (imgRect.top - cardRect.top) * canvasScale,
+    imgRect.width * canvasScale,
+    imgRect.height * canvasScale
+  );
   ctx.restore();
 }
 
@@ -355,17 +383,47 @@ export async function downloadExpandedArtwork(
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Trình duyệt không hỗ trợ xuất ảnh Canvas.');
 
-  ctx.fillStyle = '#0b0c0b';
+  ctx.fillStyle = '#080908';
   ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-  drawCoverImage(ctx, image, 0, 0, canvasWidth, canvasHeight);
 
-  // Match .shade gradient on expanded card
-  const shadeGradient = ctx.createLinearGradient(0, 0, 0, canvasHeight);
-  shadeGradient.addColorStop(0.47, 'rgba(0, 0, 0, 0)');
-  shadeGradient.addColorStop(0.76, 'rgba(0, 0, 0, 0.09)');
-  shadeGradient.addColorStop(1, 'rgba(0, 0, 0, 0.48)');
-  ctx.fillStyle = shadeGradient;
-  ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+  const imageLayerEl = cardEl.querySelector<HTMLElement>('.art-image-layer');
+  const imageLayerRect = imageLayerEl?.getBoundingClientRect();
+  const artX = imageLayerRect ? (imageLayerRect.left - cardRect.left) * canvasScale : 0;
+  const artY = imageLayerRect ? (imageLayerRect.top - cardRect.top) * canvasScale : 0;
+  const artW = imageLayerRect ? imageLayerRect.width * canvasScale : canvasWidth;
+  const artH = imageLayerRect ? imageLayerRect.height * canvasScale : canvasHeight;
+  drawCoverImage(ctx, image, artX, artY, artW, artH);
+
+  // Draw bottom padding region surface if present
+  const bottomEl = cardEl.querySelector<HTMLElement>('.art-expanded-bottom');
+  if (bottomEl) {
+    const bottomRect = bottomEl.getBoundingClientRect();
+    if (bottomRect.width > 0 && bottomRect.height > 0) {
+      const bx = (bottomRect.left - cardRect.left) * canvasScale;
+      const by = (bottomRect.top - cardRect.top) * canvasScale;
+      const bw = bottomRect.width * canvasScale;
+      const bh = bottomRect.height * canvasScale;
+      const bottomGrad = ctx.createLinearGradient(0, by, 0, by + bh);
+      bottomGrad.addColorStop(0, '#0b0d0c');
+      bottomGrad.addColorStop(1, '#080908');
+      ctx.fillStyle = bottomGrad;
+      ctx.fillRect(bx, by, bw, bh);
+
+      ctx.fillStyle = 'rgba(241, 241, 234, 0.08)';
+      ctx.fillRect(bx, by, bw, Math.max(1, canvasScale));
+    }
+  }
+
+  // Only draw .shade if a visible shade overlay exists (legacy overlay mode)
+  const shadeEl = cardEl.querySelector<HTMLElement>('.shade');
+  if (shadeEl && getComputedStyle(shadeEl).display !== 'none') {
+    const shadeGradient = ctx.createLinearGradient(0, artY, 0, artY + artH);
+    shadeGradient.addColorStop(0.47, 'rgba(0, 0, 0, 0)');
+    shadeGradient.addColorStop(0.76, 'rgba(0, 0, 0, 0.09)');
+    shadeGradient.addColorStop(1, 'rgba(0, 0, 0, 0.48)');
+    ctx.fillStyle = shadeGradient;
+    ctx.fillRect(artX, artY, artW, artH);
+  }
 
   // Top-left card number
   const cardNumberEl = cardEl.querySelector<HTMLElement>('.card-number');
@@ -373,10 +431,11 @@ export async function downloadExpandedArtwork(
     drawStyledTextElement(ctx, cardNumberEl, cardRect, canvasScale, 1);
   }
 
-  // Top-right skin rank badge
+  // Top badges (Vietnam badge if present + skin rank badge)
+  drawVietnamBadge(ctx, cardEl, cardRect, canvasScale);
   drawRankBadge(ctx, cardEl, cardRect, canvasScale);
 
-  // Bottom-left copy block (.card-copy) using live device layout & computed styles
+  // Copy block (.card-copy) using live device layout & computed styles
   const copyEl = cardEl.querySelector<HTMLElement>('.card-copy');
   if (copyEl) {
     const copyScale = parseVisualScale(copyEl);
@@ -386,8 +445,7 @@ export async function downloadExpandedArtwork(
     );
     metaLeaves.forEach((leaf) => {
       drawStyledTextElement(ctx, leaf, cardRect, canvasScale, copyScale, {
-        strokeRatio: 0.09,
-        singleLineOverride: true
+        strokeRatio: 0.09
       });
     });
 
@@ -412,12 +470,13 @@ export async function downloadExpandedArtwork(
         canvas.toBlob(
           (result) => {
             if (result) resolve(result);
-            else reject(new Error('Không thể tạo tệp ảnh PNG.'));
+            else reject(new Error('Không thể tạo tệp ảnh JPG.'));
           },
-          'image/png'
+          'image/jpeg',
+          1
         );
       } catch (error) {
-        reject(error instanceof Error ? error : new Error('Không thể xuất ảnh PNG.'));
+        reject(error instanceof Error ? error : new Error('Không thể xuất ảnh JPG.'));
       }
     });
 
