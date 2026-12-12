@@ -64,9 +64,9 @@ const RANK_GRADIENTS: Record<string,string> = {
   'SSS+ Tối thượng':'linear-gradient(120deg,#281141 0%,#624476 20%,#9F67B0 38%,#B282DE 52%,#F18DC0 67%,#F3AC9A 82%,#F9EFF8 100%)'
 };
 
-type Props={rank:string;imageUrl?:string;className?:string};
+type Props={rank:string;imageUrl?:string;className?:string;centered?:boolean};
 
-export default function SkinRankBadge({rank,imageUrl,className=''}:Props){
+export default function SkinRankBadge({rank,imageUrl,className='',centered=false}:Props){
   const [failedUrl,setFailedUrl]=useState('');
   const [alphaResult,setAlphaResult]=useState<{url:string;edge:BadgeEdge|null}|null>(null);
   // Static WebP supports the same alpha-bounds measurement as PNG. GIF is
@@ -76,10 +76,12 @@ export default function SkinRankBadge({rank,imageUrl,className=''}:Props){
   const opticalScale=visualScaleForRank(rank);
   const scale=opticalScale*(edge?.scale??1);
   // Apply both corrections to the actual image, not the wrapper, so the badge
-  // remains pinned to the corner even with wide or transparent artwork.
-  const imageTransform=edge||opticalScale!==1
-    ?'scale('+scale+') translate('+(edge?.right??0)+'%, -'+(edge?.top??0)+'%)'
-    :undefined;
+  // remains pinned to the corner (or centered when centered=true) even with wide or transparent artwork.
+  const imageTransform=centered
+    ?(scale!==1?`scale(${scale})`:undefined)
+    :(edge||opticalScale!==1
+      ?'scale('+scale+') translate('+(edge?.right??0)+'%, -'+(edge?.top??0)+'%)'
+      :undefined);
   const showImage=Boolean(imageUrl&&imageUrl!==failedUrl);
   return <span
     className={['tier',showImage?'tier-image':'',className].filter(Boolean).join(' ')}
@@ -92,7 +94,7 @@ export default function SkinRankBadge({rank,imageUrl,className=''}:Props){
       alt={'Hạng skin '+rank}
       loading="lazy"
       decoding="async"
-      style={imageTransform?{transform:imageTransform,transformOrigin:'top right'}:undefined}
+      style={imageTransform?{transform:imageTransform,transformOrigin:centered?'center center':'top right'}:undefined}
       onLoad={event=>{
         if(!inspectable)return;
         const url=imageUrl||'';
