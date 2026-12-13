@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-13T06:51:08.232Z",
+  "generatedAt": "2026-12-13T07:06:13.984Z",
   "items": [
     {
       "id": "hai-tac",
@@ -20119,6 +20119,53 @@
       "hidden": false,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-12T17:10:40.915Z"
+    },
+    {
+      "id": "hong-pha-le-11",
+      "name": "Hồng pha lê",
+      "description": "",
+      "category": "Dolia",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Sol",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hong-pha-le-11-da395c9562c0-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hong-pha-le-11-da395c9562c0-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-13T07:05:52.679Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/hong-pha-le-11-b4b6e9d6c3652f81.jpg",
+        "width": 2688,
+        "height": 1512,
+        "bytes": 770755,
+        "mimeType": "image/jpeg",
+        "sha256": "b4b6e9d6c3652f811107cb1bf24725f4012c9c367073c044b3d6d259246a5906"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hong-pha-le-11-da395c9562c0-640.webp",
+          "width": 640,
+          "height": 360,
+          "bytes": 28012,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hong-pha-le-11-da395c9562c0-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 53030,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hong-pha-le-11-da395c9562c0-1600.webp",
+          "width": 1600,
+          "height": 900,
+          "bytes": 116382,
+          "mimeType": "image/webp"
+        }
+      }
     },
     {
       "id": "man-suong-em",
