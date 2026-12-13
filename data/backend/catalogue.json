@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-13T17:17:13.516Z",
+  "generatedAt": "2026-12-13T17:53:30.645Z",
   "items": [
     {
       "id": "hai-tac",
@@ -48148,6 +48148,53 @@
       }
     },
     {
+      "id": "tien-nuong-tho-ngoc",
+      "name": "Tiên Nương Thỏ Ngọc",
+      "description": "",
+      "category": "Natalya",
+      "rank": "SS+",
+      "rankOrder": 4,
+      "credit": "Vin",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tien-nuong-tho-ngoc-09f35f003886-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tien-nuong-tho-ngoc-09f35f003886-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-13T17:53:14.103Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/tien-nuong-tho-ngoc-6894615cf40ce9c0.jpg",
+        "width": 2688,
+        "height": 1512,
+        "bytes": 775056,
+        "mimeType": "image/jpeg",
+        "sha256": "6894615cf40ce9c0ca75b7035b3930513ad54a57edc0128875c0a393e5f8a122"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tien-nuong-tho-ngoc-09f35f003886-640.webp",
+          "width": 640,
+          "height": 360,
+          "bytes": 29754,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tien-nuong-tho-ngoc-09f35f003886-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 57860,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tien-nuong-tho-ngoc-09f35f003886-1600.webp",
+          "width": 1600,
+          "height": 900,
+          "bytes": 125040,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
       "id": "mong-uoc-linh-anh",
       "name": "Mộng ước linh ảnh",
       "description": "",
@@ -50703,53 +50750,6 @@
       "hidden": false,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-12T17:10:52.075Z"
-    },
-    {
-      "id": "nang-ha",
-      "name": "Nàng Hạ",
-      "description": "",
-      "category": "Sephera",
-      "rank": "S+",
-      "rankOrder": 2,
-      "credit": "Magnus",
-      "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nang-ha-d30582478485-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nang-ha-d30582478485-1600.webp",
-      "variants": {
-        "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nang-ha-d30582478485-640.webp",
-          "width": 640,
-          "height": 360,
-          "bytes": 30558,
-          "mimeType": "image/webp"
-        },
-        "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nang-ha-d30582478485-960.webp",
-          "width": 960,
-          "height": 540,
-          "bytes": 59062,
-          "mimeType": "image/webp"
-        },
-        "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nang-ha-d30582478485-1600.webp",
-          "width": 1600,
-          "height": 900,
-          "bytes": 126732,
-          "mimeType": "image/webp"
-        }
-      },
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/nang-ha-f4a6fa3d9c35fd5e.jpg",
-        "width": 2688,
-        "height": 1512,
-        "bytes": 1004153,
-        "mimeType": "image/jpeg",
-        "sha256": "f4a6fa3d9c35fd5e6feb0e1785977fea18ded9e868329c7616a54180eb2de770"
-      },
-      "tags": [],
-      "hidden": false,
-      "isVietnameseSkin": true,
-      "updatedAt": "2026-12-13T17:09:51.212Z"
     },
     {
       "id": "nguyet-anh-ty-ba",
@@ -63301,6 +63301,53 @@
         "bytes": 542513,
         "mimeType": "image/jpeg",
         "sha256": "bc7459639cdbd250d965ddceac5de40e1963c8183c9d87745f4dcddf969989bd"
+      }
+    },
+    {
+      "id": "nang-ha",
+      "name": "Nàng Hạ",
+      "description": "",
+      "category": "Yue",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Magnus",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nang-ha-9294386e57e5-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nang-ha-9294386e57e5-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": true,
+      "updatedAt": "2026-12-13T17:52:34.079Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/nang-ha-d4770a51d9d8d408.jpg",
+        "width": 2688,
+        "height": 1512,
+        "bytes": 1082428,
+        "mimeType": "image/jpeg",
+        "sha256": "d4770a51d9d8d40865d7c006482dc0eab20af7a982395c8cee33510d4c425985"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nang-ha-9294386e57e5-640.webp",
+          "width": 640,
+          "height": 360,
+          "bytes": 35504,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nang-ha-9294386e57e5-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 69376,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nang-ha-9294386e57e5-1600.webp",
+          "width": 1600,
+          "height": 900,
+          "bytes": 158272,
+          "mimeType": "image/webp"
+        }
       }
     },
     {
