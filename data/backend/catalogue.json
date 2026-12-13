@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-13T06:46:31.943Z",
+  "generatedAt": "2026-12-13T06:51:08.232Z",
   "items": [
     {
       "id": "hai-tac",
@@ -20121,6 +20121,53 @@
       "updatedAt": "2026-12-12T17:10:40.915Z"
     },
     {
+      "id": "man-suong-em",
+      "name": "Màn sương đêm",
+      "description": "",
+      "category": "Dolia",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Tuni",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/man-suong-em-4520a3b00f8a-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/man-suong-em-4520a3b00f8a-1600.webp",
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-13T06:50:38.956Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/man-suong-em-36e2eeea29671c35.jpg",
+        "width": 2688,
+        "height": 1512,
+        "bytes": 893435,
+        "mimeType": "image/jpeg",
+        "sha256": "36e2eeea29671c356fb802f8d9251c54019bf8e24c95da599334c0b10d997a68"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/man-suong-em-4520a3b00f8a-640.webp",
+          "width": 640,
+          "height": 360,
+          "bytes": 22772,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/man-suong-em-4520a3b00f8a-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 43298,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/man-suong-em-4520a3b00f8a-1600.webp",
+          "width": 1600,
+          "height": 900,
+          "bytes": 96362,
+          "mimeType": "image/webp"
+        }
+      }
+    },
+    {
       "id": "nguyet-ho-tien-co",
       "name": "Nguyệt Hồ Tiên Cơ",
       "description": "",
@@ -21125,40 +21172,40 @@
       "rankOrder": 4,
       "credit": "Sol",
       "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ngu-phong-van-041e56208ca6-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ngu-phong-van-041e56208ca6-1600.webp",
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ngu-phong-van-27f35af34f01-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ngu-phong-van-27f35af34f01-1600.webp",
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-13T06:45:19.928Z",
+      "updatedAt": "2026-12-13T06:50:15.926Z",
       "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/ngu-phong-van-9042f1e5393b9641.jpg",
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/ngu-phong-van-e46a48f13c89e475.jpg",
         "width": 2688,
         "height": 1512,
-        "bytes": 866372,
+        "bytes": 853863,
         "mimeType": "image/jpeg",
-        "sha256": "9042f1e5393b964105cf266f5df9a200dc36b2ffc6324a3f7afb0e5fd641a251"
+        "sha256": "e46a48f13c89e4751d6a7e4540d4e8406ffdbccb3db9e25d096dd45b8e067546"
       },
       "variants": {
         "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ngu-phong-van-041e56208ca6-640.webp",
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ngu-phong-van-27f35af34f01-640.webp",
           "width": 640,
           "height": 360,
-          "bytes": 28404,
+          "bytes": 29402,
           "mimeType": "image/webp"
         },
         "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ngu-phong-van-041e56208ca6-960.webp",
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ngu-phong-van-27f35af34f01-960.webp",
           "width": 960,
           "height": 540,
-          "bytes": 58286,
+          "bytes": 60114,
           "mimeType": "image/webp"
         },
         "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ngu-phong-van-041e56208ca6-1600.webp",
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ngu-phong-van-27f35af34f01-1600.webp",
           "width": 1600,
           "height": 900,
-          "bytes": 140458,
+          "bytes": 139140,
           "mimeType": "image/webp"
         }
       }
