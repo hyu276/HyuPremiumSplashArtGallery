@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-13T17:12:11.628Z",
+  "generatedAt": "2026-12-13T17:17:13.516Z",
   "items": [
     {
       "id": "hai-tac",
@@ -38315,7 +38315,7 @@
         "sha256": "d584b3c68b09f6c6791473290921346b93e1ff70495a7ce26250870e0117b60f"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-06T18:05:37.644Z"
     },
@@ -39836,7 +39836,7 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/huyet-ho-khoi-nhan-b511507511b3-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/huyet-ho-khoi-nhan-b511507511b3-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-10-11T05:50:08.887Z",
       "expanded": {
