@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-13T17:04:04.123Z",
+  "generatedAt": "2026-12-13T17:05:41.649Z",
   "items": [
     {
       "id": "hai-tac",
@@ -11199,8 +11199,8 @@
       "rank": "SS+",
       "rankOrder": 4,
       "credit": "Hyu",
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-05T15:11:59.122Z",
+      "isVietnameseSkin": true,
+      "updatedAt": "2026-12-13T17:05:41.649Z",
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/yet-kieu-2283554efa46-640.webp",
@@ -17399,8 +17399,8 @@
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/am-cuoi-chuot-df2373e96fab-1600.webp",
       "tags": [],
       "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-05T15:11:59.122Z",
+      "isVietnameseSkin": true,
+      "updatedAt": "2026-12-13T17:05:41.649Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/am-cuoi-chuot-409e4c0c1d61eeff.jpg",
         "width": 2752,
@@ -24259,8 +24259,8 @@
       },
       "tags": [],
       "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-09-08T13:58:28.405Z",
+      "isVietnameseSkin": true,
+      "updatedAt": "2026-12-13T17:05:41.649Z",
       "universes": [
         "eSport"
       ],
@@ -26899,8 +26899,8 @@
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/fmvp-vit-hang-hieu-0ca606af0874-1600.webp",
       "tags": [],
       "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-05T15:11:59.122Z",
+      "isVietnameseSkin": true,
+      "updatedAt": "2026-12-13T17:05:41.649Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/fmvp-vit-hang-hieu-e7cd7ffaf2f3b053.jpg",
         "width": 2560,
@@ -27040,8 +27040,8 @@
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/e-vuong-uong-top-e3739f0a8cc5-1600.webp",
       "tags": [],
       "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-05T15:11:59.122Z",
+      "isVietnameseSkin": true,
+      "updatedAt": "2026-12-13T17:05:41.649Z",
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/e-vuong-uong-top-e3739f0a8cc5-640.webp",
@@ -40274,8 +40274,8 @@
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/am-cuoi-chuot-2-3e52057115d9-1600.webp",
       "tags": [],
       "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-05T15:11:59.122Z",
+      "isVietnameseSkin": true,
+      "updatedAt": "2026-12-13T17:05:41.649Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/am-cuoi-chuot-2-09b27595405caa9d.jpg",
         "width": 1888,
