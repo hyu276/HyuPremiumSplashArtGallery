@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-13T17:05:41.649Z",
+  "generatedAt": "2026-12-13T17:10:42.094Z",
   "items": [
     {
       "id": "hai-tac",
@@ -50658,6 +50658,53 @@
       "updatedAt": "2026-12-12T17:10:52.075Z"
     },
     {
+      "id": "nang-ha",
+      "name": "Nàng Hạ",
+      "description": "",
+      "category": "Sephera",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Magnus",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nang-ha-d30582478485-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nang-ha-d30582478485-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nang-ha-d30582478485-640.webp",
+          "width": 640,
+          "height": 360,
+          "bytes": 30558,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nang-ha-d30582478485-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 59062,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nang-ha-d30582478485-1600.webp",
+          "width": 1600,
+          "height": 900,
+          "bytes": 126732,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/nang-ha-f4a6fa3d9c35fd5e.jpg",
+        "width": 2688,
+        "height": 1512,
+        "bytes": 1004153,
+        "mimeType": "image/jpeg",
+        "sha256": "f4a6fa3d9c35fd5e6feb0e1785977fea18ded9e868329c7616a54180eb2de770"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": true,
+      "updatedAt": "2026-12-13T17:09:51.212Z"
+    },
+    {
       "id": "nguyet-anh-ty-ba",
       "name": "Nguyệt ảnh tỳ bà",
       "description": "",
@@ -63255,53 +63302,6 @@
         "mimeType": "image/jpeg",
         "sha256": "bc7459639cdbd250d965ddceac5de40e1963c8183c9d87745f4dcddf969989bd"
       }
-    },
-    {
-      "id": "nang-ha",
-      "name": "Nàng Hạ",
-      "description": "",
-      "category": "Yue",
-      "rank": "S+",
-      "rankOrder": 2,
-      "credit": "Magnus",
-      "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nang-ha-d30582478485-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nang-ha-d30582478485-1600.webp",
-      "variants": {
-        "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nang-ha-d30582478485-640.webp",
-          "width": 640,
-          "height": 360,
-          "bytes": 30558,
-          "mimeType": "image/webp"
-        },
-        "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nang-ha-d30582478485-960.webp",
-          "width": 960,
-          "height": 540,
-          "bytes": 59062,
-          "mimeType": "image/webp"
-        },
-        "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nang-ha-d30582478485-1600.webp",
-          "width": 1600,
-          "height": 900,
-          "bytes": 126732,
-          "mimeType": "image/webp"
-        }
-      },
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/nang-ha-f4a6fa3d9c35fd5e.jpg",
-        "width": 2688,
-        "height": 1512,
-        "bytes": 1004153,
-        "mimeType": "image/jpeg",
-        "sha256": "f4a6fa3d9c35fd5e6feb0e1785977fea18ded9e868329c7616a54180eb2de770"
-      },
-      "tags": [],
-      "hidden": false,
-      "isVietnameseSkin": true,
-      "updatedAt": "2026-12-13T17:02:13.272Z"
     },
     {
       "id": "nang-tien-gao-2026",
