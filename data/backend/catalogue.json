@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-14T17:27:57.249Z",
+  "generatedAt": "2026-12-14T17:33:35.035Z",
   "items": [
     {
       "id": "hai-tac",
@@ -60693,43 +60693,43 @@
       "rankOrder": 3,
       "credit": "Tuni",
       "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/son-tinh-681e89f8566b-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/son-tinh-681e89f8566b-1600.webp",
-      "variants": {
-        "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/son-tinh-681e89f8566b-640.webp",
-          "width": 640,
-          "height": 358,
-          "bytes": 27670,
-          "mimeType": "image/webp"
-        },
-        "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/son-tinh-681e89f8566b-960.webp",
-          "width": 960,
-          "height": 537,
-          "bytes": 51126,
-          "mimeType": "image/webp"
-        },
-        "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/son-tinh-681e89f8566b-1600.webp",
-          "width": 1600,
-          "height": 895,
-          "bytes": 100490,
-          "mimeType": "image/webp"
-        }
-      },
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/son-tinh-eda0de2f714f717b.jpg",
-        "width": 1888,
-        "height": 1056,
-        "bytes": 214925,
-        "mimeType": "image/jpeg",
-        "sha256": "eda0de2f714f717bea0714793283a0f752b37f69af6b907abaae3641109b960a"
-      },
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/son-tinh-c1f7c2337291-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/son-tinh-c1f7c2337291-1600.webp",
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": true,
-      "updatedAt": "2026-12-14T17:26:23.011Z"
+      "updatedAt": "2026-12-14T17:32:38.888Z",
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/son-tinh-11b50ffeeadd533d.jpg",
+        "width": 2688,
+        "height": 1512,
+        "bytes": 779522,
+        "mimeType": "image/jpeg",
+        "sha256": "11b50ffeeadd533d59d3b6fc93c8adb6a268a99aad21d800d3fa3a96e0b1a480"
+      },
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/son-tinh-c1f7c2337291-640.webp",
+          "width": 640,
+          "height": 360,
+          "bytes": 33574,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/son-tinh-c1f7c2337291-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 64164,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/son-tinh-c1f7c2337291-1600.webp",
+          "width": 1600,
+          "height": 900,
+          "bytes": 138828,
+          "mimeType": "image/webp"
+        }
+      }
     },
     {
       "id": "tan-than-thien-ha-hang-hieu",
