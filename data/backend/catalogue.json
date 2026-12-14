@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-13T17:53:30.645Z",
+  "generatedAt": "2026-12-14T03:55:24.929Z",
   "items": [
     {
       "id": "hai-tac",
@@ -20591,53 +20591,6 @@
       "skinline": "Công chúa nhân ngư"
     },
     {
-      "id": "duyen-quan-ho",
-      "name": "Duyên Quan Họ",
-      "description": "",
-      "category": "Dolia",
-      "rank": "S+",
-      "rankOrder": 2,
-      "credit": "Magnus",
-      "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/duyen-quan-ho-6dd5cdf9b502-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/duyen-quan-ho-6dd5cdf9b502-1600.webp",
-      "variants": {
-        "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/duyen-quan-ho-6dd5cdf9b502-640.webp",
-          "width": 640,
-          "height": 360,
-          "bytes": 25856,
-          "mimeType": "image/webp"
-        },
-        "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/duyen-quan-ho-6dd5cdf9b502-960.webp",
-          "width": 960,
-          "height": 540,
-          "bytes": 47896,
-          "mimeType": "image/webp"
-        },
-        "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/duyen-quan-ho-6dd5cdf9b502-1600.webp",
-          "width": 1600,
-          "height": 900,
-          "bytes": 101150,
-          "mimeType": "image/webp"
-        }
-      },
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/duyen-quan-ho-d7ef834743c5fa99.jpg",
-        "width": 2561,
-        "height": 1441,
-        "bytes": 526304,
-        "mimeType": "image/jpeg",
-        "sha256": "d7ef834743c5fa99dc4aa5f5bf89d6dd396e2b6c22d60514eec2bb36bb1dd701"
-      },
-      "tags": [],
-      "hidden": false,
-      "isVietnameseSkin": true,
-      "updatedAt": "2026-12-13T17:01:34.879Z"
-    },
-    {
       "id": "giac-ngu-ngan-thu",
       "name": "Giấc Ngủ Ngàn Thu",
       "description": "",
@@ -21297,6 +21250,53 @@
           "mimeType": "image/webp"
         }
       }
+    },
+    {
+      "id": "duyen-quan-ho",
+      "name": "Quan Họ Bắc Ninh: 2027",
+      "description": "",
+      "category": "Dolia",
+      "rank": "SS",
+      "rankOrder": 3,
+      "credit": "Magnus",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/duyen-quan-ho-6dd5cdf9b502-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/duyen-quan-ho-6dd5cdf9b502-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/duyen-quan-ho-6dd5cdf9b502-640.webp",
+          "width": 640,
+          "height": 360,
+          "bytes": 25856,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/duyen-quan-ho-6dd5cdf9b502-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 47896,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/duyen-quan-ho-6dd5cdf9b502-1600.webp",
+          "width": 1600,
+          "height": 900,
+          "bytes": 101150,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/duyen-quan-ho-d7ef834743c5fa99.jpg",
+        "width": 2561,
+        "height": 1441,
+        "bytes": 526304,
+        "mimeType": "image/jpeg",
+        "sha256": "d7ef834743c5fa99dc4aa5f5bf89d6dd396e2b6c22d60514eec2bb36bb1dd701"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": true,
+      "updatedAt": "2026-12-14T03:54:31.357Z"
     },
     {
       "id": "su-thanh-hoa",
