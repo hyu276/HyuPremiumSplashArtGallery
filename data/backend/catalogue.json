@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-14T17:33:35.035Z",
+  "generatedAt": "2026-12-15T04:28:49.216Z",
   "items": [
     {
       "id": "hai-tac",
@@ -7624,6 +7624,53 @@
       "hidden": false,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-11T17:08:24.958Z"
+    },
+    {
+      "id": "bach-anh-mong-iep",
+      "name": "Bạch Anh Mộng Điệp",
+      "description": "",
+      "category": "Azzen'ka",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Laicute",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bach-anh-mong-iep-ac731cbd3a97-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bach-anh-mong-iep-ac731cbd3a97-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bach-anh-mong-iep-ac731cbd3a97-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 30750,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bach-anh-mong-iep-ac731cbd3a97-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 60524,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bach-anh-mong-iep-ac731cbd3a97-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 136374,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/bach-anh-mong-iep-5b4cff04fcf403d4.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 1103856,
+        "mimeType": "image/jpeg",
+        "sha256": "5b4cff04fcf403d40f22b2cccfc9675f78f6b8ee585840bd745813e986e17a6e"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-15T04:27:17.898Z"
     },
     {
       "id": "bach-khue-chien-giap",
@@ -21525,6 +21572,53 @@
       "updatedAt": "2026-12-12T17:10:13.833Z"
     },
     {
+      "id": "thuy-nguyet-linh-ngu",
+      "name": "Thủy Nguyệt Linh Ngư",
+      "description": "",
+      "category": "Dolia",
+      "rank": "S",
+      "rankOrder": 1,
+      "credit": "Laicute",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thuy-nguyet-linh-ngu-c9e2fc56e91c-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thuy-nguyet-linh-ngu-c9e2fc56e91c-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thuy-nguyet-linh-ngu-c9e2fc56e91c-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 19898,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thuy-nguyet-linh-ngu-c9e2fc56e91c-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 36142,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thuy-nguyet-linh-ngu-c9e2fc56e91c-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 74278,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/thuy-nguyet-linh-ngu-88eddb2eccf60347.jpg",
+        "width": 2560,
+        "height": 1429,
+        "bytes": 399987,
+        "mimeType": "image/jpeg",
+        "sha256": "88eddb2eccf60347d91e8614e642bfcf030e5a3236aa69f121efca067d21a8c7"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-15T04:27:21.665Z"
+    },
+    {
       "id": "tien-hac-am-6",
       "name": "Tiên Hắc Ám",
       "description": "",
@@ -24519,6 +24613,53 @@
           "mimeType": "image/webp"
         }
       }
+    },
+    {
+      "id": "tiem-banh-co-tich",
+      "name": "Tiệm Bánh Cổ Tích",
+      "description": "",
+      "category": "Dyadia",
+      "rank": "SS",
+      "rankOrder": 3,
+      "credit": "Laicute",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tiem-banh-co-tich-c690da2e68fb-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tiem-banh-co-tich-c690da2e68fb-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tiem-banh-co-tich-c690da2e68fb-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 26818,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tiem-banh-co-tich-c690da2e68fb-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 49752,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tiem-banh-co-tich-c690da2e68fb-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 104272,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/tiem-banh-co-tich-2b47c4044e57478c.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 916446,
+        "mimeType": "image/jpeg",
+        "sha256": "2b47c4044e57478c9ad5c530431cd99fff40fbf0b0758302e4b48f07b8802c84"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-15T04:27:25.693Z"
     },
     {
       "id": "u-linh-da-vu",
@@ -50566,6 +50707,53 @@
       "hidden": false,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-11T03:39:19.114Z"
+    },
+    {
+      "id": "bich-lien-khong-tuoc",
+      "name": "Bích Liên Khổng Tước",
+      "description": "",
+      "category": "Natalya",
+      "rank": "SS",
+      "rankOrder": 3,
+      "credit": "Laicute",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bich-lien-khong-tuoc-311ab47bacff-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bich-lien-khong-tuoc-311ab47bacff-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bich-lien-khong-tuoc-311ab47bacff-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 22486,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bich-lien-khong-tuoc-311ab47bacff-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 43350,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bich-lien-khong-tuoc-311ab47bacff-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 89952,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/bich-lien-khong-tuoc-8dd60449266ba02c.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 838513,
+        "mimeType": "image/jpeg",
+        "sha256": "8dd60449266ba02c975d2fe1523b7400d189f8b6d58a7455d0788b036113fa8c"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-15T04:27:31.240Z"
     },
     {
       "id": "bich-lien-tien-mong",
