@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-17T11:36:43.883Z",
+  "generatedAt": "2026-12-17T15:08:32.518Z",
   "items": [
     {
       "id": "hai-tac",
@@ -11602,53 +11602,6 @@
       "hidden": false,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-17T11:07:03.025Z"
-    },
-    {
-      "id": "bach-long-ngoc-vu",
-      "name": "Bạch Long Ngọc Vũ",
-      "description": "",
-      "category": "Azzen'ka",
-      "rank": "SSS",
-      "rankOrder": 5,
-      "credit": "Yokyn",
-      "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bach-long-ngoc-vu-d1f621fdee9e-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bach-long-ngoc-vu-d1f621fdee9e-1600.webp",
-      "variants": {
-        "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bach-long-ngoc-vu-d1f621fdee9e-640.webp",
-          "width": 640,
-          "height": 357,
-          "bytes": 29734,
-          "mimeType": "image/webp"
-        },
-        "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bach-long-ngoc-vu-d1f621fdee9e-960.webp",
-          "width": 960,
-          "height": 536,
-          "bytes": 60360,
-          "mimeType": "image/webp"
-        },
-        "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/bach-long-ngoc-vu-d1f621fdee9e-1600.webp",
-          "width": 1600,
-          "height": 893,
-          "bytes": 128954,
-          "mimeType": "image/webp"
-        }
-      },
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/bach-long-ngoc-vu-cfb0032bef60aca7.jpg",
-        "width": 2560,
-        "height": 1429,
-        "bytes": 643122,
-        "mimeType": "image/jpeg",
-        "sha256": "cfb0032bef60aca7e799cd57145105ec9609dee80a2aa538ca48af4f90507b0d"
-      },
-      "tags": [],
-      "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-17T07:22:52.391Z"
     },
     {
       "id": "cuu-thien-huyen-nguyet",
@@ -43564,53 +43517,6 @@
       "hidden": false,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-12T17:09:35.627Z"
-    },
-    {
-      "id": "nguyet-anh-van-son-2",
-      "name": "Nguyệt Ảnh Vân Sơn",
-      "description": "",
-      "category": "Lauriel",
-      "rank": "SSS",
-      "rankOrder": 5,
-      "credit": "Vin",
-      "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nguyet-anh-van-son-2-782251ced2cd-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nguyet-anh-van-son-2-782251ced2cd-1600.webp",
-      "variants": {
-        "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nguyet-anh-van-son-2-782251ced2cd-640.webp",
-          "width": 640,
-          "height": 357,
-          "bytes": 34648,
-          "mimeType": "image/webp"
-        },
-        "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nguyet-anh-van-son-2-782251ced2cd-960.webp",
-          "width": 960,
-          "height": 536,
-          "bytes": 73836,
-          "mimeType": "image/webp"
-        },
-        "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nguyet-anh-van-son-2-782251ced2cd-1600.webp",
-          "width": 1600,
-          "height": 893,
-          "bytes": 186094,
-          "mimeType": "image/webp"
-        }
-      },
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/nguyet-anh-van-son-2-6654eb4a99d38125.jpg",
-        "width": 2752,
-        "height": 1536,
-        "bytes": 1453711,
-        "mimeType": "image/jpeg",
-        "sha256": "6654eb4a99d38125d83c337eab59998264297279c086a7fb5870e8a2b4a86132"
-      },
-      "tags": [],
-      "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-17T07:22:10.379Z"
     },
     {
       "id": "thien-khai-hac-nhat",
