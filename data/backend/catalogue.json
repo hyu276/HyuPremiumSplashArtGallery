@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-17T11:08:23.737Z",
+  "generatedAt": "2026-12-17T11:36:43.883Z",
   "items": [
     {
       "id": "hai-tac",
@@ -626,6 +626,53 @@
       "updatedAt": "2026-12-06T18:04:39.648Z"
     },
     {
+      "id": "chang-trai-xu-dua",
+      "name": "Chàng Trai Xứ Dừa",
+      "description": "",
+      "category": "Aleister",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Senere",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chang-trai-xu-dua-477f4b4115a9-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chang-trai-xu-dua-477f4b4115a9-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chang-trai-xu-dua-477f4b4115a9-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 32516,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chang-trai-xu-dua-477f4b4115a9-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 61222,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chang-trai-xu-dua-477f4b4115a9-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 123922,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/chang-trai-xu-dua-17308f52381f0d6a.jpg",
+        "width": 2560,
+        "height": 1429,
+        "bytes": 583817,
+        "mimeType": "image/jpeg",
+        "sha256": "17308f52381f0d6a2f9e7552904f36bddb559d9efd63380a73abc7f98e12c52e"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-17T11:35:22.525Z"
+    },
+    {
       "id": "tiec-be-boi-3",
       "name": "Tiệc Bể Bơi",
       "description": "",
@@ -812,6 +859,53 @@
         "mimeType": "image/jpeg",
         "sha256": "4ae7a166348d7b5cbc6732c68fbce705038fdb5da6ea954069fcbc40d8bcf3f0"
       }
+    },
+    {
+      "id": "co-be-chan-cuu",
+      "name": "Cô Bé Chăn Cừu",
+      "description": "",
+      "category": "Alice",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Senere",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/co-be-chan-cuu-f8b419c85153-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/co-be-chan-cuu-f8b419c85153-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/co-be-chan-cuu-f8b419c85153-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 27994,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/co-be-chan-cuu-f8b419c85153-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 53220,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/co-be-chan-cuu-f8b419c85153-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 117256,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/co-be-chan-cuu-2dcfe4be6f896bf3.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 683669,
+        "mimeType": "image/jpeg",
+        "sha256": "2dcfe4be6f896bf38ee6d17ff37b27dda4a6828fdb8589c117fda52550cf9220"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-17T11:35:27.555Z"
     },
     {
       "id": "en-tho-bang-gia-2",
@@ -10506,6 +10600,53 @@
       "hidden": false,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-11T03:38:22.088Z"
+    },
+    {
+      "id": "phuong-vu-cuu-tieu",
+      "name": "Phượng Vũ Cửu Tiêu",
+      "description": "",
+      "category": "Azzen'ka",
+      "rank": "SS",
+      "rankOrder": 3,
+      "credit": "Senere",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/phuong-vu-cuu-tieu-a36d43e9545a-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/phuong-vu-cuu-tieu-a36d43e9545a-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/phuong-vu-cuu-tieu-a36d43e9545a-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 25194,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/phuong-vu-cuu-tieu-a36d43e9545a-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 47984,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/phuong-vu-cuu-tieu-a36d43e9545a-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 103744,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/phuong-vu-cuu-tieu-a91ea5cee5a0fb25.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 905095,
+        "mimeType": "image/jpeg",
+        "sha256": "a91ea5cee5a0fb25710ec4dbccf8dbc7c15ccd7356eec9c96d1af6b7956f675f"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-17T11:35:32.542Z"
     },
     {
       "id": "sieu-pham-girl-pho-5",
@@ -46743,6 +46884,53 @@
       }
     },
     {
+      "id": "cau-ba-mien-tay",
+      "name": "Cậu Ba Miền Tây",
+      "description": "",
+      "category": "Lorion",
+      "rank": "SS",
+      "rankOrder": 3,
+      "credit": "Senere",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cau-ba-mien-tay-87f744a928e6-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cau-ba-mien-tay-87f744a928e6-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cau-ba-mien-tay-87f744a928e6-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 27598,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cau-ba-mien-tay-87f744a928e6-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 50564,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cau-ba-mien-tay-87f744a928e6-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 97868,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/cau-ba-mien-tay-54d99809c87bc0e2.jpg",
+        "width": 2560,
+        "height": 1429,
+        "bytes": 484440,
+        "mimeType": "image/jpeg",
+        "sha256": "54d99809c87bc0e2f65e38226af42c50d8965a0803844235ab44fe268205dd79"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-17T11:35:36.195Z"
+    },
+    {
       "id": "fmvp-vie-quochuy-seagames-33",
       "name": "FMVP Vie QuocHuy SEAGAMES 33",
       "description": "",
@@ -50482,6 +50670,100 @@
         "mimeType": "image/jpeg",
         "sha256": "601536dcabc2ecc6631038dd6044a3b6eb0220eadc485157baff09cca7b31a6d"
       }
+    },
+    {
+      "id": "mac-huong-tra-nu",
+      "name": "Mặc Hương Trà Nữ",
+      "description": "",
+      "category": "Marja",
+      "rank": "SS",
+      "rankOrder": 3,
+      "credit": "Senere",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mac-huong-tra-nu-8473678e5cb4-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mac-huong-tra-nu-8473678e5cb4-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mac-huong-tra-nu-8473678e5cb4-640.webp",
+          "width": 640,
+          "height": 358,
+          "bytes": 27842,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mac-huong-tra-nu-8473678e5cb4-960.webp",
+          "width": 960,
+          "height": 537,
+          "bytes": 49694,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mac-huong-tra-nu-8473678e5cb4-1600.webp",
+          "width": 1600,
+          "height": 895,
+          "bytes": 97694,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/mac-huong-tra-nu-3008e7ab9dc20eff.jpg",
+        "width": 1888,
+        "height": 1056,
+        "bytes": 479031,
+        "mimeType": "image/jpeg",
+        "sha256": "3008e7ab9dc20effb5b3ae646eb5b3c31d978f864685af8e9adf2e22bf8d5398"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-17T11:35:40.004Z"
+    },
+    {
+      "id": "mi-long-than-nu",
+      "name": "Mị Long Thần Nữ",
+      "description": "",
+      "category": "Marja",
+      "rank": "SS",
+      "rankOrder": 3,
+      "credit": "Senere",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mi-long-than-nu-16af8e9a7100-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mi-long-than-nu-16af8e9a7100-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mi-long-than-nu-16af8e9a7100-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 24416,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mi-long-than-nu-16af8e9a7100-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 48456,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mi-long-than-nu-16af8e9a7100-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 108626,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/mi-long-than-nu-791efe78fc2c7839.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 919759,
+        "mimeType": "image/jpeg",
+        "sha256": "791efe78fc2c783955fbeeed274dad5c2f0499475147ad67c6c35aeca903abfa"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-17T11:35:44.309Z"
     },
     {
       "id": "nghe-anh-luu-phuong",
