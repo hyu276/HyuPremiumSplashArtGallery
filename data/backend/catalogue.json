@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-18T10:33:05.850Z",
+  "generatedAt": "2026-12-18T11:44:02.451Z",
   "items": [
     {
       "id": "hai-tac",
@@ -1893,6 +1893,53 @@
       "skinline": "Miêu tộc"
     },
     {
+      "id": "cat-rock",
+      "name": "Cat Rock",
+      "description": "",
+      "category": "Amily",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Kerrie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cat-rock-9d04b4f0bf3f-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cat-rock-9d04b4f0bf3f-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cat-rock-9d04b4f0bf3f-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 18932,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cat-rock-9d04b4f0bf3f-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 35916,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cat-rock-9d04b4f0bf3f-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 74820,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/cat-rock-d3a76a8151bfa26c.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 751001,
+        "mimeType": "image/jpeg",
+        "sha256": "d3a76a8151bfa26c05196ccfa463ae152baed652979a7cd5e87b1cb4b81d5650"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-18T11:42:05.274Z"
+    },
+    {
       "id": "ai-minh-tinh",
       "name": "Đại minh tinh",
       "description": "",
@@ -3037,6 +3084,53 @@
         }
       },
       "skinline": "Lễ hội Halloween"
+    },
+    {
+      "id": "thuyen-hoa-ao",
+      "name": "Thuyền Hoa Đào",
+      "description": "",
+      "category": "Annette",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Kerrie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thuyen-hoa-ao-29298b2fad75-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thuyen-hoa-ao-29298b2fad75-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thuyen-hoa-ao-29298b2fad75-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 27386,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thuyen-hoa-ao-29298b2fad75-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 51668,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thuyen-hoa-ao-29298b2fad75-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 110616,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/thuyen-hoa-ao-004ae300aa8f136e.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 968247,
+        "mimeType": "image/jpeg",
+        "sha256": "004ae300aa8f136ee455ae603a897c0231050c4a1d9048e12eb1b40421345bdf"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-18T11:42:09.035Z"
     },
     {
       "id": "u-minh-phu-su",
@@ -8663,6 +8757,53 @@
       "updatedAt": "2026-12-13T17:02:20.742Z"
     },
     {
+      "id": "cat-rock-2",
+      "name": "Cat Rock",
+      "description": "",
+      "category": "Azzen'ka",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Kerrie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cat-rock-2-2742e0075d20-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cat-rock-2-2742e0075d20-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cat-rock-2-2742e0075d20-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 19154,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cat-rock-2-2742e0075d20-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 36260,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cat-rock-2-2742e0075d20-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 74802,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/cat-rock-2-5979eb6c3a103fb8.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 745914,
+        "mimeType": "image/jpeg",
+        "sha256": "5979eb6c3a103fb86d961f1f0dc4fe77e1276f29983c845eb3d77580445fb2bf"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-18T11:42:16.244Z"
+    },
+    {
       "id": "chocolate-ngot-ngao",
       "name": "Chocolate ngọt ngào",
       "description": "",
@@ -9469,6 +9610,53 @@
       "hidden": false,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-08T16:55:26.181Z"
+    },
+    {
+      "id": "suong-som-ban-mai",
+      "name": "Sương Sớm Ban Mai",
+      "description": "",
+      "category": "Azzen'ka",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Kerrie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/suong-som-ban-mai-a2e70ef041e4-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/suong-som-ban-mai-a2e70ef041e4-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/suong-som-ban-mai-a2e70ef041e4-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 23584,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/suong-som-ban-mai-a2e70ef041e4-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 43230,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/suong-som-ban-mai-a2e70ef041e4-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 89004,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/suong-som-ban-mai-36f8fccff574b70a.jpg",
+        "width": 2560,
+        "height": 1429,
+        "bytes": 453937,
+        "mimeType": "image/jpeg",
+        "sha256": "36f8fccff574b70a3639cfa1b35c7e6939e0202faeb831f614a48269122e7dd3"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-18T11:42:12.557Z"
     },
     {
       "id": "tet-nguyen-an-7",
@@ -20343,6 +20531,53 @@
       "updatedAt": "2026-12-09T16:39:43.395Z"
     },
     {
+      "id": "cat-rock-3",
+      "name": "Cat Rock",
+      "description": "",
+      "category": "Dextra",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Kerrie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cat-rock-3-bb9677892750-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cat-rock-3-bb9677892750-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cat-rock-3-bb9677892750-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 18286,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cat-rock-3-bb9677892750-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 34546,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cat-rock-3-bb9677892750-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 71674,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/cat-rock-3-7006e5531f0ea211.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 726308,
+        "mimeType": "image/jpeg",
+        "sha256": "7006e5531f0ea21138f5caa96a6fd96e06a981046f77253d077a8a4c3af251e2"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-18T11:42:19.928Z"
+    },
+    {
       "id": "guitar-rock-3",
       "name": "Guitar Rock",
       "description": "",
@@ -21771,6 +22006,53 @@
       }
     },
     {
+      "id": "kimono-3",
+      "name": "Kimono",
+      "description": "",
+      "category": "Điêu Thuyền",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Kerrie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/kimono-3-3319ca5b083e-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/kimono-3-3319ca5b083e-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/kimono-3-3319ca5b083e-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 23130,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/kimono-3-3319ca5b083e-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 44304,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/kimono-3-3319ca5b083e-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 98520,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/kimono-3-b4ebde80c98abb9d.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 893977,
+        "mimeType": "image/jpeg",
+        "sha256": "b4ebde80c98abb9d1d7645e88327207d8961534e2a0598ccbacbf9c2b2c86518"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-18T11:42:54.192Z"
+    },
+    {
       "id": "la-bai-bang-gia",
       "name": "Lá Bài Băng Giá",
       "description": "",
@@ -22245,6 +22527,53 @@
       "hidden": false,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-11T17:09:57.033Z"
+    },
+    {
+      "id": "thuyen-hoa-ao-3",
+      "name": "Thuyền Hoa Đào",
+      "description": "",
+      "category": "Điêu Thuyền",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Kerrie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thuyen-hoa-ao-3-a27bcbd43559-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thuyen-hoa-ao-3-a27bcbd43559-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thuyen-hoa-ao-3-a27bcbd43559-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 27450,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thuyen-hoa-ao-3-a27bcbd43559-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 52342,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thuyen-hoa-ao-3-a27bcbd43559-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 112754,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/thuyen-hoa-ao-3-c56597d12e966524.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 954812,
+        "mimeType": "image/jpeg",
+        "sha256": "c56597d12e9665249f06c50f2b031ebb01b3ab5b408e73f61851f55ecdfa579a"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-18T11:42:50.641Z"
     },
     {
       "id": "tiec-bai-bien-15",
@@ -33401,6 +33730,53 @@
       }
     },
     {
+      "id": "mat-na-huyet-anh",
+      "name": "Mặt Nạ Huyết Ảnh",
+      "description": "",
+      "category": "Goverra",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Kerrie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mat-na-huyet-anh-98fe0d2f9f09-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mat-na-huyet-anh-98fe0d2f9f09-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mat-na-huyet-anh-98fe0d2f9f09-640.webp",
+          "width": 640,
+          "height": 358,
+          "bytes": 18348,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mat-na-huyet-anh-98fe0d2f9f09-960.webp",
+          "width": 960,
+          "height": 537,
+          "bytes": 34322,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/mat-na-huyet-anh-98fe0d2f9f09-1600.webp",
+          "width": 1600,
+          "height": 895,
+          "bytes": 73004,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/mat-na-huyet-anh-470aef7ad8a77419.jpg",
+        "width": 1888,
+        "height": 1056,
+        "bytes": 164699,
+        "mimeType": "image/jpeg",
+        "sha256": "470aef7ad8a77419ca4fa4ed8ee9c07d10b8e98d3decfcf82a19bb59ff68256f"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-18T11:42:24.131Z"
+    },
+    {
       "id": "nu-vuong-hoang-kim",
       "name": "Nữ Vương Hoàng Kim",
       "description": "",
@@ -33496,6 +33872,53 @@
         }
       },
       "skinline": "Mùa đông & Băng tuyết"
+    },
+    {
+      "id": "phu-thuy-em-halloween",
+      "name": "Phù Thủy Đêm Halloween",
+      "description": "",
+      "category": "Goverra",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Kerrie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/phu-thuy-em-halloween-f61480469f61-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/phu-thuy-em-halloween-f61480469f61-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/phu-thuy-em-halloween-f61480469f61-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 20246,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/phu-thuy-em-halloween-f61480469f61-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 38494,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/phu-thuy-em-halloween-f61480469f61-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 83244,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/phu-thuy-em-halloween-1eea55c59d9e4eea.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 796332,
+        "mimeType": "image/jpeg",
+        "sha256": "1eea55c59d9e4eea4c1782eb4e591ee7371468b8eeb169141d6e248fc9653aeb"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-18T11:42:27.994Z"
     },
     {
       "id": "tien-hac-am-4",
@@ -35800,6 +36223,53 @@
       "hidden": false,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-18T09:51:09.261Z"
+    },
+    {
+      "id": "song-hoa-hac-am",
+      "name": "Song Hoa Hắc Ám",
+      "description": "",
+      "category": "Helen",
+      "rank": "SSS+ Tối thượng",
+      "rankOrder": 7,
+      "credit": "Kerrie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/song-hoa-hac-am-4d45aa5b343a-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/song-hoa-hac-am-4d45aa5b343a-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/song-hoa-hac-am-4d45aa5b343a-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 20856,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/song-hoa-hac-am-4d45aa5b343a-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 40966,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/song-hoa-hac-am-4d45aa5b343a-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 90954,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/song-hoa-hac-am-ecfc0ae23ac5d0e0.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 827319,
+        "mimeType": "image/jpeg",
+        "sha256": "ecfc0ae23ac5d0e099da321f0395d0e03842a586a5a16010b4159c4ccc86a859"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-18T11:42:31.620Z"
     },
     {
       "id": "co-moi-ai-bip",
@@ -38374,6 +38844,53 @@
       "hidden": false,
       "isVietnameseSkin": true,
       "updatedAt": "2026-12-14T17:23:24.880Z"
+    },
+    {
+      "id": "thuyen-hoa-ao-2",
+      "name": "Thuyền Hoa Đào",
+      "description": "",
+      "category": "Ilumia",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Kerrie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thuyen-hoa-ao-2-6e08be664b84-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thuyen-hoa-ao-2-6e08be664b84-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thuyen-hoa-ao-2-6e08be664b84-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 27126,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thuyen-hoa-ao-2-6e08be664b84-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 49212,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thuyen-hoa-ao-2-6e08be664b84-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 104194,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/thuyen-hoa-ao-2-eaf92aaf66411ffb.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 936099,
+        "mimeType": "image/jpeg",
+        "sha256": "eaf92aaf66411ffb0a6430a43740a1efdb28fc4782aa7f92e8dddb10a7ea06b6"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-18T11:42:35.121Z"
     },
     {
       "id": "tien-hac-am-5",
@@ -44263,6 +44780,53 @@
         }
       },
       "skinline": "Mẹ mìn"
+    },
+    {
+      "id": "co-lua-huong-que",
+      "name": "Cỏ Lúa Hương Quê",
+      "description": "",
+      "category": "Lauriel",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Kerrie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/co-lua-huong-que-a898b554de84-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/co-lua-huong-que-a898b554de84-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/co-lua-huong-que-a898b554de84-640.webp",
+          "width": 640,
+          "height": 358,
+          "bytes": 25320,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/co-lua-huong-que-a898b554de84-960.webp",
+          "width": 960,
+          "height": 537,
+          "bytes": 45458,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/co-lua-huong-que-a898b554de84-1600.webp",
+          "width": 1600,
+          "height": 895,
+          "bytes": 93094,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/co-lua-huong-que-05605988f96563e2.jpg",
+        "width": 1888,
+        "height": 1056,
+        "bytes": 203503,
+        "mimeType": "image/jpeg",
+        "sha256": "05605988f96563e2715730edc655f76e085594bb34e61e40ac5c3cec35620e5f"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": true,
+      "updatedAt": "2026-12-18T11:42:38.589Z"
     },
     {
       "id": "di-yeu-nga-quy",
@@ -62523,6 +63087,53 @@
       "skinline": "Tiệc bánh kẹo"
     },
     {
+      "id": "cat-rock-4",
+      "name": "Cat Rock",
+      "description": "",
+      "category": "Sinestrea",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Kerrie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cat-rock-4-11873ccd5988-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cat-rock-4-11873ccd5988-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cat-rock-4-11873ccd5988-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 19016,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cat-rock-4-11873ccd5988-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 35388,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/cat-rock-4-11873ccd5988-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 72524,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/cat-rock-4-718b81e7b22b6795.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 733802,
+        "mimeType": "image/jpeg",
+        "sha256": "718b81e7b22b67959445181cbacee2fc9cfdd98d66f9cfa42e1ab8eb64299b1b"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-18T11:42:42.113Z"
+    },
+    {
       "id": "em-choi-game-2",
       "name": "Đêm Chơi Game",
       "description": "",
@@ -71986,6 +72597,53 @@
       "hidden": false,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-07T16:52:55.053Z"
+    },
+    {
+      "id": "y-ta-me-gay",
+      "name": "Y Tá Mê Gay",
+      "description": "",
+      "category": "Violet",
+      "rank": "S+",
+      "rankOrder": 2,
+      "credit": "Kerrie",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/y-ta-me-gay-2ee2cfbc3e97-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/y-ta-me-gay-2ee2cfbc3e97-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/y-ta-me-gay-2ee2cfbc3e97-640.webp",
+          "width": 640,
+          "height": 358,
+          "bytes": 16768,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/y-ta-me-gay-2ee2cfbc3e97-960.webp",
+          "width": 960,
+          "height": 537,
+          "bytes": 31380,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/y-ta-me-gay-2ee2cfbc3e97-1600.webp",
+          "width": 1600,
+          "height": 895,
+          "bytes": 67216,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/y-ta-me-gay-0a292a35b10fc304.jpg",
+        "width": 1888,
+        "height": 1056,
+        "bytes": 155211,
+        "mimeType": "image/jpeg",
+        "sha256": "0a292a35b10fc3041e948dc97f5d5f9fa160f3c00c9ac67656580f16eb82ed07"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-18T11:42:46.498Z"
     },
     {
       "id": "yokynber",
