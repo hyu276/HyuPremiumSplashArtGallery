@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-17T15:08:32.518Z",
+  "generatedAt": "2026-12-18T05:10:26.778Z",
   "items": [
     {
       "id": "hai-tac",
@@ -669,8 +669,8 @@
       },
       "tags": [],
       "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-17T11:35:22.525Z"
+      "isVietnameseSkin": true,
+      "updatedAt": "2026-12-18T05:10:26.778Z"
     },
     {
       "id": "tiec-be-boi-3",
@@ -810,8 +810,8 @@
       },
       "tags": [],
       "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-13T17:10:58.866Z"
+      "isVietnameseSkin": true,
+      "updatedAt": "2026-12-18T05:10:26.778Z"
     },
     {
       "id": "thu-nguyet-anh",
@@ -4389,13 +4389,15 @@
     },
     {
       "id": "dj-bai-tam",
-      "name": "DJ Bãi Tắm",
+      "name": "DJ Bãi biển",
       "description": "",
       "category": "Astrid",
       "rank": "S+",
       "rankOrder": 2,
       "credit": "Nhie",
-      "universes": [],
+      "universes": [
+        "Bãi biển"
+      ],
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/dj-bai-tam-8b05503c2190-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/dj-bai-tam-8b05503c2190-1600.webp",
       "variants": {
@@ -4432,7 +4434,8 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-06T18:06:20.084Z"
+      "updatedAt": "2026-12-18T05:10:26.778Z",
+      "skinline": "DJ Bãi biển"
     },
     {
       "id": "guitar-rock-4",
@@ -7810,8 +7813,8 @@
       },
       "tags": [],
       "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-17T07:39:49.994Z"
+      "isVietnameseSkin": true,
+      "updatedAt": "2026-12-18T05:10:26.778Z"
     },
     {
       "id": "huyen-anh-e-phi",
@@ -46833,8 +46836,8 @@
       },
       "tags": [],
       "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-17T11:35:36.195Z"
+      "isVietnameseSkin": true,
+      "updatedAt": "2026-12-18T05:10:26.778Z"
     },
     {
       "id": "fmvp-vie-quochuy-seagames-33",
@@ -48287,7 +48290,7 @@
     },
     {
       "id": "ba-chua-tho-nom",
-      "name": "Bà Chúa Thơ Nôm",
+      "name": "Bà Chúa Thi Ca",
       "description": "",
       "category": "Marja",
       "rank": "S+",
@@ -48330,7 +48333,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-12T17:10:21.977Z"
+      "updatedAt": "2026-12-18T05:10:26.778Z"
     },
     {
       "id": "bach-tho-ma-phap",
