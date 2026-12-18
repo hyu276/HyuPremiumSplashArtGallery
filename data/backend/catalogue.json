@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-18T09:34:47.586Z",
+  "generatedAt": "2026-12-18T09:52:17.969Z",
   "items": [
     {
       "id": "hai-tac",
@@ -35239,7 +35239,7 @@
     },
     {
       "id": "song-thu-hong-diep",
-      "name": "Song Thu Hồng Diệp",
+      "name": "Song Hoa Nguyệt Ảnh",
       "description": "",
       "category": "Helen",
       "rank": "SSS",
@@ -35282,7 +35282,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-18T06:32:41.747Z"
+      "updatedAt": "2026-12-18T09:51:09.261Z"
     },
     {
       "id": "co-moi-ai-bip",
@@ -59057,7 +59057,7 @@
     },
     {
       "id": "song-thu-hong-diep-2",
-      "name": "Song Thu Hồng Diệp",
+      "name": "Song Hoa Nguyệt Ảnh",
       "description": "",
       "category": "Rouie",
       "rank": "SSS",
@@ -59100,7 +59100,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-18T06:32:46.024Z"
+      "updatedAt": "2026-12-18T09:51:13.303Z"
     },
     {
       "id": "hoa-thu-ky-uc",
