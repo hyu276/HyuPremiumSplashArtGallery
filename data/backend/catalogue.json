@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-18T06:43:50.301Z",
+  "generatedAt": "2026-12-18T06:45:29.496Z",
   "items": [
     {
       "id": "hai-tac",
@@ -61014,53 +61014,6 @@
         }
       },
       "skinline": "Tứ đại mỹ nhân"
-    },
-    {
-      "id": "may-ngu-sac",
-      "name": "Mây Ngũ Sắc",
-      "description": "",
-      "category": "Sephera",
-      "rank": "SSS+ Tối thượng",
-      "rankOrder": 7,
-      "credit": "Sol",
-      "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/may-ngu-sac-50df43f91cef-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/may-ngu-sac-50df43f91cef-1600.webp",
-      "variants": {
-        "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/may-ngu-sac-50df43f91cef-640.webp",
-          "width": 640,
-          "height": 358,
-          "bytes": 32030,
-          "mimeType": "image/webp"
-        },
-        "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/may-ngu-sac-50df43f91cef-960.webp",
-          "width": 960,
-          "height": 537,
-          "bytes": 62098,
-          "mimeType": "image/webp"
-        },
-        "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/may-ngu-sac-50df43f91cef-1600.webp",
-          "width": 1600,
-          "height": 895,
-          "bytes": 129602,
-          "mimeType": "image/webp"
-        }
-      },
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/may-ngu-sac-bfd41cb2c4f4dd53.jpg",
-        "width": 1888,
-        "height": 1056,
-        "bytes": 584955,
-        "mimeType": "image/jpeg",
-        "sha256": "bfd41cb2c4f4dd53b3532442a7ec1bee5a5cfe31afd54c1bb8c9a5deb32c7c7b"
-      },
-      "tags": [],
-      "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-18T06:32:57.651Z"
     },
     {
       "id": "thien-than-sa-nga",
