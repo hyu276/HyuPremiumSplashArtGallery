@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-19T13:43:03.942Z",
+  "generatedAt": "2026-12-19T13:50:06.577Z",
   "items": [
     {
       "id": "hai-tac",
@@ -8423,7 +8423,7 @@
         "sha256": "43c1ab25429904a2a260669aeb64b805d6621997b2b61383d0d3ae3a8ed13795"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-06T18:17:35.222Z"
     },
@@ -43163,7 +43163,7 @@
         "sha256": "2110bdca3c2af4c1a0c97f4bab5f6510cadff44ead795e92558374dc156bd7bd"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-19T05:12:24.988Z"
     },
@@ -52579,7 +52579,7 @@
         "sha256": "560f93f7f89aeece37bcce1291a32fa1d8169632df9de789950892cee61e509f"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-11T13:43:23.588Z"
     },
