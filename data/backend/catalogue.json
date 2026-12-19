@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-19T13:50:06.577Z",
+  "generatedAt": "2026-12-19T14:35:55.568Z",
   "items": [
     {
       "id": "hai-tac",
@@ -4154,9 +4154,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hai-trieu-quan-vuong-b7d9b926eef4-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hai-trieu-quan-vuong-b7d9b926eef4-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-05T15:11:59.122Z",
+      "updatedAt": "2026-12-19T14:35:55.568Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/hai-trieu-quan-vuong-89359eca0e90177d.jpg",
         "width": 2752,
@@ -4540,9 +4540,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thai-hu-bach-tu-692ac3818b24-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thai-hu-bach-tu-692ac3818b24-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-11-26T04:11:59.510Z",
+      "updatedAt": "2026-12-19T14:35:55.568Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/thai-hu-bach-tu-8a12787b02de0557.jpg",
         "width": 2752,
@@ -7538,13 +7538,13 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/man-hoa-lu-hanh-b5bfe3d354aa-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/man-hoa-lu-hanh-b5bfe3d354aa-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "category": "Aya",
       "rank": "SS",
       "rankOrder": 3,
       "credit": "Hyu",
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-08T13:47:16.988Z",
+      "updatedAt": "2026-12-19T14:35:55.568Z",
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/man-hoa-lu-hanh-b5bfe3d354aa-640.webp",
@@ -8611,9 +8611,9 @@
         "sha256": "1cbb5b2dd69433f03c1ab13987f53d179771cdbb7f4ce9e0e1ec8b6a382b3ecd"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-17T07:18:17.688Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "am-duong-su-3",
@@ -11975,9 +11975,9 @@
         "sha256": "46b86648dfa5883b47433f154be28f796189a82c8b9ea1727049aa899898fcb8"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-12T17:10:04.420Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "xuan-mong",
@@ -21375,9 +21375,9 @@
         "sha256": "9d77371dc5f1edb7a0e90e8529fde4f2ad0cd85ae23697227d3b0ecf3a58414d"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-17T07:20:38.691Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "tu-ty-lam-phat-4",
@@ -21469,9 +21469,9 @@
         "sha256": "f04af7e8c89fea8fd5e63b97ae93e598fda0834a69b54a73827b2a847ab544a1"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-09T04:46:45.176Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "bach-hoa-cam-tu",
@@ -21998,9 +21998,9 @@
         "sha256": "99d77a4900101dd219d74f869334c58681355ee3e7cf24f14d9baffe49d8b8fb"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-17T07:21:19.281Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "hot-girl-tra-sua",
@@ -26323,9 +26323,9 @@
         "sha256": "3ce9a788eb4cf53ee982adec5d2465a148f5a0b6c35f8d8b7c1ce3d93bb0f72c"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": true,
-      "updatedAt": "2026-12-14T17:25:49.847Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "bich-lac-hoa-tien",
@@ -26417,9 +26417,9 @@
         "sha256": "e6aaf72a16d8093757060f999de0ca831f9e4e90fd37a532a4b1629ceeb85df3"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-14T05:51:52.978Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "da-lam-hai-khuc",
@@ -26937,9 +26937,9 @@
         "sha256": "7a9313377e5467bdb53e03fc29d220a0d8ee6fb2994558ed319aa34f93d3e1f1"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-17T07:16:30.548Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "thanh-iep-mong-hoa",
@@ -27861,9 +27861,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/huyen-anh-ky-uc-8de78edac6e7-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/huyen-anh-ky-uc-8de78edac6e7-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-02T05:16:05.941Z",
+      "updatedAt": "2026-12-19T14:35:55.568Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/huyen-anh-ky-uc-ee964f28382c8179.jpg",
         "width": 2688,
@@ -28559,9 +28559,9 @@
         "sha256": "9a3da4ebfd3500638d5dd0053f06dfe3e22d579147719aa8af862eca88cda21e"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-09T16:39:48.020Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "vu-ieu-quan-bai",
@@ -31494,9 +31494,9 @@
         "sha256": "7c47a81c58815690b25df958ac032bf58f2da7b4e37fcd51062faedc7b6596b5"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-18T10:30:49.307Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "than-mua-xuan",
@@ -32064,9 +32064,9 @@
         "sha256": "8d85728a0ec17c86a2eefe93bc28460bedf9564526295aca8dc743fc05031070"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-18T10:30:53.112Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "wave-9",
@@ -33804,9 +33804,9 @@
         "sha256": "bedf23b2eef14e4ebf4557ee856183181957a90937201b78d217f9efc11d6528"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-10T18:23:34.254Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "nu-ba-tuoc",
@@ -38256,9 +38256,9 @@
         "sha256": "f8745bbe6c644d6a8b5d4a08d0b105ee1bf24ef1ad9d0422b0fb6a0dfc8725d8"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-18T10:31:10.133Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "bich-lac-tien-co",
@@ -41118,9 +41118,9 @@
         "sha256": "0f8aaac65d271e004a1d33489616901e0367b75ef3583963b396f07e579d514b"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-14T05:52:21.006Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "thanh-xa-mi-anh",
@@ -41497,9 +41497,9 @@
         "sha256": "22648e912f37aafb52d5d1c5dec31d86743c361fe8d32a27f06c5187b09448c7"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-09T16:39:06.702Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "wave-13",
@@ -41929,9 +41929,9 @@
         "sha256": "6654eb4a99d38125d83c337eab59998264297279c086a7fb5870e8a2b4a86132"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-17T07:22:06.395Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "thanh-lien-tien-canh",
@@ -41976,9 +41976,9 @@
         "sha256": "c1e11f01d23d2b1eaddd8e938a42384f77e0f667401440e5fe0c6bd657b01ffb"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-18T10:31:05.372Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "thuong-van-huyen-mong",
@@ -42637,9 +42637,9 @@
         "sha256": "6601d8e0adea1a3d7a90bcea160ed288ceab8ab4345b877edd12f22b708b2477"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-10T18:23:15.613Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "oi-tay-kheo-leo",
@@ -43019,9 +43019,9 @@
         "sha256": "5958c4446aa1bd667dbbda50fabc1e2cb1c6258352c5c67be50b1a41934f6461"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-13T17:01:42.246Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "canh-ao-nghenh-xuan-3",
@@ -44615,9 +44615,9 @@
         "sha256": "a7051e48c014fc56f0009644e324191387b6f46005f3eef71f40692d7a693d17"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-10T18:25:47.661Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "su-gia-giac-mo",
@@ -47430,9 +47430,9 @@
         "sha256": "ebc54f93447ee6b771c1011359cc5e5342e6976f68267d0c263bed3b2148d00c"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-12T17:10:44.747Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "nu-sinh-hoc-uong",
@@ -54057,9 +54057,9 @@
         "sha256": "de35f42313fc046a4015b2b2869f9f8588d88ebd64a6ad71f1542f04df45ee3e"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-12T04:40:00.420Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "song-sac-van-tinh-2",
@@ -54245,9 +54245,9 @@
         "sha256": "9300ec9562d0c9fcf750dc84ebc90068f355aee9ed66c6176e53b497b1c2fe54"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-09T16:50:06.518Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "thien-am-phuong-vu",
@@ -54765,9 +54765,9 @@
         "sha256": "bbb33180ef7f7b614d1c08e9e1cdcd0b224bc2f19cca318bc2d51457c3c74429"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-17T07:22:14.674Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "ky-si-r-redred",
@@ -57395,9 +57395,9 @@
         "sha256": "98f5ebcc9f3b4eeb7b06a2d7d4af490c7f22db9d6f9f59ab50e96dabddb499b1"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-09T16:50:52.319Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "ba-trum-mafia",
@@ -58336,9 +58336,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tiec-banh-keo-4-0a0c069d8154-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tiec-banh-keo-4-0a0c069d8154-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-05T15:11:59.122Z",
+      "updatedAt": "2026-12-19T14:35:55.568Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/tiec-banh-keo-4-8334e1f6b1eef5ff.jpg",
         "width": 1888,
@@ -63499,9 +63499,9 @@
         "sha256": "88e22ae08019413ba200a2672252f30fb1be2de6a156bd58d01c3881cdd5736e"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-17T11:07:25.272Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "thanh-linh-cam-khuc",
@@ -64022,9 +64022,9 @@
         "sha256": "853ab7717eb8bd374af727550e897b8895e3440b721bd7dd0e568c4e1a174a0b"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-14T17:27:00.250Z"
+      "updatedAt": "2026-12-19T14:35:55.568Z"
     },
     {
       "id": "hong-tan-phai",
@@ -69577,13 +69577,13 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tan-than-thien-ha-hang-hieu-c213bdd006ac-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tan-than-thien-ha-hang-hieu-c213bdd006ac-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "category": "Tulen",
       "rank": "SS",
       "rankOrder": 3,
       "credit": "Hyu",
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-08T13:47:16.988Z",
+      "updatedAt": "2026-12-19T14:35:55.568Z",
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tan-than-thien-ha-hang-hieu-c213bdd006ac-640.webp",
