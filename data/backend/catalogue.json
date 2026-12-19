@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-19T07:01:30.106Z",
+  "generatedAt": "2026-12-19T13:43:03.942Z",
   "items": [
     {
       "id": "hai-tac",
@@ -2555,7 +2555,7 @@
         "sha256": "eadad3a8446f76b225c826ef029eeb5a75366467fc9c56d588c565e97e2201a3"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-14T17:23:57.776Z"
     },
@@ -3366,7 +3366,7 @@
         "sha256": "0f816df292507f895802e2676d82fc2dc29ec472cec015f2657411b1bc8f39b3"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-06T18:06:04.831Z"
     },
@@ -5600,7 +5600,7 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/astral-idol-dae98f8f4f41-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/astral-idol-dae98f8f4f41-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-05T15:11:59.122Z",
       "expanded": {
@@ -7585,7 +7585,7 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/iep-vu-thanh-xuan-3dcb302e97a6-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/iep-vu-thanh-xuan-3dcb302e97a6-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "category": "Aya",
       "rank": "SSS",
       "rankOrder": 5,
@@ -8658,7 +8658,7 @@
         "sha256": "b5b5f54ae863a852710465749459749ac665dcfb0185c5c9324f27b2ed9d8d07"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-17T11:07:17.915Z"
     },
@@ -9607,7 +9607,7 @@
         "sha256": "aeadcccc710d8631383dacd355d4491b2cff5f3d297cbdc67312eb624e7fe62e"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-17T11:07:06.721Z"
     },
@@ -10218,7 +10218,7 @@
         "sha256": "e12c8a69c304decc5f2beaec6ea658dc2d750ee3052c07c891c27f18a3fe7eba"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-10T18:24:09.115Z"
     },
@@ -10550,7 +10550,7 @@
         "sha256": "7d51035e5579d41e1233c3383d43f21322bcb8e5432d6141b86bf9a81c41ea2d"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-14T17:24:23.143Z"
     },
@@ -10694,7 +10694,7 @@
         "sha256": "e64405a99fc7a441891fe74a080279d2d00ba9d21b1a5b8215f8125060e27115"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-11T17:07:48.403Z"
     },
@@ -13750,7 +13750,7 @@
         "sha256": "566169ed8447d90e02c7c3730df8630785123e6dfccc8ad5ce5b9c1ad8dde4dc"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-19T05:11:39.469Z"
     },
@@ -19353,7 +19353,7 @@
         "sha256": "07498508cf676a28064f59b6f2ec28e5085fff3f4eeabe795ab487f3ab0fd104"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-17T07:19:34.982Z"
     },
@@ -25947,7 +25947,7 @@
         "sha256": "07f1dec14c95b68b8e53deb8bd86db286d5aafff916271346bd35f74fe3a0aa5"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-06T18:06:12.468Z"
     },
@@ -26558,7 +26558,7 @@
         "sha256": "e64405a99fc7a441891fe74a080279d2d00ba9d21b1a5b8215f8125060e27115"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-11T17:07:53.929Z"
     },
@@ -29125,7 +29125,7 @@
         "sha256": "609c78bd6a10bdd2b6988a5af95d59515168fc8c717c34daf41db36bf3773e66"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-11T13:43:23.588Z"
     },
@@ -35723,7 +35723,7 @@
         "sha256": "566169ed8447d90e02c7c3730df8630785123e6dfccc8ad5ce5b9c1ad8dde4dc"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-19T05:11:35.825Z"
     },
@@ -36737,7 +36737,7 @@
         "sha256": "dce7f3266f900c18ede63c16fe6115963c723f137f2e2c0a513c1594271c85cd"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-10T18:24:24.102Z"
     },
@@ -42211,7 +42211,7 @@
         "sha256": "c5aa63beceb8495171e518e50a8e7c4fd1bc4279a6e5cf24d0decd9f8f885d2e"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-14T17:25:02.243Z"
     },
@@ -42305,7 +42305,7 @@
         "sha256": "7f26da279ef110d2452c79fb1d470d542eb7d634828eb3cd87bf60233297a9ca"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-10T18:23:38.649Z"
     },
@@ -42543,7 +42543,7 @@
         "sha256": "5c18b893fa925529d1a2d5692adf96d0bdfe4916e0c4fdc0a5433c71285919f2"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-18T10:31:29.556Z"
     },
@@ -46619,7 +46619,7 @@
         "sha256": "546b32e145495c629271235dfc2ba1909477bd63a8244d6a4188ba6156f5ca72"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-14T17:26:56.008Z"
     },
@@ -55338,7 +55338,7 @@
         "sha256": "7f26da279ef110d2452c79fb1d470d542eb7d634828eb3cd87bf60233297a9ca"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-10T18:23:42.424Z"
     },
@@ -57748,7 +57748,7 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/dj-tiec-bai-bien-6-e5e97755fc6e-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/dj-tiec-bai-bien-6-e5e97755fc6e-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-11T13:43:23.588Z",
       "variants": {
@@ -58462,7 +58462,7 @@
         "sha256": "64587e0b8a4e084fbe02f9f27492a292a161465c8bab1951a46a44f2d964d6fc"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-19T05:11:43.147Z"
     },
@@ -66506,7 +66506,7 @@
         "sha256": "2f0c57bc397e76a2552450b6fd0f341f69bcf38e0bfb46961c55a042e5635e55"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-11T17:09:35.197Z"
     },
@@ -71853,7 +71853,7 @@
         "sha256": "7ac3244d2d772c8f20ab80c303f05c8a9ab288df56312e43800255abb6b19f60"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-18T10:30:19.769Z"
     },
