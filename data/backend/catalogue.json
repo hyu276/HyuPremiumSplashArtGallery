@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-19T14:35:55.568Z",
+  "generatedAt": "2026-12-19T14:50:17.863Z",
   "items": [
     {
       "id": "hai-tac",
@@ -26896,7 +26896,7 @@
     },
     {
       "id": "su-xo-than-tien",
-      "name": "Sứ Xở Thần Tiên",
+      "name": "Xứ Sở Thần Tiên",
       "description": "",
       "category": "Dolia",
       "rank": "SS",
@@ -26939,7 +26939,7 @@
       "tags": [],
       "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-19T14:35:55.568Z"
+      "updatedAt": "2026-12-19T14:50:17.863Z"
     },
     {
       "id": "thanh-iep-mong-hoa",
