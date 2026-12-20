@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-20T06:37:23.802Z",
+  "generatedAt": "2026-12-20T06:42:10.776Z",
   "items": [
     {
       "id": "hai-tac",
@@ -44357,7 +44357,7 @@
         "sha256": "6654eb4a99d38125d83c337eab59998264297279c086a7fb5870e8a2b4a86132"
       },
       "tags": [],
-      "hidden": true,
+      "hidden": false,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-19T14:35:55.568Z"
     },
