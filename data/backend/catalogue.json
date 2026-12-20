@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-20T07:44:39.513Z",
+  "generatedAt": "2026-12-20T16:45:35.835Z",
   "items": [
     {
       "id": "hai-tac",
@@ -8091,9 +8091,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tiec-banh-tra-chieu-913ce0f8a0b3-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tiec-banh-tra-chieu-913ce0f8a0b3-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-05T15:11:59.122Z",
+      "updatedAt": "2026-12-20T16:45:35.835Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/tiec-banh-tra-chieu-e9563f9bb6e1dbea.jpg",
         "width": 2560,
@@ -8855,9 +8855,9 @@
         "sha256": "3358c4519448385023c74f05f564b4749915f0dc99c601154a9f9f0a4712b252"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": true,
-      "updatedAt": "2026-12-14T17:23:07.479Z"
+      "updatedAt": "2026-12-20T16:45:35.835Z"
     },
     {
       "id": "co-tien-gach-ong-2",
@@ -10791,9 +10791,9 @@
         "sha256": "8338fdcae8d67a952afea65d39fc32818d9b800163e18cb23bd6aaaa8a121a76"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-13T17:01:02.286Z"
+      "updatedAt": "2026-12-20T16:45:35.835Z"
     },
     {
       "id": "anh-trang-em-thu",
@@ -47382,9 +47382,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giac-mo-keo-ngot-2-52600d5fb961-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/giac-mo-keo-ngot-2-52600d5fb961-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-11T13:43:23.588Z",
+      "updatedAt": "2026-12-20T16:45:35.835Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/giac-mo-keo-ngot-2-89fcea0183663578.jpg",
         "width": 2752,
@@ -58556,9 +58556,9 @@
         "sha256": "94a07825d8276e295be3c4306261390eda206b87dede8262f22de257ab197262"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": true,
-      "updatedAt": "2026-12-14T17:23:44.293Z"
+      "updatedAt": "2026-12-20T16:45:35.835Z"
     },
     {
       "id": "hoa-roi-cua-phat-2",
@@ -74680,9 +74680,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/da-yen-nghenh-xuan-8c09c50896e6-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/da-yen-nghenh-xuan-8c09c50896e6-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-05T15:11:59.122Z",
+      "updatedAt": "2026-12-20T16:45:35.835Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/da-yen-nghenh-xuan-3b1cbc90433b781d.jpg",
         "width": 2752,
