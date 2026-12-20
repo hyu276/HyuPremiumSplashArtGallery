@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-20T05:14:48.716Z",
+  "generatedAt": "2026-12-20T05:19:49.399Z",
   "items": [
     {
       "id": "hai-tac",
@@ -8990,9 +8990,9 @@
         "sha256": "6d4402e215b304f974240179d4ba7d7ce4a3e715b2bbd34edd21c15ebaa86958"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-14T17:22:20.596Z"
+      "updatedAt": "2026-12-20T05:19:49.399Z"
     },
     {
       "id": "ac-vu-sieu-linh-2",
@@ -39693,9 +39693,9 @@
         "sha256": "8bd27610546940b9840dadc464cfa029da2c736407ff6fe98bf53acd7f555250"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-11T17:07:44.618Z"
+      "updatedAt": "2026-12-20T05:19:49.399Z"
     },
     {
       "id": "vua-au-bep-2",
@@ -42922,9 +42922,9 @@
         "sha256": "2c4ddb47378bd69d3538ac746ca4a2c95066d6eaed4ec444df47161139b40941"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-12T17:09:31.986Z"
+      "updatedAt": "2026-12-20T05:19:49.399Z"
     },
     {
       "id": "son-tinh-cong-chua",
@@ -48635,9 +48635,9 @@
         "sha256": "2102b7cbdc940b7d8341a179515d78a2504ece82a1ca18bf5eb4da0138af91ba"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-13T17:00:37.982Z"
+      "updatedAt": "2026-12-20T05:19:49.399Z"
     },
     {
       "id": "tuyet-vu-cuu-vi",
@@ -60428,9 +60428,9 @@
         "sha256": "9f082e1543bcf414a32b19a64372e97116542c74f17b7a1d430a07073670786b"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-17T07:17:57.244Z"
+      "updatedAt": "2026-12-20T05:19:49.399Z"
     },
     {
       "id": "manh-ho",
@@ -63975,9 +63975,9 @@
         "sha256": "9f082e1543bcf414a32b19a64372e97116542c74f17b7a1d430a07073670786b"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-17T07:18:01.314Z"
+      "updatedAt": "2026-12-20T05:19:49.399Z"
     },
     {
       "id": "giac-mong-giang-sinh",
@@ -73534,9 +73534,9 @@
         "sha256": "0a292a35b10fc3041e948dc97f5d5f9fa160f3c00c9ac67656580f16eb82ed07"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-18T11:42:46.498Z"
+      "updatedAt": "2026-12-20T05:19:49.399Z"
     },
     {
       "id": "yokynber",
@@ -77993,9 +77993,9 @@
         "sha256": "2cfee0656eb6b608e6a3dfa6b9c4b3ebd7ac6bbc735ab0526db4f3cf508e7b80"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-11T13:43:23.588Z"
+      "updatedAt": "2026-12-20T05:19:49.399Z"
     },
     {
       "id": "hac-nguyet-ma-than",
