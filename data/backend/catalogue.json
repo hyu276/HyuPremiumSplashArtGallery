@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-19T14:50:17.863Z",
+  "generatedAt": "2026-12-20T05:11:35.219Z",
   "items": [
     {
       "id": "hai-tac",
@@ -27078,9 +27078,9 @@
         "sha256": "e24a8be416af6bab9af6cbdd1c1b7b2e2bba6d79a0f411752165226a311fc3a4"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-19T05:12:17.561Z"
+      "updatedAt": "2026-12-20T05:11:35.219Z"
     },
     {
       "id": "thanh-son-hoa-mong",
@@ -35820,9 +35820,9 @@
         "sha256": "e24a8be416af6bab9af6cbdd1c1b7b2e2bba6d79a0f411752165226a311fc3a4"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-19T05:12:13.748Z"
+      "updatedAt": "2026-12-20T05:11:35.219Z"
     },
     {
       "id": "tim-ve-ky-uc-2",
