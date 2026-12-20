@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-20T16:50:28.743Z",
+  "generatedAt": "2026-12-20T16:55:21.726Z",
   "items": [
     {
       "id": "hai-tac",
@@ -5811,7 +5811,9 @@
       "category": "Aya",
       "rank": "S+",
       "credit": "Bee",
-      "universes": [],
+      "universes": [
+        "Vũ trụ âm nhạc"
+      ],
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/astral-idol-2-b07bb8651650-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/astral-idol-2-b07bb8651650-1600.webp",
       "variants": {
@@ -5848,7 +5850,8 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-20T06:04:56.979Z"
+      "updatedAt": "2026-12-20T16:55:21.726Z",
+      "skinline": "Idol giới trẻ"
     },
     {
       "id": "kim-lien-phap-vu",
@@ -8225,7 +8228,7 @@
       "id": "am-duong-su-4",
       "name": "Âm Dương Sư",
       "category": "Azzen'ka",
-      "rank": "SS",
+      "rank": "S+",
       "credit": "Laicute",
       "universes": [],
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/am-duong-su-4-6364a45fdead-1600.webp",
@@ -8264,7 +8267,8 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-20T06:06:20.667Z"
+      "updatedAt": "2026-12-20T16:55:21.726Z",
+      "rankOrder": 2
     },
     {
       "id": "bich-ngoc-huyen-co",
@@ -8542,7 +8546,7 @@
       "id": "nu-than-chung-sinh-2",
       "name": "Nữ Thần Chúng Sinh",
       "category": "Azzen'ka",
-      "rank": "SS",
+      "rank": "S+",
       "credit": "Laicute",
       "universes": [],
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nu-than-chung-sinh-2-cfb39cd409f5-1600.webp",
@@ -8581,7 +8585,8 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-20T06:06:09.047Z"
+      "updatedAt": "2026-12-20T16:55:21.726Z",
+      "rankOrder": 2
     },
     {
       "id": "tien-khach-son-anh",
@@ -26353,7 +26358,7 @@
       "id": "huyen-anh-ky-uc-2",
       "name": "Huyễn Ảnh Ký Ức",
       "category": "Dolia",
-      "rank": "SSS+",
+      "rank": "SSS",
       "credit": "Laicute",
       "universes": [],
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/huyen-anh-ky-uc-2-a10d7dc93fcd-1600.webp",
@@ -26392,7 +26397,8 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-20T06:06:28.358Z"
+      "updatedAt": "2026-12-20T16:55:21.726Z",
+      "rankOrder": 5
     },
     {
       "id": "minh-chau-than-nu",
@@ -26445,7 +26451,7 @@
       "id": "nguyet-ho-tien-co-2",
       "name": "Nguyệt Hồ Tiên Cơ",
       "category": "Dolia",
-      "rank": "S",
+      "rank": "S+",
       "credit": "Magnus",
       "universes": [],
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nguyet-ho-tien-co-2-01432e4af9ee-1600.webp",
@@ -26484,7 +26490,8 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-20T06:07:26.032Z"
+      "updatedAt": "2026-12-20T16:55:21.726Z",
+      "rankOrder": 2
     },
     {
       "id": "nguyet-hoa-song-anh-2",
@@ -26998,8 +27005,8 @@
       "name": "Sứ Thanh Hoa",
       "description": "",
       "category": "Dolia",
-      "rank": "S",
-      "rankOrder": 1,
+      "rank": "SS",
+      "rankOrder": 3,
       "credit": "Nhie",
       "universes": [],
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/su-thanh-hoa-2-54ae50c6fbe4-1600.webp",
@@ -27038,7 +27045,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-12T17:10:13.833Z"
+      "updatedAt": "2026-12-20T16:55:21.726Z"
     },
     {
       "id": "thuy-hoa-son-ha",
@@ -27224,9 +27231,9 @@
         "sha256": "0c28b54d34747569399c22ee1144345d77840c2435404ddbd3e5a71c7032da53"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-08T17:08:11.081Z"
+      "updatedAt": "2026-12-20T16:55:21.726Z"
     },
     {
       "id": "banh-a-cha-ca",
@@ -28831,9 +28838,9 @@
         "sha256": "6140a56a177c2836728404c02625d0d4add1d5644fa1d1c5da7a0061ee12ffc1"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-12T17:11:41.844Z"
+      "updatedAt": "2026-12-20T16:55:21.726Z"
     },
     {
       "id": "thuong-lam-vinh-da",
@@ -53755,8 +53762,8 @@
       "name": "Ma nữ thời thượng",
       "description": "",
       "category": "Marja",
-      "rank": "S",
-      "rankOrder": 1,
+      "rank": "SS",
+      "rankOrder": 3,
       "credit": "Raphena",
       "universes": [],
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ma-nu-thoi-thuong-2-858c10c30585-1600.webp",
@@ -53764,7 +53771,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-11T13:43:23.588Z",
+      "updatedAt": "2026-12-20T16:55:21.726Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/ma-nu-thoi-thuong-2-5e4a6bb05efd0f94.jpg",
         "width": 2752,
@@ -65233,7 +65240,7 @@
       "id": "nguyet-anh-ty-ba-3",
       "name": "Nguyệt Ảnh Tỳ Bà",
       "category": "Sephera",
-      "rank": "SSS+",
+      "rank": "SSS",
       "credit": "Laicute",
       "universes": [],
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/nguyet-anh-ty-ba-3-75ef3e646be8-1600.webp",
@@ -65272,7 +65279,8 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-20T06:06:49.821Z"
+      "updatedAt": "2026-12-20T16:55:21.726Z",
+      "rankOrder": 5
     },
     {
       "id": "nguyet-hai-ty-ba",
@@ -76176,7 +76184,7 @@
       "id": "y-ta-me-gay-2",
       "name": "Y Tá Mê Gay",
       "category": "Violet",
-      "rank": "A",
+      "rank": "S+",
       "credit": "Kerrie",
       "universes": [],
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/y-ta-me-gay-2-9eec4a5f4c28-1600.webp",
@@ -76215,7 +76223,8 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-20T06:05:49.553Z"
+      "updatedAt": "2026-12-20T16:55:21.726Z",
+      "rankOrder": 2
     },
     {
       "id": "ac-nhiem-ao-gioi",
