@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-20T16:45:35.835Z",
+  "generatedAt": "2026-12-20T16:50:28.743Z",
   "items": [
     {
       "id": "hai-tac",
@@ -3252,9 +3252,9 @@
         "sha256": "a88fd5ab661208b3a52fdd616b1dd74be1b0ce60c044370230a38772c5a9cd70"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-14T17:25:59.774Z"
+      "updatedAt": "2026-12-20T16:50:28.743Z"
     },
     {
       "id": "cong-chua-mong-mo",
