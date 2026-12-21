@@ -1,0 +1,59 @@
+name: Pinterest Auto-Pin
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'data/backend/catalogue.json'
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: 'Comma-separated artwork IDs to pin (optional; defaults to diff vs HEAD^)'
+        required: false
+        default: ''
+      limit:
+        description: 'Max pins per run'
+        required: false
+        default: '10'
+      dry_run:
+        description: 'Log payloads without calling Pinterest API'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pinterest-auto-pin
+  cancel-in-progress: false
+
+jobs:
+  auto-pin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Auto-pin new artworks to Pinterest
+        env:
+          PINTEREST_APP_ID: ${{ secrets.PINTEREST_APP_ID }}
+          PINTEREST_APP_SECRET: ${{ secrets.PINTEREST_APP_SECRET }}
+          PINTEREST_REFRESH_TOKEN: ${{ secrets.PINTEREST_REFRESH_TOKEN }}
+          PINTEREST_BOARD_ID: ${{ secrets.PINTEREST_BOARD_ID }}
+          PINTEREST_API_BASE: ${{ vars.PINTEREST_API_BASE || 'https://api.pinterest.com/v5' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://hyupremium.vercel.app' }}
+          MAX_PINS_PER_RUN: ${{ inputs.limit || '10' }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+        run: |
+          args=()
+          if [ -n "${{ inputs.ids }}" ]; then
+            args+=(--ids "${{ inputs.ids }}")
+          fi
+          node scripts/pinterest-auto-pin.mjs "${args[@]}"
