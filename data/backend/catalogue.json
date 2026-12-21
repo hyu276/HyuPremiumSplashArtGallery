@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-20T17:28:21.752Z",
+  "generatedAt": "2026-12-21T06:52:56.679Z",
   "items": [
     {
       "id": "hai-tac",
@@ -27349,49 +27349,49 @@
       "updatedAt": "2026-12-20T06:08:54.374Z"
     },
     {
-      "id": "thanh-son-hoa-mong-2",
+      "id": "thanh-son-hoa-mong",
       "name": "Thanh Sơn Họa Mộng",
       "category": "Dolia",
       "rank": "SS",
       "credit": "Tuni",
       "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-son-hoa-mong-2-81f7fffa7085-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-son-hoa-mong-2-81f7fffa7085-1600.webp",
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-son-hoa-mong-012c62df826e-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-son-hoa-mong-012c62df826e-1600.webp",
       "variants": {
         "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-son-hoa-mong-2-81f7fffa7085-640.webp",
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-son-hoa-mong-012c62df826e-640.webp",
           "width": 640,
           "height": 360,
-          "bytes": 28958,
+          "bytes": 33378,
           "mimeType": "image/webp"
         },
         "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-son-hoa-mong-2-81f7fffa7085-960.webp",
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-son-hoa-mong-012c62df826e-960.webp",
           "width": 960,
           "height": 540,
-          "bytes": 56042,
+          "bytes": 65670,
           "mimeType": "image/webp"
         },
         "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-son-hoa-mong-2-81f7fffa7085-1600.webp",
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-son-hoa-mong-012c62df826e-1600.webp",
           "width": 1600,
           "height": 900,
-          "bytes": 124572,
+          "bytes": 147218,
           "mimeType": "image/webp"
         }
       },
       "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/thanh-son-hoa-mong-2-40fbc629cfafc30c.jpg",
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/thanh-son-hoa-mong-a331485823271be0.jpg",
         "width": 2688,
         "height": 1512,
-        "bytes": 1348881,
+        "bytes": 809073,
         "mimeType": "image/jpeg",
-        "sha256": "40fbc629cfafc30c3a4a033b4b0587ecbb876cadcdaa601e73b68510610ccfab"
+        "sha256": "a331485823271be0f7f983cc45d9a083a7df5125a5b02f263aeefbf71c992bcc"
       },
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-20T17:27:16.293Z"
+      "updatedAt": "2026-12-21T06:51:45.359Z"
     },
     {
       "id": "thuoc-phim-dai-vai",
@@ -29783,53 +29783,6 @@
       "hidden": true,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-20T05:11:35.219Z"
-    },
-    {
-      "id": "thanh-son-hoa-mong",
-      "name": "Thanh Sơn Họa Mộng",
-      "description": "",
-      "category": "Dolia",
-      "rank": "SS",
-      "rankOrder": 3,
-      "credit": "Tuni",
-      "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-son-hoa-mong-b2bba06c09a1-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-son-hoa-mong-b2bba06c09a1-1600.webp",
-      "variants": {
-        "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-son-hoa-mong-b2bba06c09a1-640.webp",
-          "width": 640,
-          "height": 360,
-          "bytes": 31640,
-          "mimeType": "image/webp"
-        },
-        "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-son-hoa-mong-b2bba06c09a1-960.webp",
-          "width": 960,
-          "height": 540,
-          "bytes": 61466,
-          "mimeType": "image/webp"
-        },
-        "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thanh-son-hoa-mong-b2bba06c09a1-1600.webp",
-          "width": 1600,
-          "height": 900,
-          "bytes": 132660,
-          "mimeType": "image/webp"
-        }
-      },
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/thanh-son-hoa-mong-6140a56a177c2836.jpg",
-        "width": 2688,
-        "height": 1512,
-        "bytes": 1056423,
-        "mimeType": "image/jpeg",
-        "sha256": "6140a56a177c2836728404c02625d0d4add1d5644fa1d1c5da7a0061ee12ffc1"
-      },
-      "tags": [],
-      "hidden": true,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-20T16:55:21.726Z"
     },
     {
       "id": "thuong-lam-vinh-da",
@@ -34091,6 +34044,51 @@
       "hidden": false,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-20T17:11:56.901Z"
+    },
+    {
+      "id": "vu-ieu-chu-sa-2",
+      "name": "Vũ Điệu Chu Sa",
+      "category": "Erin",
+      "rank": "S",
+      "credit": "Tuni",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/vu-ieu-chu-sa-2-b37f6e07c1b9-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/vu-ieu-chu-sa-2-b37f6e07c1b9-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/vu-ieu-chu-sa-2-b37f6e07c1b9-640.webp",
+          "width": 640,
+          "height": 360,
+          "bytes": 28958,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/vu-ieu-chu-sa-2-b37f6e07c1b9-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 56042,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/vu-ieu-chu-sa-2-b37f6e07c1b9-1600.webp",
+          "width": 1600,
+          "height": 900,
+          "bytes": 124572,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/vu-ieu-chu-sa-2-40fbc629cfafc30c.jpg",
+        "width": 2688,
+        "height": 1512,
+        "bytes": 1348881,
+        "mimeType": "image/jpeg",
+        "sha256": "40fbc629cfafc30c3a4a033b4b0587ecbb876cadcdaa601e73b68510610ccfab"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-21T06:51:50.651Z"
     },
     {
       "id": "vung-at-ky-uc",
@@ -69003,6 +69001,51 @@
       "hidden": false,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-20T17:12:47.466Z"
+    },
+    {
+      "id": "ac-mong-halloween-2",
+      "name": "Ác Mộng Halloween",
+      "category": "Sinestrea",
+      "rank": "S+",
+      "credit": "Tuni",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ac-mong-halloween-2-74fb16aa098d-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ac-mong-halloween-2-74fb16aa098d-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ac-mong-halloween-2-74fb16aa098d-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 25236,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ac-mong-halloween-2-74fb16aa098d-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 49000,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/ac-mong-halloween-2-74fb16aa098d-1600.webp",
+          "width": 1600,
+          "height": 893,
+          "bytes": 105380,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/ac-mong-halloween-2-8de0429965c9e26e.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 1140541,
+        "mimeType": "image/jpeg",
+        "sha256": "8de0429965c9e26edd6f6075fca7f7014c9db86f320c66378c24e8ae1a13d90e"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-21T06:51:41.708Z"
     },
     {
       "id": "em-choi-game-4",
