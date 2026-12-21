@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { BLOG_POSTS } from '@/lib/blog';
 import { artworkPath, artworkPreview, getCatalogue, siteUrl, slug } from '@/lib/catalogue';
 import { latestChampionDate, sortChampionItemsByHighlight } from '@/lib/champion-seo';
 import { getSeoOverrides } from '@/lib/seo';
@@ -25,6 +26,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const [path, changeFrequency, priority] of core) {
     if (include(path)) {
       rows.push({ url: `${siteUrl}${path}`, lastModified: now, changeFrequency, priority });
+    }
+  }
+
+  for (const post of BLOG_POSTS) {
+    const blogPath = `/blog/${post.slug}`;
+    if (include(blogPath)) {
+      rows.push({
+        url: `${siteUrl}${blogPath}`,
+        lastModified: new Date(post.updatedAt),
+        changeFrequency: 'monthly',
+        priority: 0.7
+      });
     }
   }
 
