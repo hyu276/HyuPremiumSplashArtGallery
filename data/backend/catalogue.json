@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-21T17:29:40.126Z",
+  "generatedAt": "2026-12-22T04:02:54.464Z",
   "items": [
     {
       "id": "anh-ao-kiem-vu",
@@ -45467,8 +45467,10 @@
     {
       "id": "tinh-linh-chuc-phuc",
       "name": "Tinh Linh Chúc Phúc",
+      "description": "",
       "category": "Krixi",
-      "rank": "S",
+      "rank": "A",
+      "rankOrder": 0,
       "credit": "Laicute",
       "universes": [],
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tinh-linh-chuc-phuc-fd4653848ffa-1600.webp",
@@ -45507,7 +45509,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-21T17:27:10.024Z"
+      "updatedAt": "2026-12-22T04:02:33.624Z"
     },
     {
       "id": "ban-nga-ta-ac",
