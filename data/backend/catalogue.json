@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-23T06:48:56.531Z",
+  "generatedAt": "2026-12-24T05:07:50.243Z",
   "items": [
     {
       "id": "anh-ao-kiem-vu",
@@ -21931,51 +21931,6 @@
       "updatedAt": "2026-12-21T17:28:45.811Z"
     },
     {
-      "id": "chu-sa-hac-vu",
-      "name": "Chu Sa Hạc Vũ",
-      "category": "Điêu Thuyền",
-      "rank": "SS",
-      "credit": "Hồng Anh",
-      "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chu-sa-hac-vu-a980c8685211-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chu-sa-hac-vu-a980c8685211-1600.webp",
-      "variants": {
-        "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chu-sa-hac-vu-a980c8685211-640.webp",
-          "width": 640,
-          "height": 360,
-          "bytes": 30622,
-          "mimeType": "image/webp"
-        },
-        "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chu-sa-hac-vu-a980c8685211-960.webp",
-          "width": 960,
-          "height": 540,
-          "bytes": 57946,
-          "mimeType": "image/webp"
-        },
-        "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chu-sa-hac-vu-a980c8685211-1600.webp",
-          "width": 1600,
-          "height": 900,
-          "bytes": 118596,
-          "mimeType": "image/webp"
-        }
-      },
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/chu-sa-hac-vu-b75799629fd3a889.jpg",
-        "width": 2048,
-        "height": 1152,
-        "bytes": 781134,
-        "mimeType": "image/jpeg",
-        "sha256": "b75799629fd3a8899990f266a22c24d6e93d7c493a7a39715a81210089553e2f"
-      },
-      "tags": [],
-      "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-23T06:46:56.754Z"
-    },
-    {
       "id": "cung-nhau-tam-nang-3",
       "name": "Cùng Nhau Tắm Nắng",
       "category": "Điêu Thuyền",
@@ -22702,6 +22657,53 @@
           "mimeType": "image/webp"
         }
       }
+    },
+    {
+      "id": "chu-sa-hac-vu",
+      "name": "Chu Sa Hạc Vũ",
+      "description": "",
+      "category": "Điêu Thuyền",
+      "rank": "S",
+      "rankOrder": 1,
+      "credit": "Hồng Anh",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chu-sa-hac-vu-a980c8685211-1600.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chu-sa-hac-vu-a980c8685211-1600.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chu-sa-hac-vu-a980c8685211-640.webp",
+          "width": 640,
+          "height": 360,
+          "bytes": 30622,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chu-sa-hac-vu-a980c8685211-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 57946,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/chu-sa-hac-vu-a980c8685211-1600.webp",
+          "width": 1600,
+          "height": 900,
+          "bytes": 118596,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/chu-sa-hac-vu-b75799629fd3a889.jpg",
+        "width": 2048,
+        "height": 1152,
+        "bytes": 781134,
+        "mimeType": "image/jpeg",
+        "sha256": "b75799629fd3a8899990f266a22c24d6e93d7c493a7a39715a81210089553e2f"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-24T05:06:31.475Z"
     },
     {
       "id": "hac-ho-iep",
