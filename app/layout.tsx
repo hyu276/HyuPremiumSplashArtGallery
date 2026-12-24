@@ -36,7 +36,10 @@ export async function generateMetadata():Promise<Metadata>{
     title:{default:seo.default_title,template:seo.title_template},
     description:seo.default_description,
     robots:{index:true,follow:true},
-    verification:{google:seo.google_site_verification||undefined},
+    verification:{
+      google:seo.google_site_verification||undefined,
+      other:{'p:domain_verify':'902a9ec58466dac941486b8e638a64e1'}
+    },
     openGraph:{siteName:seo.site_name,type:'website',locale:seo.default_locale,...(seo.default_og_image?{images:[seo.default_og_image]}:{})},
     twitter:{card:'summary_large_image',...(seo.default_og_image?{images:[seo.default_og_image]}:{})},
     icons:{icon:[{url:'/icon.svg',type:'image/svg+xml'}],apple:'/icon.svg'},
