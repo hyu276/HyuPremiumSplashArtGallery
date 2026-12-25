@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-25T17:48:02.654Z",
+  "generatedAt": "2026-12-25T18:02:37.675Z",
   "items": [
     {
       "id": "anh-ao-kiem-vu",
@@ -27678,51 +27678,6 @@
       "hidden": false,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-21T17:26:06.207Z"
-    },
-    {
-      "id": "tet-inh-mui-3",
-      "name": "Tết Đinh Mùi",
-      "category": "Dolia",
-      "rank": "S",
-      "credit": "Tuni",
-      "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tet-inh-mui-3-1280b60b3373-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tet-inh-mui-3-1280b60b3373-1600.webp",
-      "variants": {
-        "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tet-inh-mui-3-1280b60b3373-640.webp",
-          "width": 640,
-          "height": 360,
-          "bytes": 26194,
-          "mimeType": "image/webp"
-        },
-        "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tet-inh-mui-3-1280b60b3373-960.webp",
-          "width": 960,
-          "height": 540,
-          "bytes": 49054,
-          "mimeType": "image/webp"
-        },
-        "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tet-inh-mui-3-1280b60b3373-1600.webp",
-          "width": 1600,
-          "height": 900,
-          "bytes": 107732,
-          "mimeType": "image/webp"
-        }
-      },
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/tet-inh-mui-3-1628d6007c641b08.jpg",
-        "width": 2688,
-        "height": 1512,
-        "bytes": 1173346,
-        "mimeType": "image/jpeg",
-        "sha256": "1628d6007c641b08a8235702222328cb05d838529bebbaabc214ea24f051df98"
-      },
-      "tags": [],
-      "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-25T17:41:00.152Z"
     },
     {
       "id": "thanh-khuc-bi-ca",
