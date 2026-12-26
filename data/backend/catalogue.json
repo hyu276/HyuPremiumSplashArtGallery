@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-25T18:05:29.395Z",
+  "generatedAt": "2026-12-26T04:35:12.536Z",
   "items": [
     {
       "id": "anh-ao-kiem-vu",
@@ -6533,7 +6533,7 @@
     },
     {
       "id": "tet-inh-mui-2",
-      "name": "Tết Đinh Mùi",
+      "name": "Tiệc Trà Hầu Gái",
       "category": "Aya",
       "rank": "SSS",
       "credit": "Tuni",
@@ -6574,7 +6574,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-25T17:40:56.422Z"
+      "updatedAt": "2026-12-26T04:35:12.536Z"
     },
     {
       "id": "tieu-tien-phep-thuat",
@@ -23200,9 +23200,9 @@
     },
     {
       "id": "tet-inh-mui-7",
-      "name": "Tết Đinh Mùi",
+      "name": "Tiệc Trà Hầu Gái",
       "category": "Điêu Thuyền",
-      "rank": "SSS+ Tối thượng",
+      "rank": "SSS",
       "credit": "Tuni",
       "universes": [],
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tet-inh-mui-7-7d29ee88f2d1-1600.webp",
@@ -23241,7 +23241,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-25T17:41:15.357Z"
+      "updatedAt": "2026-12-26T04:35:12.536Z"
     },
     {
       "id": "than-thoai-2",
@@ -31671,7 +31671,7 @@
     },
     {
       "id": "tet-inh-mui-4",
-      "name": "Tết Đinh Mùi",
+      "name": "Tiệc Trà Hầu Gái",
       "category": "Dyadia",
       "rank": "SSS",
       "credit": "Tuni",
@@ -31712,7 +31712,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-25T17:41:03.745Z"
+      "updatedAt": "2026-12-26T04:35:12.536Z"
     },
     {
       "id": "tu-mi-yeu-co",
@@ -48532,7 +48532,7 @@
     },
     {
       "id": "tet-inh-mui-5",
-      "name": "Tết Đinh Mùi",
+      "name": "Họa Điệp Cổ Tích",
       "category": "Krixi",
       "rank": "S+",
       "credit": "Tuni",
@@ -48573,7 +48573,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-25T17:41:07.646Z"
+      "updatedAt": "2026-12-26T04:35:12.536Z"
     },
     {
       "id": "thuc-tap-sinh-magband",
@@ -51595,7 +51595,7 @@
     },
     {
       "id": "tet-inh-mui-6",
-      "name": "Tết Đinh Mùi",
+      "name": "Thanh Hồ Dạ Ảnh",
       "category": "Liliana",
       "rank": "S+",
       "credit": "Tuni",
@@ -51636,7 +51636,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-25T17:41:11.707Z"
+      "updatedAt": "2026-12-26T04:35:12.536Z"
     },
     {
       "id": "tro-choi-ma-soi",
@@ -67723,7 +67723,7 @@
     },
     {
       "id": "tet-inh-mui",
-      "name": "Tết Đinh Mùi",
+      "name": "Nguyệt Cầm Thiên Âm",
       "category": "Sephera",
       "rank": "SSS",
       "credit": "Tuni",
@@ -67764,7 +67764,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-25T17:40:52.247Z"
+      "updatedAt": "2026-12-26T04:35:12.536Z"
     },
     {
       "id": "thanh-vu-ngoc-ca",
