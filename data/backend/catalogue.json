@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-26T11:43:13.746Z",
+  "generatedAt": "2026-12-26T14:25:17.128Z",
   "items": [
     {
       "id": "anh-ao-kiem-vu",
@@ -75905,51 +75905,6 @@
         "mimeType": "image/jpeg",
         "sha256": "5d285a6f75c202ec7b584b541e86226c26e9fcc051dcd3f0e6ae728d7d4ce2b1"
       }
-    },
-    {
-      "id": "hi-kich-2",
-      "name": "Hí Kịch",
-      "category": "Tulen",
-      "rank": "S",
-      "credit": "Bee",
-      "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hi-kich-73ef496920cd-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hi-kich-73ef496920cd-1600.webp",
-      "variants": {
-        "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hi-kich-73ef496920cd-640.webp",
-          "width": 640,
-          "height": 360,
-          "bytes": 29444,
-          "mimeType": "image/webp"
-        },
-        "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hi-kich-73ef496920cd-960.webp",
-          "width": 960,
-          "height": 540,
-          "bytes": 60330,
-          "mimeType": "image/webp"
-        },
-        "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hi-kich-73ef496920cd-1600.webp",
-          "width": 1600,
-          "height": 900,
-          "bytes": 143952,
-          "mimeType": "image/webp"
-        }
-      },
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/hi-kich-9efca1a6c0926d18.jpg",
-        "width": 2688,
-        "height": 1512,
-        "bytes": 1459930,
-        "mimeType": "image/jpeg",
-        "sha256": "9efca1a6c0926d18103f8b24a701540c7f9f2f74e05b735fe2dcefc77419fccd"
-      },
-      "tags": [],
-      "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-26T11:40:09.090Z"
     },
     {
       "id": "lien-hoa-tu-tai",
