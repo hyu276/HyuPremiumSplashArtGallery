@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-26T11:41:54.490Z",
+  "generatedAt": "2026-12-26T11:43:13.746Z",
   "items": [
     {
       "id": "anh-ao-kiem-vu",
@@ -45346,53 +45346,6 @@
           "mimeType": "image/webp"
         }
       }
-    },
-    {
-      "id": "tay-thuy-kim-sa",
-      "name": "Tây Thủy Kim Sa",
-      "description": "",
-      "category": "Ilumia",
-      "rank": "SS",
-      "rankOrder": 3,
-      "credit": "Bee",
-      "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tay-thuy-kim-sa-0d076f2726d4-1600.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tay-thuy-kim-sa-0d076f2726d4-1600.webp",
-      "variants": {
-        "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tay-thuy-kim-sa-0d076f2726d4-640.webp",
-          "width": 640,
-          "height": 360,
-          "bytes": 26406,
-          "mimeType": "image/webp"
-        },
-        "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tay-thuy-kim-sa-0d076f2726d4-960.webp",
-          "width": 960,
-          "height": 540,
-          "bytes": 50512,
-          "mimeType": "image/webp"
-        },
-        "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/tay-thuy-kim-sa-0d076f2726d4-1600.webp",
-          "width": 1600,
-          "height": 900,
-          "bytes": 115308,
-          "mimeType": "image/webp"
-        }
-      },
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/tay-thuy-kim-sa-2eb4aabc1adc2e6d.jpg",
-        "width": 2688,
-        "height": 1512,
-        "bytes": 959436,
-        "mimeType": "image/jpeg",
-        "sha256": "2eb4aabc1adc2e6d8a3595896451e69d13e500f9f57fd0687a52d33873418b91"
-      },
-      "tags": [],
-      "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-18T10:30:11.730Z"
     },
     {
       "id": "thanh-hoa-thien-phi",
