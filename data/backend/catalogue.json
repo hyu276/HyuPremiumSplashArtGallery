@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-26T15:52:11.143Z",
+  "generatedAt": "2026-12-26T16:49:56.995Z",
   "items": [
     {
       "id": "anh-ao-kiem-vu",
@@ -38670,29 +38670,18 @@
     },
     {
       "id": "hau-gai-meo-beo",
-      "name": "Hầu gái mèo béo",
+      "name": "Hầu gái đáng yêu",
       "description": "",
       "category": "Grakk",
       "rank": "S+",
       "rankOrder": 2,
       "credit": "Laicute",
+      "skinline": "Hầu gái & Maid",
       "universes": [
         "Đô thị & Học đường"
       ],
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hau-gai-meo-beo-d36cb67c6334-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hau-gai-meo-beo-d36cb67c6334-1600.webp",
-      "tags": [],
-      "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-05T15:11:59.122Z",
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/hau-gai-meo-beo-e6f7b00167659546.jpg",
-        "width": 2752,
-        "height": 1536,
-        "bytes": 542199,
-        "mimeType": "image/jpeg",
-        "sha256": "e6f7b0016765954630a9cec5d855d73f61bbcde974ac1e6c3f18b0574d3e9ec4"
-      },
       "variants": {
         "640": {
           "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/hau-gai-meo-beo-d36cb67c6334-640.webp",
@@ -38716,7 +38705,18 @@
           "mimeType": "image/webp"
         }
       },
-      "skinline": "Hầu gái & Maid"
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/hau-gai-meo-beo-e6f7b00167659546.jpg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 542199,
+        "mimeType": "image/jpeg",
+        "sha256": "e6f7b0016765954630a9cec5d855d73f61bbcde974ac1e6c3f18b0574d3e9ec4"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-26T16:48:53.187Z"
     },
     {
       "id": "he-rap-xiec",
