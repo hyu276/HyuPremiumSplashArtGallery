@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-26T14:25:17.128Z",
+  "generatedAt": "2026-12-26T15:52:11.143Z",
   "items": [
     {
       "id": "anh-ao-kiem-vu",
@@ -567,9 +567,9 @@
         "sha256": "143b56069d2f34223482bf4d703ae88765e06a6b7f40ef998a9221fe654808c6"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-07T16:59:30.820Z"
+      "updatedAt": "2026-12-26T15:52:11.143Z"
     },
     {
       "id": "xich-diem-kiem-ca",
@@ -31476,9 +31476,9 @@
         "sha256": "4d98b695554351360a5b5a31c8a9c755f1fe8347aa2a7a899fe126c03318fe8c"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-09T16:38:45.838Z"
+      "updatedAt": "2026-12-26T15:52:11.143Z"
     },
     {
       "id": "ao-ba-ba",
@@ -32281,9 +32281,9 @@
       "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thien-long-than-menh-124ef91d37fe-1600.webp",
       "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/variants/thien-long-than-menh-124ef91d37fe-1600.webp",
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-03T13:19:34.956Z",
+      "updatedAt": "2026-12-26T15:52:11.143Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/thien-long-than-menh-f0b63c23c4589669.jpg",
         "width": 1888,
@@ -60117,9 +60117,9 @@
         "sha256": "3e7724941f6521719949c964cf4f9f0a100287fac18b3a8a51f20621b407e57d"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-10T18:25:56.140Z"
+      "updatedAt": "2026-12-26T15:52:11.143Z"
     },
     {
       "id": "ma-ong-pha-hieu",
@@ -64188,9 +64188,9 @@
         "sha256": "9692600c0645ae7d758752f685c814290e8c8bc2e76b867a19748aeaf9064aac"
       },
       "tags": [],
-      "hidden": false,
+      "hidden": true,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-14T05:52:09.125Z"
+      "updatedAt": "2026-12-26T15:52:11.143Z"
     },
     {
       "id": "mac-anh-son-trang",
