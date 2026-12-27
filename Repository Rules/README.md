@@ -43,6 +43,7 @@ The following are repository-level invariants and MUST NOT be changed casually:
 - Any content/admin publishing, Git-backed content mutation, or media publication workflow: read `07-CONTENT-RELEASE-BATCHING.md`.
 - Before any `main` merge or Vercel-producing action: complete `08-AI-RELEASE-CHECKLIST.md`.
 - Any Deployment Storage growth, retention, cleanup, or deployment-volume incident: read `09-DEPLOYMENT-STORAGE-RUNBOOK.md`.
+- Track Task GR VIP (`tracktaskgrvip.html`) GitHub Pages-only changes: read `10-TRACKTASKGRVIP-GITHUB-PAGES.md`.
 - Any implementation or refactor: also read `code-quality.MD`.
 - Any runtime, rendering, bundle, network, build, or deployed-performance change: also read `performance.MD`.
 - Any UI/layout/component change: also read `responsive.MD`.

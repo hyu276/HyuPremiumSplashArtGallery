@@ -1,0 +1,1344 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%23080908%27/%3E%3Ctext x=%2716%27 y=%2721%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-weight=%27900%27 font-size=%2714%27 fill=%27%2343dcff%27%3EHYU%3C/text%3E%3C/svg%3E">
+  <title>Hyu Premium · Track Task GR VIP — Theo Dõi Số Skin Từng Character</title>
+  <meta name="description" content="Bảng theo dõi số lượng artwork và danh sách skin của từng character đồng bộ trực tiếp với dữ liệu web Hyu Premium trên Vercel.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #080908;
+      --bg-surface: #111312;
+      --bg-raised: #171a19;
+      --bg-hover: #1e2321;
+      --bg-input: #0c0e0d;
+      --line: rgba(241, 241, 234, 0.12);
+      --line-strong: rgba(241, 241, 234, 0.24);
+      --text-primary: #f1f1ea;
+      --text-secondary: #c2c7be;
+      --text-muted: #939a90;
+      --brand: #43dcff;
+      --brand-dim: rgba(67, 220, 255, 0.14);
+      --brand-border: rgba(67, 220, 255, 0.42);
+      --gold: #dfbe78;
+      --gold-dim: rgba(223, 190, 120, 0.15);
+      --ok: #5eead4;
+      --ok-dim: rgba(94, 234, 212, 0.14);
+      --warn: #fbbf24;
+      --warn-dim: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --danger-dim: rgba(248, 113, 113, 0.14);
+      --font-sans: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+      --font-mono: "JetBrains Mono", Consolas, monospace;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 88% 0%, rgba(67, 220, 255, 0.08), transparent 34%), var(--bg-base);
+      color: var(--text-primary);
+      overflow-x: clip;
+    }
+    ::selection { background: var(--brand); color: var(--bg-base); }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    img { display: block; max-width: 100%; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .app-shell { max-width: 1640px; margin: 0 auto; padding: 0 clamp(14px, 2.4vw, 32px) 48px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px 20px; padding: 18px 0; border-bottom: 1px solid var(--line);
+    }
+    .brand-block { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand-badge {
+      display: grid; place-items: center; width: 40px; height: 40px; flex: none;
+      border: 1px solid var(--brand-border); background: var(--brand-dim); color: var(--brand);
+      border-radius: var(--radius-sm); font-weight: 800; font-size: 16px; letter-spacing: -0.04em;
+    }
+    .brand-copy { min-width: 0; }
+    .brand-copy h1 {
+      margin: 0; font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+      font-weight: 800; line-height: 1.15; letter-spacing: -0.03em;
+    }
+    .brand-copy p { margin: 3px 0 0; color: var(--text-muted); font-size: 13px; }
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .sync-pill {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 38px;
+      padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+      background: var(--bg-surface); color: var(--text-secondary); font-size: 13px;
+    }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+    .sync-dot.is-loading { background: var(--warn); }
+    .sync-dot.is-error { background: var(--danger); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 38px; padding: 8px 14px; border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm); background: var(--bg-raised); color: var(--text-primary);
+      font-size: 13px; font-weight: 600; white-space: nowrap;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .btn:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--brand-border); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--brand); border-color: var(--brand); color: var(--bg-base); font-weight: 700; }
+    .btn-primary:hover:not(:disabled) { background: #74e6ff; border-color: #74e6ff; color: var(--bg-base); }
+    .btn-sm { min-height: 34px; padding: 6px 11px; font-size: 12px; }
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px;
+      margin-top: 18px; border: 1px solid var(--line); background: var(--line);
+      border-radius: var(--radius-md); overflow: hidden;
+    }
+    .kpi-cell {
+      background: var(--bg-surface); padding: 16px 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-width: 0;
+    }
+    .kpi-label { color: var(--text-muted); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; }
+    .kpi-value-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .kpi-value {
+      font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+      font-size: clamp(1.35rem, 2vw, 1.8rem); font-weight: 700; line-height: 1.1; color: var(--text-primary);
+    }
+    .kpi-value--brand { color: var(--brand); }
+    .kpi-value--gold { color: var(--gold); }
+    .kpi-sub { color: var(--text-secondary); font-size: 12px; line-height: 1.4; }
+    .target-stepper {
+      display: inline-flex; align-items: center; border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm); background: var(--bg-input); overflow: hidden;
+    }
+    .target-stepper button {
+      width: 30px; height: 30px; border: 0; background: transparent; color: var(--text-primary); font-weight: 700;
+    }
+    .target-stepper button:hover { background: var(--bg-hover); color: var(--brand); }
+    .target-stepper input {
+      width: 48px; height: 30px; border: 0; border-left: 1px solid var(--line); border-right: 1px solid var(--line);
+      background: transparent; text-align: center; font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 700; color: var(--gold);
+    }
+    .filter-panel {
+      margin-top: 16px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-md);
+      background: var(--bg-surface); display: grid; gap: 14px;
+    }
+    .filter-grid {
+      display: grid; grid-template-columns: minmax(210px, 1.5fr) repeat(5, minmax(140px, 1fr));
+      gap: 10px; align-items: end;
+    }
+    .field { display: grid; gap: 6px; min-width: 0; }
+    .field label { color: var(--text-secondary); font-size: 12px; font-weight: 600; }
+    .field input, .field select {
+      width: 100%; min-height: 40px; padding: 8px 11px; border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm); background: var(--bg-input); color: var(--text-primary); font-size: 13px;
+    }
+    .field input::placeholder { color: var(--text-muted); }
+    .filter-secondary {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-top: 12px; border-top: 1px solid var(--line);
+    }
+    .toggle-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .check-chip {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 12px;
+      border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--bg-raised);
+      color: var(--text-secondary); font-size: 13px; font-weight: 500; cursor: pointer; user-select: none;
+    }
+    .check-chip input { width: 16px; height: 16px; margin: 0; accent-color: var(--brand); cursor: pointer; }
+    .check-chip:has(input:checked) { border-color: var(--brand-border); background: var(--brand-dim); color: var(--text-primary); }
+    .toolbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .segmented {
+      display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+      overflow: hidden; background: var(--bg-input);
+    }
+    .segmented button {
+      min-height: 36px; padding: 6px 12px; border: 0; background: transparent;
+      color: var(--text-muted); font-size: 13px; font-weight: 600;
+    }
+    .segmented button[aria-pressed="true"] { background: var(--brand); color: var(--bg-base); }
+    .status-banner {
+      margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+      background: var(--bg-surface); display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px; font-size: 13px; color: var(--text-secondary);
+    }
+    .status-banner.is-error { border-color: rgba(248, 113, 113, 0.45); background: var(--danger-dim); color: #fee2e2; }
+    .workspace-grid {
+      margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 16px; align-items: start;
+    }
+    .roster-panel, .inspector-panel {
+      border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--bg-surface); min-width: 0;
+    }
+    .panel-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line);
+    }
+    .panel-head h2 { margin: 0; font-size: 15px; font-weight: 700; }
+    .panel-meta { color: var(--text-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .table-wrap { overflow-x: auto; }
+    table.roster-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .roster-table th {
+      padding: 11px 12px; text-align: left; font-size: 12px; font-weight: 700; color: var(--text-muted);
+      border-bottom: 1px solid var(--line); background: #0e100f; white-space: nowrap;
+    }
+    .roster-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    .roster-table tbody tr { transition: background-color 120ms ease; }
+    .roster-table tbody tr:hover { background: var(--bg-raised); }
+    .roster-table tbody tr.is-selected { background: rgba(67, 220, 255, 0.08); }
+    .roster-table tbody tr:last-child td { border-bottom: 0; }
+    .task-checkbox { width: 18px; height: 18px; margin: 0; accent-color: var(--gold); cursor: pointer; }
+    .char-cell { display: flex; align-items: center; gap: 11px; min-width: 190px; }
+    .char-thumb {
+      width: 64px; height: 36px; flex: none; border-radius: 3px; border: 1px solid var(--line);
+      background: var(--bg-input); object-fit: cover;
+    }
+    .char-thumb-empty { display: grid; place-items: center; color: var(--text-muted); font-size: 12px; font-weight: 700; }
+    .char-name-group { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .char-select-btn {
+      padding: 2px 0; border: 0; background: transparent; text-align: left;
+      font-weight: 700; font-size: 14px; color: var(--text-primary); line-height: 1.25;
+    }
+    .char-select-btn:hover { color: var(--brand); text-decoration: underline; }
+    .char-sub-link {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 12px;
+      color: var(--text-muted); width: fit-content;
+    }
+    .char-sub-link:hover { color: var(--brand); }
+    .count-cell { white-space: nowrap; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .count-main { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+    .count-total { font-size: 12px; color: var(--text-muted); margin-left: 4px; }
+    .progress-wrap { min-width: 132px; display: grid; gap: 5px; }
+    .progress-bar { width: 100%; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.09); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--brand); border-radius: 3px; }
+    .progress-fill.is-met { background: var(--ok); }
+    .progress-fill.is-zero { background: var(--danger); }
+    .status-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; line-height: 1.2; }
+    .status-tag--met { color: var(--ok); }
+    .status-tag--short { color: var(--warn); }
+    .status-tag--zero { color: var(--danger); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 5px; max-width: 260px; }
+    .mini-pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 3px;
+      border: 1px solid var(--line); background: var(--bg-raised); color: var(--text-secondary);
+      font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .mini-pill--gold { border-color: rgba(223, 190, 120, 0.35); background: var(--gold-dim); color: var(--gold); }
+    .mini-pill--vn { border-color: var(--brand-border); background: var(--brand-dim); color: var(--brand); }
+    .mini-pill--hidden { border-color: rgba(248, 113, 113, 0.4); background: var(--danger-dim); color: #fecaca; }
+    .date-cell { white-space: nowrap; color: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .char-grid { padding: 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 12px; }
+    .char-card {
+      border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--bg-raised);
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .char-card.is-selected { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
+    .char-card-media {
+      position: relative; aspect-ratio: 16 / 9; background: var(--bg-input);
+      overflow: hidden; border-bottom: 1px solid var(--line);
+    }
+    .char-card-media img { width: 100%; height: 100%; object-fit: cover; }
+    .char-card-count {
+      position: absolute; right: 8px; bottom: 8px; padding: 3px 8px; border-radius: 3px;
+      background: rgba(8, 9, 8, 0.88); border: 1px solid var(--line-strong);
+      font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+      font-size: 12px; font-weight: 700; color: var(--brand);
+    }
+    .char-card-body { padding: 12px; display: grid; gap: 10px; flex: 1; }
+    .char-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .char-card-actions {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-top: 4px; border-top: 1px solid var(--line);
+    }
+    .inspector-panel {
+      position: sticky; top: 16px; max-height: calc(100dvh - 32px);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .inspector-scroll { overflow-y: auto; padding: 16px; display: grid; gap: 16px; }
+    .inspector-hero { display: grid; gap: 12px; }
+    .inspector-cover {
+      width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-sm);
+      border: 1px solid var(--line); background: var(--bg-input); object-fit: cover;
+    }
+    .inspector-title-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .inspector-title-row h3 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .inspector-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .inspector-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .stat-box { padding: 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg-raised); }
+    .stat-box span { display: block; font-size: 12px; color: var(--text-muted); }
+    .stat-box strong {
+      display: block; margin-top: 3px; font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums; font-size: 16px; color: var(--text-primary);
+    }
+    .chip-filter-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-btn {
+      min-height: 30px; padding: 4px 9px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+      background: var(--bg-raised); color: var(--text-secondary); font-size: 12px; font-weight: 600;
+    }
+    .chip-btn[aria-pressed="true"] { border-color: var(--brand); background: var(--brand-dim); color: var(--brand); }
+    .skin-list { display: grid; gap: 10px; }
+    .skin-row {
+      display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 10px;
+      border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg-raised); align-items: start;
+    }
+    .skin-thumb-btn {
+      padding: 0; border: 1px solid var(--line); border-radius: 3px; overflow: hidden;
+      background: var(--bg-input); aspect-ratio: 16 / 9; width: 96px;
+    }
+    .skin-thumb-btn img { width: 100%; height: 100%; object-fit: cover; }
+    .skin-info { min-width: 0; display: grid; gap: 5px; }
+    .skin-title-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .skin-title { font-weight: 700; font-size: 13px; color: var(--text-primary); overflow-wrap: anywhere; }
+    .skin-title:hover { color: var(--brand); text-decoration: underline; }
+    .skin-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); }
+    .rank-badge-mini { width: 16px; height: 16px; object-fit: contain; display: inline-block; vertical-align: middle; }
+    .inspector-close-mobile { display: none; }
+    .state-box {
+      padding: 40px 20px; text-align: center; display: grid; justify-items: center;
+      gap: 10px; color: var(--text-secondary);
+    }
+    .state-box strong { font-size: 16px; color: var(--text-primary); }
+    .state-box p { margin: 0; max-width: 440px; font-size: 13px; color: var(--text-muted); }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 200; background: rgba(6, 7, 6, 0.88);
+      display: grid; place-items: center; padding: 20px;
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .modal-card {
+      width: min(1080px, 100%); max-height: 92dvh; overflow: auto; border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md); background: var(--bg-surface); padding: 16px; display: grid; gap: 12px;
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .modal-head h4 { margin: 0; font-size: 16px; }
+    .modal-img { width: 100%; max-height: 70dvh; object-fit: contain; background: var(--bg-base); border-radius: var(--radius-sm); }
+    .site-footer {
+      margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; color: var(--text-muted); font-size: 12px;
+    }
+    .footer-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    @media (max-width: 1200px) {
+      .filter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .workspace-grid { grid-template-columns: minmax(0, 1fr); }
+      .inspector-panel {
+        position: fixed; inset: 0; z-index: 150; max-height: none; border-radius: 0; border: 0;
+        background: var(--bg-base); display: none;
+      }
+      .inspector-panel.is-mobile-open { display: flex; }
+      .inspector-close-mobile { display: inline-flex; }
+    }
+    @media (max-width: 760px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filter-grid { grid-template-columns: minmax(0, 1fr); }
+      .roster-table th.col-hide-sm, .roster-table td.col-hide-sm { display: none; }
+      .skin-row { grid-template-columns: minmax(0, 1fr); }
+      .skin-thumb-btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-badge" aria-hidden="true">HYU</div>
+        <div class="brand-copy">
+          <h1>Track Task GR VIP</h1>
+          <p>Theo dõi số lượng skin của từng character — đồng bộ dữ liệu trực tiếp với web Hyu Premium trên Vercel</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="sync-pill" role="status" aria-live="polite">
+          <span class="sync-dot is-loading" id="sync-dot" aria-hidden="true"></span>
+          <span id="sync-status">Đang kết nối dữ liệu catalogue...</span>
+        </div>
+        <button type="button" class="btn" id="refresh-btn">Đồng bộ ngay</button>
+        <a class="btn btn-primary" href="https://hyupremium.vercel.app/champions" target="_blank" rel="noopener noreferrer">Mở web Vercel ↗</a>
+      </div>
+    </header>
+
+    <section class="kpi-strip" aria-label="Tổng quan số liệu đồng bộ với web Vercel">
+      <div class="kpi-cell">
+        <span class="kpi-label">Character đang có trên web</span>
+        <div class="kpi-value-row">
+          <strong class="kpi-value kpi-value--brand" id="kpi-chars">—</strong>
+        </div>
+        <span class="kpi-sub" id="kpi-chars-sub">Đang tải danh sách character...</span>
+      </div>
+
+      <div class="kpi-cell">
+        <span class="kpi-label">Tổng số skin khớp web Vercel</span>
+        <div class="kpi-value-row">
+          <strong class="kpi-value" id="kpi-skins">—</strong>
+        </div>
+        <span class="kpi-sub" id="kpi-skins-sub">Chỉ tính artwork công khai (!hidden)</span>
+      </div>
+
+      <div class="kpi-cell">
+        <span class="kpi-label">Đạt chỉ tiêu mỗi character</span>
+        <div class="kpi-value-row">
+          <strong class="kpi-value kpi-value--gold" id="kpi-target-met">—</strong>
+          <div class="target-stepper" aria-label="Điều chỉnh chỉ tiêu số skin mỗi character">
+            <button type="button" id="target-dec" aria-label="Giảm chỉ tiêu 1 skin">-</button>
+            <input type="number" id="target-input" min="1" max="200" value="10" aria-label="Số skin chỉ tiêu">
+            <button type="button" id="target-inc" aria-label="Tăng chỉ tiêu 1 skin">+</button>
+          </div>
+        </div>
+        <span class="kpi-sub" id="kpi-target-sub">Còn — character chưa đạt mốc</span>
+      </div>
+
+      <div class="kpi-cell">
+        <span class="kpi-label">Tiến độ đánh dấu GR VIP</span>
+        <div class="kpi-value-row">
+          <strong class="kpi-value" id="kpi-tasks-done">—</strong>
+        </div>
+        <span class="kpi-sub" id="kpi-tasks-sub">Lưu tiến độ trên trình duyệt này</span>
+      </div>
+    </section>
+
+    <section class="filter-panel" aria-label="Bộ lọc và điều khiển bảng theo dõi">
+      <div class="filter-grid">
+        <div class="field">
+          <label for="search-input">Tìm character, tên skin, credit</label>
+          <input id="search-input" type="search" placeholder="Ví dụ: Airi, Nakroth, Hyu, Sứ Thanh Hoa..." autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="credit-select">Credit / Nhóm</label>
+          <select id="credit-select">
+            <option value="all">Tất cả credit</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="rank-select">Bậc skin</label>
+          <select id="rank-select">
+            <option value="all">Tất cả bậc skin</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="taxonomy-select">Dòng skin / Vũ trụ</label>
+          <select id="taxonomy-select">
+            <option value="all">Tất cả dòng &amp; vũ trụ</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="progress-select">Trạng thái theo dõi</label>
+          <select id="progress-select">
+            <option value="all">Tất cả character</option>
+            <option value="short">Chưa đủ chỉ tiêu</option>
+            <option value="met">Đã đạt chỉ tiêu</option>
+            <option value="zero">Chưa có skin (= 0)</option>
+            <option value="todo">Chưa tick GR VIP</option>
+            <option value="done">Đã tick xong GR VIP</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sort-select">Sắp xếp</label>
+          <select id="sort-select">
+            <option value="count-asc">Ít skin nhất → nhiều</option>
+            <option value="count-desc">Nhiều skin nhất → ít</option>
+            <option value="name-asc">Tên character A → Z</option>
+            <option value="updated-desc">Mới cập nhật gần nhất</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-secondary">
+        <div class="toggle-group">
+          <label class="check-chip">
+            <input type="checkbox" id="vn-only-toggle">
+            <span>Chỉ Skin Việt Nam</span>
+          </label>
+          <label class="check-chip">
+            <input type="checkbox" id="include-hidden-toggle">
+            <span>Bao gồm skin đang ẩn (nội bộ)</span>
+          </label>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="segmented" role="group" aria-label="Chế độ hiển thị">
+            <button type="button" id="view-table-btn" aria-pressed="true">Bảng chi tiết</button>
+            <button type="button" id="view-grid-btn" aria-pressed="false">Lưới thẻ</button>
+          </div>
+          <button type="button" class="btn btn-sm" id="copy-md-btn">Copy báo cáo</button>
+          <button type="button" class="btn btn-sm" id="export-csv-btn">Xuất CSV</button>
+          <button type="button" class="btn btn-sm" id="reset-filters-btn" hidden>Đặt lại lọc</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="status-banner" id="feedback-banner" hidden role="status" aria-live="polite">
+      <span id="feedback-text"></span>
+      <button type="button" class="btn btn-sm" id="feedback-retry" hidden>Thử tải lại</button>
+    </div>
+
+    <main class="workspace-grid">
+      <section class="roster-panel" aria-labelledby="roster-heading">
+        <div class="panel-head">
+          <h2 id="roster-heading">Danh sách Character &amp; Số Skin</h2>
+          <span class="panel-meta" id="roster-summary">Đang tải...</span>
+        </div>
+        <div id="roster-container">
+          <div class="state-box">
+            <strong>Đang tải dữ liệu catalogue từ GitHub...</strong>
+            <p>Số liệu sẽ khớp trực tiếp với danh sách công khai trên hyupremium.vercel.app.</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="inspector-panel" id="inspector-panel" aria-labelledby="inspector-heading">
+        <div class="panel-head">
+          <h2 id="inspector-heading">Chi tiết Character</h2>
+          <button type="button" class="btn btn-sm inspector-close-mobile" id="close-inspector-btn">Đóng</button>
+        </div>
+        <div class="inspector-scroll" id="inspector-body">
+          <div class="state-box">
+            <strong>Chọn một character ở danh sách</strong>
+            <p>Xem đầy đủ từng skin, bậc rank, credit, dòng skin và mở trực tiếp trên web Vercel.</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        Nguồn dữ liệu: <code>data/backend/catalogue.json</code> (chung nguồn với <strong>hyupremium.vercel.app</strong>) · Trang chạy độc lập trên GitHub Pages, không tạo build Vercel.
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="btn btn-sm" id="export-state-btn">Sao lưu tiến độ JSON</button>
+        <label class="btn btn-sm" for="import-state-input">Khôi phục JSON</label>
+        <input id="import-state-input" class="sr-only" type="file" accept="application/json">
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="preview-modal" hidden role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h4 id="preview-modal-title">Xem trước artwork</h4>
+        <button type="button" class="btn btn-sm" id="preview-modal-close">Đóng (Esc)</button>
+      </div>
+      <img class="modal-img" id="preview-modal-img" width="1600" height="900" src="" alt="">
+      <div class="skin-meta" id="preview-modal-meta"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const VERCEL_SITE_URL = 'https://hyupremium.vercel.app';
+      const RAW_CATALOGUE_URL = 'https://raw.githubusercontent.com/hyu276/HyuPremiumSplashArtGallery/main/data/backend/catalogue.json';
+      const LOCAL_CATALOGUE_URL = './data/backend/catalogue.json';
+      const STORAGE_KEY = 'hyu_tracktask_grvip_v1';
+      const DEFAULT_TARGET = 10;
+
+      const state = {
+        raw: null,
+        items: [],
+        allItemsIncludingHidden: [],
+        categories: [],
+        ranks: [],
+        credits: [],
+        rankBadges: {},
+        championThumbnails: {},
+        generatedAt: '',
+        loadedAt: '',
+        loading: false,
+        error: '',
+        filters: {
+          query: '',
+          credit: 'all',
+          rank: 'all',
+          taxonomy: 'all',
+          progress: 'all',
+          sort: 'count-asc',
+          vnOnly: false,
+          includeHidden: false
+        },
+        viewMode: 'table',
+        selectedCategory: '',
+        drawerFilter: { rank: 'all', credit: 'all', query: '' },
+        targetPerChar: DEFAULT_TARGET,
+        doneMap: {},
+        lastMobileTrigger: null,
+        lastModalTrigger: null
+      };
+
+      const el = {
+        syncDot: document.getElementById('sync-dot'),
+        syncStatus: document.getElementById('sync-status'),
+        refreshBtn: document.getElementById('refresh-btn'),
+        kpiChars: document.getElementById('kpi-chars'),
+        kpiCharsSub: document.getElementById('kpi-chars-sub'),
+        kpiSkins: document.getElementById('kpi-skins'),
+        kpiSkinsSub: document.getElementById('kpi-skins-sub'),
+        kpiTargetMet: document.getElementById('kpi-target-met'),
+        kpiTargetSub: document.getElementById('kpi-target-sub'),
+        kpiTasksDone: document.getElementById('kpi-tasks-done'),
+        kpiTasksSub: document.getElementById('kpi-tasks-sub'),
+        targetDec: document.getElementById('target-dec'),
+        targetInc: document.getElementById('target-inc'),
+        targetInput: document.getElementById('target-input'),
+        searchInput: document.getElementById('search-input'),
+        creditSelect: document.getElementById('credit-select'),
+        rankSelect: document.getElementById('rank-select'),
+        taxonomySelect: document.getElementById('taxonomy-select'),
+        progressSelect: document.getElementById('progress-select'),
+        sortSelect: document.getElementById('sort-select'),
+        vnOnlyToggle: document.getElementById('vn-only-toggle'),
+        includeHiddenToggle: document.getElementById('include-hidden-toggle'),
+        viewTableBtn: document.getElementById('view-table-btn'),
+        viewGridBtn: document.getElementById('view-grid-btn'),
+        copyMdBtn: document.getElementById('copy-md-btn'),
+        exportCsvBtn: document.getElementById('export-csv-btn'),
+        resetFiltersBtn: document.getElementById('reset-filters-btn'),
+        feedbackBanner: document.getElementById('feedback-banner'),
+        feedbackText: document.getElementById('feedback-text'),
+        feedbackRetry: document.getElementById('feedback-retry'),
+        rosterSummary: document.getElementById('roster-summary'),
+        rosterContainer: document.getElementById('roster-container'),
+        inspectorPanel: document.getElementById('inspector-panel'),
+        inspectorHeading: document.getElementById('inspector-heading'),
+        inspectorBody: document.getElementById('inspector-body'),
+        closeInspectorBtn: document.getElementById('close-inspector-btn'),
+        exportStateBtn: document.getElementById('export-state-btn'),
+        importStateInput: document.getElementById('import-state-input'),
+        previewModal: document.getElementById('preview-modal'),
+        previewModalTitle: document.getElementById('preview-modal-title'),
+        previewModalImg: document.getElementById('preview-modal-img'),
+        previewModalMeta: document.getElementById('preview-modal-meta'),
+        previewModalClose: document.getElementById('preview-modal-close')
+      };
+
+      function slug(value) {
+        return String(value ?? '')
+          .replace(/Đ/g, 'D')
+          .replace(/đ/g, 'd')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '') || 'item';
+      }
+
+      function normText(value) {
+        return String(value ?? '')
+          .replace(/Đ/g, 'D')
+          .replace(/đ/g, 'd')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function alphaCompare(a, b) {
+        return String(a).localeCompare(String(b), 'vi', { sensitivity: 'base', numeric: true });
+      }
+
+      function localizeCredit(value) {
+        const clean = String(value || '').trim();
+        if (!clean || clean.toLowerCase() === 'uncredited') return 'Chưa có credit';
+        return clean;
+      }
+
+      function normalizeTaxonomyValues(arrVal, singleVal) {
+        const set = new Set();
+        if (Array.isArray(arrVal)) {
+          arrVal.forEach((v) => { const c = String(v || '').trim(); if (c) set.add(c); });
+        }
+        if (singleVal !== undefined && singleVal !== null) {
+          const c = String(singleVal).trim();
+          if (c) set.add(c);
+        }
+        return [...set].sort(alphaCompare);
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function formatVnDate(iso) {
+        if (!iso) return '—';
+        const ms = Date.parse(iso);
+        if (!Number.isFinite(ms)) return '—';
+        return new Intl.DateTimeFormat('vi-VN', {
+          timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit',
+          year: 'numeric', hour: '2-digit', minute: '2-digit'
+        }).format(new Date(ms));
+      }
+
+      function itemPreview640(item) { return item?.variants?.['640']?.url || item?.thumbnail || item?.image || ''; }
+      function itemPreview1600(item) { return item?.variants?.['1600']?.url || item?.expanded?.url || item?.image || ''; }
+
+      function loadLocalPrefs() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (Number.isFinite(Number(parsed.targetPerChar))) {
+            state.targetPerChar = Math.max(1, Math.min(200, Math.round(Number(parsed.targetPerChar))));
+          }
+          if (parsed.doneMap && typeof parsed.doneMap === 'object' && !Array.isArray(parsed.doneMap)) state.doneMap = parsed.doneMap;
+          if (parsed.viewMode === 'grid' || parsed.viewMode === 'table') state.viewMode = parsed.viewMode;
+        } catch {}
+      }
+
+      function saveLocalPrefs() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ targetPerChar: state.targetPerChar, doneMap: state.doneMap, viewMode: state.viewMode }));
+        } catch {}
+      }
+
+      function showBanner(message, isError = false, allowRetry = false) {
+        el.feedbackText.textContent = message;
+        el.feedbackBanner.classList.toggle('is-error', isError);
+        el.feedbackRetry.hidden = !allowRetry;
+        el.feedbackBanner.hidden = !message;
+      }
+
+      function hideBanner() { el.feedbackBanner.hidden = true; el.feedbackRetry.hidden = true; }
+
+      function setSyncState(mode, text) {
+        el.syncDot.className = 'sync-dot' + (mode === 'loading' ? ' is-loading' : mode === 'error' ? ' is-error' : '');
+        el.syncStatus.textContent = text;
+      }
+
+      function normalizeCatalogue(source) {
+        if (!source || source.ready !== true || !Array.isArray(source.items)) {
+          throw new Error('Catalogue JSON chưa sẵn sàng hoặc sai cấu trúc.');
+        }
+        const rankBadges = source.rankBadges && typeof source.rankBadges === 'object' ? source.rankBadges : {};
+        const rankOrderMap = new Map();
+        const normalizedAll = source.items.map((row) => {
+          const category = String(row.category || 'Chưa phân loại').trim() || 'Chưa phân loại';
+          const rank = String(row.rank || 'Chưa xếp hạng').trim() || 'Chưa xếp hạng';
+          const rankOrder = Number(row.rankOrder) || 0;
+          if (!rankOrderMap.has(rank) || rankOrder > rankOrderMap.get(rank)) rankOrderMap.set(rank, rankOrder);
+          return {
+            id: String(row.id || ''),
+            name: String(row.name || 'Tác phẩm chưa đặt tên').trim(),
+            category, rank, rankOrder,
+            rankBadge: typeof rankBadges[rank] === 'string' ? rankBadges[rank] : '',
+            credit: localizeCredit(row.credit),
+            skinlines: normalizeTaxonomyValues(row.skinlines, row.skinline),
+            universes: normalizeTaxonomyValues(row.universes, row.universe),
+            hidden: Boolean(row.hidden),
+            isVietnameseSkin: Boolean(row.isVietnameseSkin),
+            updatedAt: row.updatedAt ? String(row.updatedAt) : '',
+            updatedMs: row.updatedAt && Number.isFinite(Date.parse(row.updatedAt)) ? Date.parse(row.updatedAt) : 0,
+            image: String(row.image || ''),
+            thumbnail: String(row.thumbnail || ''),
+            variants: row.variants && typeof row.variants === 'object' ? row.variants : {},
+            expanded: row.expanded && typeof row.expanded === 'object' ? row.expanded : null
+          };
+        });
+
+        const categorySet = new Set(Array.isArray(source.categories) ? source.categories.map((c) => String(c || '').trim()).filter(Boolean) : []);
+        normalizedAll.forEach((item) => categorySet.add(item.category));
+        const creditSet = new Set(Array.isArray(source.credits) ? source.credits.map((c) => localizeCredit(c)) : []);
+        normalizedAll.forEach((item) => creditSet.add(item.credit));
+        const rankSet = new Set(Array.isArray(source.ranks) ? source.ranks.map((r) => String(r || '').trim()).filter(Boolean) : []);
+        normalizedAll.forEach((item) => rankSet.add(item.rank));
+
+        state.raw = source;
+        state.allItemsIncludingHidden = normalizedAll;
+        state.items = normalizedAll.filter((item) => !item.hidden);
+        state.categories = [...categorySet].sort(alphaCompare);
+        state.credits = [...creditSet].sort(alphaCompare);
+        state.ranks = [...rankSet].sort((a, b) => (rankOrderMap.get(b) || 0) - (rankOrderMap.get(a) || 0) || alphaCompare(a, b));
+        state.rankBadges = rankBadges;
+        state.championThumbnails = source.championThumbnails && typeof source.championThumbnails === 'object' ? source.championThumbnails : {};
+        state.generatedAt = String(source.generatedAt || '');
+        state.loadedAt = new Date().toISOString();
+      }
+
+      function activePool() { return state.filters.includeHidden ? state.allItemsIncludingHidden : state.items; }
+
+      function populateFilterOptions() {
+        const pool = activePool();
+        const creditCounts = new Map();
+        const rankCounts = new Map();
+        const taxonomyCounts = new Map();
+
+        for (const item of pool) {
+          creditCounts.set(item.credit, (creditCounts.get(item.credit) || 0) + 1);
+          rankCounts.set(item.rank, (rankCounts.get(item.rank) || 0) + 1);
+          for (const sl of item.skinlines) taxonomyCounts.set('skinline:' + sl, (taxonomyCounts.get('skinline:' + sl) || 0) + 1);
+          for (const uni of item.universes) taxonomyCounts.set('universe:' + uni, (taxonomyCounts.get('universe:' + uni) || 0) + 1);
+        }
+
+        const prevCredit = state.filters.credit;
+        const sortedCredits = [...creditCounts.entries()].sort((a, b) => b[1] - a[1] || alphaCompare(a[0], b[0]));
+        el.creditSelect.innerHTML = '<option value="all">Tất cả credit (' + sortedCredits.length + ')</option>' +
+          sortedCredits.map(([name, cnt]) => '<option value="' + escapeHtml(name) + '">' + escapeHtml(name) + ' (' + cnt + ')</option>').join('');
+        el.creditSelect.value = sortedCredits.some(([n]) => n === prevCredit) ? prevCredit : 'all';
+        state.filters.credit = el.creditSelect.value;
+
+        const prevRank = state.filters.rank;
+        const rankOptions = state.ranks.filter((r) => (rankCounts.get(r) || 0) > 0);
+        el.rankSelect.innerHTML = '<option value="all">Tất cả bậc skin</option>' +
+          rankOptions.map((name) => '<option value="' + escapeHtml(name) + '">' + escapeHtml(name) + ' (' + (rankCounts.get(name) || 0) + ')</option>').join('');
+        el.rankSelect.value = rankOptions.includes(prevRank) ? prevRank : 'all';
+        state.filters.rank = el.rankSelect.value;
+
+        const prevTax = state.filters.taxonomy;
+        const sortedTax = [...taxonomyCounts.entries()].sort((a, b) => b[1] - a[1] || alphaCompare(a[0], b[0]));
+        el.taxonomySelect.innerHTML = '<option value="all">Tất cả dòng &amp; vũ trụ</option>' +
+          sortedTax.map(([key, cnt]) => {
+            const isSkinline = key.startsWith('skinline:');
+            const label = (isSkinline ? 'Dòng: ' : 'Vũ trụ: ') + key.slice(key.indexOf(':') + 1);
+            return '<option value="' + escapeHtml(key) + '">' + escapeHtml(label) + ' (' + cnt + ')</option>';
+          }).join('');
+        el.taxonomySelect.value = sortedTax.some(([k]) => k === prevTax) ? prevTax : 'all';
+        state.filters.taxonomy = el.taxonomySelect.value;
+      }
+
+      function championThumbnail(category, charItems) {
+        const choice = state.championThumbnails[category];
+        if (choice?.mode === 'artwork' && choice.artworkId) {
+          const matched = charItems.find((item) => item.id === choice.artworkId) || state.items.find((item) => item.category === category && item.id === choice.artworkId);
+          if (matched) return itemPreview640(matched);
+        }
+        if (choice?.mode === 'custom') {
+          const url = choice?.variant?.url || choice?.thumbnail || '';
+          if (url) return url;
+        }
+        const sorted = [...charItems].sort((a, b) => b.rankOrder - a.rankOrder || b.updatedMs - a.updatedMs || alphaCompare(a.name, b.name));
+        return sorted[0] ? itemPreview640(sorted[0]) : '';
+      }
+
+      function matchesItemFilters(item, queryNorm) {
+        const f = state.filters;
+        if (f.credit !== 'all' && item.credit !== f.credit) return false;
+        if (f.rank !== 'all' && item.rank !== f.rank) return false;
+        if (f.vnOnly && !item.isVietnameseSkin) return false;
+        if (f.taxonomy !== 'all') {
+          const sep = f.taxonomy.indexOf(':');
+          const kind = f.taxonomy.slice(0, sep);
+          const value = f.taxonomy.slice(sep + 1);
+          if (kind === 'skinline' && !item.skinlines.includes(value)) return false;
+          if (kind === 'universe' && !item.universes.includes(value)) return false;
+        }
+        if (queryNorm) {
+          const hay = [item.category, item.name, item.credit, item.rank, ...item.skinlines, ...item.universes].map(normText).join(' | ');
+          if (!hay.includes(queryNorm)) return false;
+        }
+        return true;
+      }
+
+      function hasActiveItemFilter() {
+        const f = state.filters;
+        return Boolean(f.query.trim() || f.credit !== 'all' || f.rank !== 'all' || f.taxonomy !== 'all' || f.vnOnly);
+      }
+
+      function hasAnyFilter() {
+        return hasActiveItemFilter() || state.filters.progress !== 'all' || state.filters.includeHidden;
+      }
+
+      function matchesProgressFilter(count, isDone) {
+        const p = state.filters.progress;
+        const target = state.targetPerChar;
+        if (p === 'short') return count < target;
+        if (p === 'met') return count >= target;
+        if (p === 'zero') return count === 0;
+        if (p === 'done') return isDone;
+        if (p === 'todo') return !isDone;
+        return true;
+      }
+
+      function buildCharacterRows() {
+        const pool = activePool();
+        const queryNorm = normText(state.filters.query);
+        const itemFilterOn = hasActiveItemFilter();
+        const strictItemFilters = state.filters.credit !== 'all' || state.filters.rank !== 'all' || state.filters.taxonomy !== 'all' || state.filters.vnOnly;
+
+        const allByChar = new Map();
+        const matchedByChar = new Map();
+        for (const cat of state.categories) {
+          allByChar.set(cat, []);
+          matchedByChar.set(cat, []);
+        }
+
+        for (const item of pool) {
+          if (!allByChar.has(item.category)) { allByChar.set(item.category, []); matchedByChar.set(item.category, []); }
+          allByChar.get(item.category).push(item);
+          if (matchesItemFilters(item, queryNorm)) matchedByChar.get(item.category).push(item);
+        }
+
+        const rows = [];
+        for (const [category, charAll] of allByChar.entries()) {
+          const matched = matchedByChar.get(category) || [];
+          const categoryNameMatches = queryNorm && normText(category).includes(queryNorm);
+          if (itemFilterOn) {
+            if (strictItemFilters && matched.length === 0) continue;
+            if (!strictItemFilters && queryNorm && !categoryNameMatches && matched.length === 0) continue;
+          }
+
+          const displayItems = strictItemFilters ? matched : (queryNorm && categoryNameMatches && matched.length === 0 ? charAll : (queryNorm ? matched : charAll));
+          const isDone = Boolean(state.doneMap[category]);
+          if (!matchesProgressFilter(displayItems.length, isDone)) continue;
+
+          const rankMap = new Map();
+          const creditMap = new Map();
+          let latestMs = 0;
+          for (const it of displayItems) {
+            rankMap.set(it.rank, (rankMap.get(it.rank) || 0) + 1);
+            creditMap.set(it.credit, (creditMap.get(it.credit) || 0) + 1);
+            if (it.updatedMs > latestMs) latestMs = it.updatedMs;
+          }
+
+          const topRanks = state.ranks.filter((r) => (rankMap.get(r) || 0) > 0).slice(0, 3).map((r) => ({ rank: r, count: rankMap.get(r) }));
+          const topCredits = [...creditMap.entries()].sort((a, b) => b[1] - a[1] || alphaCompare(a[0], b[0])).slice(0, 3);
+          const sortSkins = (arr) => [...arr].sort((a, b) => b.rankOrder - a.rankOrder || b.updatedMs - a.updatedMs || alphaCompare(a.name, b.name));
+
+          rows.push({
+            category, slug: slug(category), count: displayItems.length, totalPoolCount: charAll.length,
+            isDone, latestMs, thumb: championThumbnail(category, charAll),
+            topRanks, topCredits, items: sortSkins(displayItems), allItems: sortSkins(charAll)
+          });
+        }
+
+        const sortMode = state.filters.sort;
+        rows.sort((a, b) => {
+          if (sortMode === 'count-asc') return a.count - b.count || alphaCompare(a.category, b.category);
+          if (sortMode === 'count-desc') return b.count - a.count || alphaCompare(a.category, b.category);
+          if (sortMode === 'updated-desc') return b.latestMs - a.latestMs || b.count - a.count || alphaCompare(a.category, b.category);
+          return alphaCompare(a.category, b.category);
+        });
+        return rows;
+      }
+
+      function renderKpis() {
+        const publicByChar = new Map();
+        state.categories.forEach((c) => publicByChar.set(c, 0));
+        for (const item of state.items) publicByChar.set(item.category, (publicByChar.get(item.category) || 0) + 1);
+
+        const totalCategories = publicByChar.size;
+        const activeCategories = [...publicByChar.values()].filter((n) => n > 0).length;
+        const zeroCategories = totalCategories - activeCategories;
+        const hiddenTotal = state.allItemsIncludingHidden.length - state.items.length;
+
+        let metCount = 0;
+        let doneCount = 0;
+        for (const [cat, cnt] of publicByChar.entries()) {
+          if (cnt >= state.targetPerChar) metCount += 1;
+          if (state.doneMap[cat]) doneCount += 1;
+        }
+
+        el.kpiChars.textContent = activeCategories + ' / ' + totalCategories;
+        el.kpiCharsSub.textContent = zeroCategories > 0 ? zeroCategories + ' character hiện đang có 0 skin công khai' : 'Tất cả character đều đã có skin trên web';
+        el.kpiSkins.textContent = state.items.length.toLocaleString('vi-VN');
+        el.kpiSkinsSub.textContent = hiddenTotal > 0 ? 'Công khai trên Vercel (thêm ' + hiddenTotal + ' skin đang ẩn nội bộ)' : 'Khớp 100% danh sách công khai trên Vercel';
+        el.kpiTargetMet.textContent = metCount + ' / ' + totalCategories;
+        el.kpiTargetSub.textContent = 'Mục tiêu ' + state.targetPerChar + ' skin/tướng · còn ' + (totalCategories - metCount) + ' chưa đạt';
+        el.kpiTasksDone.textContent = doneCount + ' / ' + totalCategories;
+        const pct = totalCategories ? Math.round((doneCount / totalCategories) * 100) : 0;
+        el.kpiTasksSub.textContent = 'Hoàn thành ' + pct + '% danh sách kiểm tra GR VIP';
+        el.targetInput.value = String(state.targetPerChar);
+      }
+
+      function progressStatusMarkup(count) {
+        const target = state.targetPerChar;
+        const pct = Math.min(100, Math.round((count / target) * 100));
+        if (count === 0) return '<div class="progress-wrap"><div class="progress-bar" aria-hidden="true"><div class="progress-fill is-zero" style="width:0%"></div></div><span class="status-tag status-tag--zero">0/' + target + ' · Chưa có skin</span></div>';
+        if (count >= target) return '<div class="progress-wrap"><div class="progress-bar" aria-hidden="true"><div class="progress-fill is-met" style="width:100%"></div></div><span class="status-tag status-tag--met">Đạt ' + count + '/' + target + '</span></div>';
+        return '<div class="progress-wrap"><div class="progress-bar" aria-hidden="true"><div class="progress-fill" style="width:' + pct + '%"></div></div><span class="status-tag status-tag--short">Thiếu ' + (target - count) + ' (' + count + '/' + target + ')</span></div>';
+      }
+
+      function renderRoster(rows) {
+        el.resetFiltersBtn.hidden = !hasAnyFilter();
+        const totalFilteredSkins = rows.reduce((sum, r) => sum + r.count, 0);
+        el.rosterSummary.textContent = rows.length + ' character · ' + totalFilteredSkins.toLocaleString('vi-VN') + ' skin khớp bộ lọc';
+
+        if (state.loading && !state.raw) {
+          el.rosterContainer.innerHTML = '<div class="state-box"><strong>Đang đồng bộ dữ liệu...</strong><p>Đang đọc catalogue từ GitHub để tính số skin từng character.</p></div>';
+          return;
+        }
+        if (state.error && !state.raw) {
+          el.rosterContainer.innerHTML = '<div class="state-box"><strong>Không thể tải dữ liệu catalogue</strong><p>' + escapeHtml(state.error) + '</p></div>';
+          return;
+        }
+        if (!rows.length) {
+          el.rosterContainer.innerHTML = '<div class="state-box"><strong>Không tìm thấy character phù hợp</strong><p>Thử xóa bớt từ khóa tìm kiếm hoặc đặt lại bộ lọc để xem toàn bộ danh sách.</p><button type="button" class="btn btn-primary btn-sm" id="empty-reset-btn">Đặt lại bộ lọc</button></div>';
+          const btn = document.getElementById('empty-reset-btn');
+          if (btn) btn.addEventListener('click', resetFilters);
+          return;
+        }
+
+        if (!state.selectedCategory || !rows.some((r) => r.category === state.selectedCategory)) state.selectedCategory = rows[0].category;
+
+        if (state.viewMode === 'grid') {
+          el.rosterContainer.innerHTML = '<div class="char-grid">' + rows.map((row) => {
+            const isSel = row.category === state.selectedCategory;
+            const thumbHtml = row.thumb ? '<img width="640" height="360" src="' + escapeHtml(row.thumb) + '" alt="' + escapeHtml(row.category) + '" loading="lazy" decoding="async">' : '<div class="char-thumb-empty" style="height:100%">Chưa có ảnh</div>';
+            return '<article class="char-card' + (isSel ? ' is-selected' : '') + '">' +
+              '<div class="char-card-media">' + thumbHtml + '<span class="char-card-count">' + row.count + ' skin</span></div>' +
+              '<div class="char-card-body">' +
+                '<div class="char-card-top"><button type="button" class="char-select-btn" data-select-char="' + escapeHtml(row.category) + '">' + escapeHtml(row.category) + '</button>' +
+                '<input type="checkbox" class="task-checkbox" data-done-char="' + escapeHtml(row.category) + '" aria-label="Đánh dấu xong GR VIP cho ' + escapeHtml(row.category) + '"' + (row.isDone ? ' checked' : '') + '></div>' +
+                progressStatusMarkup(row.count) +
+                '<div class="pill-row">' + row.topRanks.map((r) => '<span class="mini-pill">' + escapeHtml(r.rank) + ': ' + r.count + '</span>').join('') + '</div>' +
+                '<div class="char-card-actions"><button type="button" class="btn btn-sm" data-select-char="' + escapeHtml(row.category) + '">Xem ' + row.count + ' skin</button>' +
+                '<a class="char-sub-link" href="' + VERCEL_SITE_URL + '/champions/' + escapeHtml(row.slug) + '" target="_blank" rel="noopener noreferrer">Vercel ↗</a></div>' +
+              '</div></article>';
+          }).join('') + '</div>';
+          return;
+        }
+
+        const tableRows = rows.map((row) => {
+          const isSel = row.category === state.selectedCategory;
+          const thumbHtml = row.thumb ? '<img class="char-thumb" width="640" height="360" src="' + escapeHtml(row.thumb) + '" alt="' + escapeHtml(row.category) + '" loading="lazy" decoding="async">' : '<div class="char-thumb char-thumb-empty" aria-hidden="true">0</div>';
+          const countFraction = row.count !== row.totalPoolCount ? '<span class="count-total">/ ' + row.totalPoolCount + '</span>' : '';
+          const rankPills = row.topRanks.length ? row.topRanks.map((r) => '<span class="mini-pill">' + escapeHtml(r.rank) + ' · ' + r.count + '</span>').join('') : '<span class="panel-meta">Chưa có</span>';
+          const creditPills = row.topCredits.length ? row.topCredits.map(([name, cnt]) => '<span class="mini-pill">' + escapeHtml(name) + ' (' + cnt + ')</span>').join('') : '<span class="panel-meta">—</span>';
+
+          return '<tr class="' + (isSel ? 'is-selected' : '') + '">' +
+            '<td><input type="checkbox" class="task-checkbox" data-done-char="' + escapeHtml(row.category) + '" aria-label="Đánh dấu xong GR VIP cho ' + escapeHtml(row.category) + '"' + (row.isDone ? ' checked' : '') + '></td>' +
+            '<td><div class="char-cell">' + thumbHtml + '<div class="char-name-group"><button type="button" class="char-select-btn" data-select-char="' + escapeHtml(row.category) + '">' + escapeHtml(row.category) + '</button>' +
+            '<a class="char-sub-link" href="' + VERCEL_SITE_URL + '/champions/' + escapeHtml(row.slug) + '" target="_blank" rel="noopener noreferrer">Mở trên Vercel ↗</a></div></div></td>' +
+            '<td class="count-cell"><span class="count-main">' + row.count + '</span>' + countFraction + '</td>' +
+            '<td>' + progressStatusMarkup(row.count) + '</td>' +
+            '<td class="col-hide-sm"><div class="pill-row">' + rankPills + '</div></td>' +
+            '<td class="col-hide-sm"><div class="pill-row">' + creditPills + '</div></td>' +
+            '<td class="col-hide-sm date-cell">' + (row.latestMs ? escapeHtml(formatVnDate(new Date(row.latestMs).toISOString())) : '—') + '</td>' +
+          '</tr>';
+        }).join('');
+
+        el.rosterContainer.innerHTML = '<div class="table-wrap"><table class="roster-table"><thead><tr>' +
+          '<th scope="col">VIP</th><th scope="col">Character</th><th scope="col">Số skin</th><th scope="col">Chỉ tiêu (' + state.targetPerChar + ')</th>' +
+          '<th scope="col" class="col-hide-sm">Phân bổ hạng</th><th scope="col" class="col-hide-sm">Credit đóng góp</th><th scope="col" class="col-hide-sm">Cập nhật gần nhất</th>' +
+          '</tr></thead><tbody>' + tableRows + '</tbody></table></div>';
+      }
+
+      function renderInspector(rows) {
+        const selected = rows.find((r) => r.category === state.selectedCategory) || null;
+        if (!selected) {
+          el.inspectorHeading.textContent = 'Chi tiết Character';
+          el.inspectorBody.innerHTML = '<div class="state-box"><strong>Chưa chọn character</strong><p>Chọn một character bên danh sách để xem toàn bộ skin và mở liên kết trên web Vercel.</p></div>';
+          return;
+        }
+
+        el.inspectorHeading.textContent = selected.category + ' · ' + selected.count + ' skin';
+        const charRanks = new Map();
+        const charCredits = new Map();
+        for (const item of selected.items) {
+          charRanks.set(item.rank, (charRanks.get(item.rank) || 0) + 1);
+          charCredits.set(item.credit, (charCredits.get(item.credit) || 0) + 1);
+        }
+        if (state.drawerFilter.rank !== 'all' && !charRanks.has(state.drawerFilter.rank)) state.drawerFilter.rank = 'all';
+        if (state.drawerFilter.credit !== 'all' && !charCredits.has(state.drawerFilter.credit)) state.drawerFilter.credit = 'all';
+
+        const drawerQuery = normText(state.drawerFilter.query);
+        const visibleSkins = selected.items.filter((item) => {
+          if (state.drawerFilter.rank !== 'all' && item.rank !== state.drawerFilter.rank) return false;
+          if (state.drawerFilter.credit !== 'all' && item.credit !== state.drawerFilter.credit) return false;
+          if (drawerQuery && !normText(item.name + ' ' + item.credit + ' ' + item.rank + ' ' + item.skinlines.join(' ')).includes(drawerQuery)) return false;
+          return true;
+        });
+
+        const coverHtml = selected.thumb ? '<img class="inspector-cover" width="640" height="360" src="' + escapeHtml(selected.thumb) + '" alt="' + escapeHtml(selected.category) + '">' : '';
+        const rankChips = ['<button type="button" class="chip-btn" data-drawer-rank="all" aria-pressed="' + (state.drawerFilter.rank === 'all') + '">Tất cả hạng (' + selected.items.length + ')</button>']
+          .concat(state.ranks.filter((r) => charRanks.has(r)).map((r) => '<button type="button" class="chip-btn" data-drawer-rank="' + escapeHtml(r) + '" aria-pressed="' + (state.drawerFilter.rank === r) + '">' + escapeHtml(r) + ' (' + charRanks.get(r) + ')</button>')).join('');
+        const creditChips = ['<button type="button" class="chip-btn" data-drawer-credit="all" aria-pressed="' + (state.drawerFilter.credit === 'all') + '">Tất cả credit</button>']
+          .concat([...charCredits.entries()].sort((a, b) => b[1] - a[1] || alphaCompare(a[0], b[0])).map(([c, cnt]) => '<button type="button" class="chip-btn" data-drawer-credit="' + escapeHtml(c) + '" aria-pressed="' + (state.drawerFilter.credit === c) + '">' + escapeHtml(c) + ' (' + cnt + ')</button>')).join('');
+
+        const skinsMarkup = visibleSkins.length ? visibleSkins.map((item) => {
+          const skinUrl = VERCEL_SITE_URL + '/character/' + slug(item.category) + '/' + slug(item.name || item.id);
+          const badgeImg = item.rankBadge ? '<img class="rank-badge-mini" width="16" height="16" src="' + escapeHtml(item.rankBadge) + '" alt="" aria-hidden="true">' : '';
+          const taxonomyText = [...item.skinlines, ...item.universes].join(', ');
+          return '<article class="skin-row">' +
+            '<button type="button" class="skin-thumb-btn" data-preview-id="' + escapeHtml(item.id) + '" aria-label="Phóng to ảnh ' + escapeHtml(item.name) + '"><img width="640" height="360" src="' + escapeHtml(itemPreview640(item)) + '" alt="' + escapeHtml(item.name) + '" loading="lazy" decoding="async"></button>' +
+            '<div class="skin-info"><div class="skin-title-line"><a class="skin-title" href="' + escapeHtml(skinUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.name) + ' ↗</a></div>' +
+            '<div class="skin-meta"><span class="mini-pill mini-pill--gold">' + badgeImg + escapeHtml(item.rank) + '</span><span class="mini-pill">' + escapeHtml(item.credit) + '</span>' +
+            (item.isVietnameseSkin ? '<span class="mini-pill mini-pill--vn">Skin VN</span>' : '') + (item.hidden ? '<span class="mini-pill mini-pill--hidden">Đang ẩn</span>' : '') + '</div>' +
+            '<div class="skin-meta">' + (taxonomyText ? '<span>' + escapeHtml(taxonomyText) + '</span><span>·</span>' : '') + '<span>' + escapeHtml(formatVnDate(item.updatedAt)) + '</span></div></div></article>';
+        }).join('') : '<div class="state-box"><strong>Không có skin khớp bộ lọc trong tướng này</strong><p>Thử chọn lại hạng hoặc credit khác.</p></div>';
+
+        const publicInCat = state.items.filter((i) => i.category === selected.category).length;
+        const hiddenInCat = state.allItemsIncludingHidden.filter((i) => i.category === selected.category).length - publicInCat;
+
+        el.inspectorBody.innerHTML =
+          '<div class="inspector-hero">' + coverHtml +
+            '<div class="inspector-title-row"><div><h3>' + escapeHtml(selected.category) + '</h3><span class="panel-meta">Slug web: /champions/' + escapeHtml(selected.slug) + '</span></div>' +
+            '<label class="check-chip"><input type="checkbox" data-done-char="' + escapeHtml(selected.category) + '"' + (selected.isDone ? ' checked' : '') + '><span>Xong GR VIP</span></label></div>' +
+            '<div class="inspector-actions"><a class="btn btn-primary btn-sm" href="' + VERCEL_SITE_URL + '/champions/' + escapeHtml(selected.slug) + '" target="_blank" rel="noopener noreferrer">Mở trang tướng Vercel ↗</a>' +
+            '<button type="button" class="btn btn-sm" id="copy-char-skins-btn">Copy ' + selected.items.length + ' skin</button></div></div>' +
+          '<div class="inspector-stats"><div class="stat-box"><span>Khớp lọc</span><strong>' + selected.count + '</strong></div><div class="stat-box"><span>Công khai</span><strong>' + publicInCat + '</strong></div><div class="stat-box"><span>Đang ẩn</span><strong>' + hiddenInCat + '</strong></div></div>' +
+          '<div class="field"><label for="drawer-search-input">Lọc nhanh skin của ' + escapeHtml(selected.category) + '</label><input id="drawer-search-input" type="search" value="' + escapeHtml(state.drawerFilter.query) + '" placeholder="Tìm tên skin, credit, dòng skin..."></div>' +
+          '<div><div class="panel-meta" style="margin-bottom:6px">Lọc theo hạng</div><div class="chip-filter-row">' + rankChips + '</div></div>' +
+          '<div><div class="panel-meta" style="margin-bottom:6px">Lọc theo credit</div><div class="chip-filter-row">' + creditChips + '</div></div>' +
+          '<div class="skin-list">' + skinsMarkup + '</div>';
+
+        const drawerInput = document.getElementById('drawer-search-input');
+        if (drawerInput) {
+          drawerInput.addEventListener('input', (event) => {
+            state.drawerFilter.query = event.target.value;
+            renderInspector(rows);
+            const refocused = document.getElementById('drawer-search-input');
+            if (refocused) { refocused.focus(); refocused.setSelectionRange(refocused.value.length, refocused.value.length); }
+          });
+        }
+        const copyBtn = document.getElementById('copy-char-skins-btn');
+        if (copyBtn) copyBtn.addEventListener('click', () => copyCharacterSkins(selected));
+      }
+
+      function renderAll() {
+        renderKpis();
+        const rows = buildCharacterRows();
+        renderRoster(rows);
+        renderInspector(rows);
+        el.viewTableBtn.setAttribute('aria-pressed', String(state.viewMode === 'table'));
+        el.viewGridBtn.setAttribute('aria-pressed', String(state.viewMode === 'grid'));
+      }
+
+      function resetFilters() {
+        state.filters = { query: '', credit: 'all', rank: 'all', taxonomy: 'all', progress: 'all', sort: state.filters.sort, vnOnly: false, includeHidden: false };
+        el.searchInput.value = '';
+        el.progressSelect.value = 'all';
+        el.vnOnlyToggle.checked = false;
+        el.includeHiddenToggle.checked = false;
+        populateFilterOptions();
+        renderAll();
+      }
+
+      async function copyText(text, successMsg) {
+        try { await navigator.clipboard.writeText(text); showBanner(successMsg, false, false); }
+        catch { showBanner('Trình duyệt không cho phép sao chép tự động; hãy thử xuất CSV.', true, false); }
+      }
+
+      function copyCharacterSkins(row) {
+        const lines = ['### ' + row.category + ' (' + row.items.length + ' skin)', 'Link web: ' + VERCEL_SITE_URL + '/champions/' + row.slug, ''];
+        row.items.forEach((item, idx) => lines.push((idx + 1) + '. ' + item.name + ' [' + item.rank + '] — Credit: ' + item.credit + (item.hidden ? ' (Ẩn)' : '')));
+        copyText(lines.join('\n'), 'Đã copy danh sách ' + row.items.length + ' skin của ' + row.category + '.');
+      }
+
+      function copyMarkdownReport() {
+        const rows = buildCharacterRows();
+        const lines = [
+          '# Báo cáo Track Task GR VIP (' + formatVnDate(state.generatedAt || new Date().toISOString()) + ')',
+          '- Tổng character hiển thị: ' + rows.length + ' | Chỉ tiêu: ' + state.targetPerChar + ' skin/character',
+          '', '| Character | Số skin | Chỉ tiêu | Trạng thái GR VIP | Credit chính |', '| --- | ---: | --- | --- | --- |'
+        ];
+        for (const r of rows) {
+          const credits = r.topCredits.map(([c, n]) => c + ' (' + n + ')').join(', ') || '—';
+          const status = r.count >= state.targetPerChar ? 'Đạt (' + r.count + '/' + state.targetPerChar + ')' : 'Thiếu ' + (state.targetPerChar - r.count);
+          lines.push('| ' + r.category + ' | ' + r.count + ' | ' + status + ' | ' + (r.isDone ? 'Đã tick' : 'Chưa tick') + ' | ' + credits + ' |');
+        }
+        copyText(lines.join('\n'), 'Đã copy báo cáo Markdown (' + rows.length + ' character) vào clipboard.');
+      }
+
+      function exportCsv() {
+        const rows = buildCharacterRows();
+        const csvEscape = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+        const lines = ['Character,SoSkin,TongPool,ChiTieu,ConThieu,TrangThaiGRVIP,PhanBoHang,CreditDongGop,CapNhatGanNhat,LinkVercel'];
+        for (const r of rows) {
+          const short = Math.max(0, state.targetPerChar - r.count);
+          const ranks = r.topRanks.map((x) => x.rank + ':' + x.count).join(' | ');
+          const credits = r.topCredits.map(([c, n]) => c + ':' + n).join(' | ');
+          const updated = r.latestMs ? formatVnDate(new Date(r.latestMs).toISOString()) : '';
+          lines.push([csvEscape(r.category), r.count, r.totalPoolCount, state.targetPerChar, short, csvEscape(r.isDone ? 'Done' : 'Pending'), csvEscape(ranks), csvEscape(credits), csvEscape(updated), csvEscape(VERCEL_SITE_URL + '/champions/' + r.slug)].join(','));
+        }
+        const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'tracktaskgrvip-characters.csv';
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+        showBanner('Đã xuất file tracktaskgrvip-characters.csv (' + rows.length + ' dòng).', false, false);
+      }
+
+      function openMobileInspector(trigger) {
+        if (window.innerWidth <= 1200) {
+          state.lastMobileTrigger = trigger || document.activeElement;
+          el.inspectorPanel.classList.add('is-mobile-open');
+          el.closeInspectorBtn.focus();
+        }
+      }
+
+      function closeMobileInspector() {
+        el.inspectorPanel.classList.remove('is-mobile-open');
+        if (state.lastMobileTrigger && typeof state.lastMobileTrigger.focus === 'function') state.lastMobileTrigger.focus();
+        state.lastMobileTrigger = null;
+      }
+
+      function openPreviewModal(itemId, trigger) {
+        const item = state.allItemsIncludingHidden.find((i) => i.id === itemId);
+        if (!item) return;
+        state.lastModalTrigger = trigger || document.activeElement;
+        el.previewModalTitle.textContent = item.category + ' — ' + item.name;
+        el.previewModalImg.src = itemPreview1600(item);
+        el.previewModalImg.alt = item.category + ' - ' + item.name;
+        el.previewModalMeta.textContent = 'Hạng: ' + item.rank + ' · Credit: ' + item.credit + ' · Cập nhật: ' + formatVnDate(item.updatedAt);
+        el.previewModal.hidden = false;
+        el.previewModalClose.focus();
+      }
+
+      function closePreviewModal() {
+        el.previewModal.hidden = true;
+        el.previewModalImg.src = '';
+        if (state.lastModalTrigger && typeof state.lastModalTrigger.focus === 'function') state.lastModalTrigger.focus();
+        state.lastModalTrigger = null;
+      }
+
+      async function fetchCatalogue() {
+        state.loading = true;
+        state.error = '';
+        el.refreshBtn.disabled = true;
+        setSyncState('loading', 'Đang đồng bộ dữ liệu catalogue...');
+        hideBanner();
+
+        const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        const urls = isLocal ? [LOCAL_CATALOGUE_URL, RAW_CATALOGUE_URL] : [RAW_CATALOGUE_URL, LOCAL_CATALOGUE_URL];
+
+        let lastErr = null;
+        for (const url of urls) {
+          try {
+            const response = await fetch(url, { cache: 'no-store' });
+            if (!response.ok) throw new Error('HTTP ' + response.status + ' khi tải ' + url);
+            const json = await response.json();
+            normalizeCatalogue(json);
+            populateFilterOptions();
+            state.loading = false;
+            el.refreshBtn.disabled = false;
+            setSyncState('ok', 'Đồng bộ Vercel · Rev ' + formatVnDate(state.generatedAt));
+            renderAll();
+            return;
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+
+        state.loading = false;
+        state.error = lastErr?.message || 'Không thể kết nối tới GitHub raw catalogue.';
+        el.refreshBtn.disabled = false;
+        setSyncState('error', 'Lỗi đồng bộ catalogue');
+        showBanner('Không thể tải dữ liệu mới: ' + state.error, true, true);
+        renderAll();
+      }
+
+      function bindEvents() {
+        el.refreshBtn.addEventListener('click', fetchCatalogue);
+        el.feedbackRetry.addEventListener('click', fetchCatalogue);
+        el.targetDec.addEventListener('click', () => { state.targetPerChar = Math.max(1, state.targetPerChar - 1); saveLocalPrefs(); renderAll(); });
+        el.targetInc.addEventListener('click', () => { state.targetPerChar = Math.min(200, state.targetPerChar + 1); saveLocalPrefs(); renderAll(); });
+        el.targetInput.addEventListener('change', (e) => {
+          const val = Number(e.target.value);
+          state.targetPerChar = Number.isFinite(val) ? Math.max(1, Math.min(200, Math.round(val))) : DEFAULT_TARGET;
+          saveLocalPrefs();
+          renderAll();
+        });
+        el.searchInput.addEventListener('input', (e) => { state.filters.query = e.target.value; renderAll(); });
+        el.creditSelect.addEventListener('change', (e) => { state.filters.credit = e.target.value; renderAll(); });
+        el.rankSelect.addEventListener('change', (e) => { state.filters.rank = e.target.value; renderAll(); });
+        el.taxonomySelect.addEventListener('change', (e) => { state.filters.taxonomy = e.target.value; renderAll(); });
+        el.progressSelect.addEventListener('change', (e) => { state.filters.progress = e.target.value; renderAll(); });
+        el.sortSelect.addEventListener('change', (e) => { state.filters.sort = e.target.value; renderAll(); });
+        el.vnOnlyToggle.addEventListener('change', (e) => { state.filters.vnOnly = e.target.checked; renderAll(); });
+        el.includeHiddenToggle.addEventListener('change', (e) => { state.filters.includeHidden = e.target.checked; populateFilterOptions(); renderAll(); });
+        el.viewTableBtn.addEventListener('click', () => { state.viewMode = 'table'; saveLocalPrefs(); renderAll(); });
+        el.viewGridBtn.addEventListener('click', () => { state.viewMode = 'grid'; saveLocalPrefs(); renderAll(); });
+        el.resetFiltersBtn.addEventListener('click', resetFilters);
+        el.copyMdBtn.addEventListener('click', copyMarkdownReport);
+        el.exportCsvBtn.addEventListener('click', exportCsv);
+        el.closeInspectorBtn.addEventListener('click', closeMobileInspector);
+
+        el.rosterContainer.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-select-char]');
+          if (!btn) return;
+          state.selectedCategory = btn.getAttribute('data-select-char') || '';
+          state.drawerFilter = { rank: 'all', credit: 'all', query: '' };
+          renderAll();
+          openMobileInspector(btn);
+        });
+
+        document.addEventListener('change', (e) => {
+          const cb = e.target.closest('input[data-done-char]');
+          if (!cb) return;
+          const cat = cb.getAttribute('data-done-char');
+          if (!cat) return;
+          if (cb.checked) state.doneMap[cat] = true;
+          else delete state.doneMap[cat];
+          saveLocalPrefs();
+          renderAll();
+        });
+
+        el.inspectorBody.addEventListener('click', (e) => {
+          const rankBtn = e.target.closest('[data-drawer-rank]');
+          if (rankBtn) { state.drawerFilter.rank = rankBtn.getAttribute('data-drawer-rank') || 'all'; renderInspector(buildCharacterRows()); return; }
+          const creditBtn = e.target.closest('[data-drawer-credit]');
+          if (creditBtn) { state.drawerFilter.credit = creditBtn.getAttribute('data-drawer-credit') || 'all'; renderInspector(buildCharacterRows()); return; }
+          const previewBtn = e.target.closest('[data-preview-id]');
+          if (previewBtn) openPreviewModal(previewBtn.getAttribute('data-preview-id'), previewBtn);
+        });
+
+        el.exportStateBtn.addEventListener('click', () => {
+          const payload = JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), targetPerChar: state.targetPerChar, doneMap: state.doneMap }, null, 2);
+          const blob = new Blob([payload], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = 'tracktaskgrvip-backup.json';
+          document.body.appendChild(a); a.click(); a.remove();
+          URL.revokeObjectURL(url);
+          showBanner('Đã xuất sao lưu JSON tiến độ GR VIP.', false, false);
+        });
+
+        el.importStateInput.addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          try {
+            const parsed = JSON.parse(await file.text());
+            if (!parsed || typeof parsed !== 'object' || typeof parsed.doneMap !== 'object' || Array.isArray(parsed.doneMap)) {
+              throw new Error('File JSON sao lưu không đúng định dạng.');
+            }
+            state.doneMap = parsed.doneMap;
+            if (Number.isFinite(Number(parsed.targetPerChar))) {
+              state.targetPerChar = Math.max(1, Math.min(200, Math.round(Number(parsed.targetPerChar))));
+            }
+            saveLocalPrefs();
+            renderAll();
+            showBanner('Đã khôi phục tiến độ GR VIP thành công.', false, false);
+          } catch (err) {
+            showBanner('Khôi phục thất bại: ' + (err?.message || 'File không hợp lệ.'), true, false);
+          } finally {
+            e.target.value = '';
+          }
+        });
+
+        el.previewModalClose.addEventListener('click', closePreviewModal);
+        el.previewModal.addEventListener('click', (e) => { if (e.target === el.previewModal) closePreviewModal(); });
+        document.addEventListener('keydown', (e) => {
+          if (e.key !== 'Escape') return;
+          if (!el.previewModal.hidden) { closePreviewModal(); return; }
+          if (el.inspectorPanel.classList.contains('is-mobile-open')) closeMobileInspector();
+        });
+      }
+
+      loadLocalPrefs();
+      bindEvents();
+      fetchCatalogue();
+    })();
+  </script>
+</body>
+</html>

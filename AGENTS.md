@@ -63,3 +63,10 @@ If the agent cannot determine whether an action will trigger Vercel, it must ass
 - The browser card creator may READ the public artwork catalogue and Cloudflare R2 derivative URLs; it MUST NOT retrieve archival originals from Google Drive or depend on Supabase. Custom image uploads are local to the browser and must not be published without the user's explicit authenticated admin action.
 - Official badge assets must be managed by the existing GitHub Pages admin/control plane, using the existing authenticated publication boundary. Do not introduce unauthenticated uploads or per-edit Vercel deployments.
 - Prepare changes on a feature branch, test desktop/mobile editing and PNG export, and merge as one coherent release only after verifying that the Vercel skip guard excludes Pages-only commits.
+
+## Track Task GR VIP: GitHub Pages only
+
+- The standalone character skin tracker lives at repository-root `tracktaskgrvip.html` and its canonical live URL is `https://hyu276.github.io/HyuPremiumSplashArtGallery/tracktaskgrvip.html`.
+- This site MUST be published exclusively through GitHub Pages. NEVER add a Next.js route, copy it into Next.js `public/`, import it into the Vercel bundle, create a Vercel deployment/project for it, or merge/redirect its URL onto Vercel.
+- Changes exclusive to `tracktaskgrvip.html` and its governance Markdown files (`AGENTS.md`, `Repository Rules/README.md`, `Repository Rules/10-TRACKTASKGRVIP-GITHUB-PAGES.md`) MUST NOT produce a Vercel production build (`scripts/vercel-ignore.sh`).
+- Also read `Repository Rules/10-TRACKTASKGRVIP-GITHUB-PAGES.md` before modifying `tracktaskgrvip.html`.
