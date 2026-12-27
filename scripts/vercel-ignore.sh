@@ -11,6 +11,11 @@ if [ "$changes" = 'assets/js/admin-github.bundle.js' ]; then
   exit 0
 fi
 
+# Standalone GitHub Pages tracker lives on GitHub Pages, not on Vercel.
+if [ "$changes" = 'tracktaskgrvip.html' ]; then
+  exit 0
+fi
+
 # Preserve the existing GitHub Pages-only Khung Skin skip rule.
 printf '%s\n' "$changes" | grep -qx 'khungskin.html' || exit 1
 if printf '%s\n' "$changes" | grep -Eqv '^(khungskin[.]html|AGENTS[.]md|vercel[.]json)$'; then
