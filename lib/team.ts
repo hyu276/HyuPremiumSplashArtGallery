@@ -21,6 +21,10 @@ export type TeamMember = {
   facebook_hidden: boolean;
   tiktok_url: string;
   tiktok_hidden: boolean;
+  youtube_url: string;
+  youtube_hidden: boolean;
+  soundcloud_url: string;
+  soundcloud_hidden: boolean;
   instagram_url: string;
   instagram_hidden: boolean;
   x_url: string;
@@ -35,11 +39,67 @@ export type TeamMember = {
   deviantart_hidden: boolean;
 };
 
+type TeamSocialFields = Pick<
+  TeamMember,
+  | 'facebook_url'
+  | 'facebook_hidden'
+  | 'tiktok_url'
+  | 'tiktok_hidden'
+  | 'youtube_url'
+  | 'youtube_hidden'
+  | 'soundcloud_url'
+  | 'soundcloud_hidden'
+  | 'instagram_url'
+  | 'instagram_hidden'
+  | 'x_url'
+  | 'x_hidden'
+  | 'linkedin_url'
+  | 'linkedin_hidden'
+  | 'pinterest_url'
+  | 'pinterest_hidden'
+  | 'artstation_url'
+  | 'artstation_hidden'
+  | 'deviantart_url'
+  | 'deviantart_hidden'
+>;
+
 type CreditStat = { name: string; count: number };
 
 const CORE_MAX_SORT_ORDER = 9;
 const PINNED_SIXTH_KEY = 'hika';
 const PINNED_SEVENTH_KEY = 'sol';
+
+const CREDIT_SOCIAL_DEFAULTS: Record<string, Partial<TeamSocialFields>> = {
+  hika: {
+    tiktok_url: 'https://www.tiktok.com/@hikalamskinlienquan',
+    youtube_url: 'https://youtube.com/@hikaaovhkentertainment?si=ri5VjiKzKEhwDbFn',
+    soundcloud_url: 'https://on.soundcloud.com/ZY6gLeBOHz4zs9xieZ'
+  },
+  nhie: {
+    tiktok_url: 'https://www.tiktok.com/@uaaaihoii'
+  },
+  sol: {
+    tiktok_url: 'https://www.tiktok.com/@soltheoneandonly'
+  },
+  magnus: {
+    tiktok_url: 'https://www.tiktok.com/@sungam_vv'
+  },
+  tuni: {
+    tiktok_url: 'https://www.tiktok.com/@baach40'
+  },
+  vin: {
+    tiktok_url: 'https://www.tiktok.com/@vinaov'
+  },
+  laicute: {
+    tiktok_url: 'https://www.tiktok.com/@laiaov'
+  },
+  tom: {
+    tiktok_url: 'https://www.tiktok.com/@tomnemn0'
+  },
+  hiemaru: {
+    tiktok_url: 'https://www.tiktok.com/@yueaov_ai'
+  }
+};
 
 function normCreditKey(value: string): string {
   return String(value || '').trim().toLocaleLowerCase('vi');
@@ -86,6 +146,41 @@ function buildCreditStats(): Map<string, CreditStat> {
   return stats;
 }
 
+function resolveSocialUrl(
+  row: Record<string, unknown> | undefined,
+  defaults: Partial<TeamSocialFields>,
+  key: keyof TeamSocialFields
+): string {
+  const explicit = String(row?.[key] || '').trim();
+  return explicit || String(defaults[key] || '');
+}
+
+function buildSocialFields(name: string, row?: Record<string, unknown>): TeamSocialFields {
+  const defaults = CREDIT_SOCIAL_DEFAULTS[normCreditKey(name)] || {};
+  return {
+    facebook_url: resolveSocialUrl(row, defaults, 'facebook_url'),
+    facebook_hidden: Boolean(row?.facebook_hidden),
+    tiktok_url: resolveSocialUrl(row, defaults, 'tiktok_url'),
+    tiktok_hidden: Boolean(row?.tiktok_hidden),
+    youtube_url: resolveSocialUrl(row, defaults, 'youtube_url'),
+    youtube_hidden: Boolean(row?.youtube_hidden),
+    soundcloud_url: resolveSocialUrl(row, defaults, 'soundcloud_url'),
+    soundcloud_hidden: Boolean(row?.soundcloud_hidden),
+    instagram_url: resolveSocialUrl(row, defaults, 'instagram_url'),
+    instagram_hidden: Boolean(row?.instagram_hidden),
+    x_url: resolveSocialUrl(row, defaults, 'x_url'),
+    x_hidden: Boolean(row?.x_hidden),
+    linkedin_url: resolveSocialUrl(row, defaults, 'linkedin_url'),
+    linkedin_hidden: Boolean(row?.linkedin_hidden),
+    pinterest_url: resolveSocialUrl(row, defaults, 'pinterest_url'),
+    pinterest_hidden: Boolean(row?.pinterest_hidden),
+    artstation_url: resolveSocialUrl(row, defaults, 'artstation_url'),
+    artstation_hidden: Boolean(row?.artstation_hidden),
+    deviantart_url: resolveSocialUrl(row, defaults, 'deviantart_url'),
+    deviantart_hidden: Boolean(row?.deviantart_hidden)
+  };
+}
+
 function mapTeamRow(row: Record<string, unknown>, stats: Map<string, CreditStat>): TeamMember {
   const variants: Record<string, TeamMediaVariant> = {};
   const rawVariants = (row.variants || {}) as Record<string, unknown>;
@@ -106,22 +201,7 @@ function mapTeamRow(row: Record<string, unknown>, stats: Map<string, CreditStat>
     media: original ? { original } : undefined,
     sort_order: Number(row.sort_order) || 0,
     artworkCount,
-    facebook_url: String(row.facebook_url || ''),
-    facebook_hidden: Boolean(row.facebook_hidden),
-    tiktok_url: String(row.tiktok_url || ''),
-    tiktok_hidden: Boolean(row.tiktok_hidden),
-    instagram_url: String(row.instagram_url || ''),
-    instagram_hidden: Boolean(row.instagram_hidden),
-    x_url: String(row.x_url || ''),
-    x_hidden: Boolean(row.x_hidden),
-    linkedin_url: String(row.linkedin_url || ''),
-    linkedin_hidden: Boolean(row.linkedin_hidden),
-    pinterest_url: String(row.pinterest_url || ''),
-    pinterest_hidden: Boolean(row.pinterest_hidden),
-    artstation_url: String(row.artstation_url || ''),
-    artstation_hidden: Boolean(row.artstation_hidden),
-    deviantart_url: String(row.deviantart_url || ''),
-    deviantart_hidden: Boolean(row.deviantart_hidden)
+    ...buildSocialFields(name, row)
   };
 }
 
@@ -134,22 +214,7 @@ function createPlaceholderMember(name: string, artworkCount: number, index: numb
     media: undefined,
     sort_order: 100 + index,
     artworkCount,
-    facebook_url: '',
-    facebook_hidden: false,
-    tiktok_url: '',
-    tiktok_hidden: false,
-    instagram_url: '',
-    instagram_hidden: false,
-    x_url: '',
-    x_hidden: false,
-    linkedin_url: '',
-    linkedin_hidden: false,
-    pinterest_url: '',
-    pinterest_hidden: false,
-    artstation_url: '',
-    artstation_hidden: false,
-    deviantart_url: '',
-    deviantart_hidden: false
+    ...buildSocialFields(name)
   };
 }
 
