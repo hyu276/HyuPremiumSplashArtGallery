@@ -31,6 +31,8 @@
       --warn-dim: rgba(245, 196, 81, 0.08);
       --warn-border: rgba(245, 196, 81, 0.24);
       --danger: #f87171;
+      --danger-dim: rgba(248, 113, 113, 0.14);
+      --danger-border: rgba(248, 113, 113, 0.42);
       --font-sans: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
       --font-mono: "JetBrains Mono", Consolas, monospace;
     }
@@ -450,21 +452,32 @@
 
     .row-count.is-zero .row-current { color: var(--danger); }
     .row-count.is-achieved .row-current { color: var(--ok); }
+    .row-count.is-over .row-current { color: var(--danger); }
 
-    .row-badge-done {
+    .row-badge-done,
+    .row-badge-over {
       display: inline-flex;
       align-items: center;
       margin-left: 6px;
       padding: 2px 6px;
       border-radius: 4px;
-      background: var(--ok-dim);
-      border: 1px solid var(--ok-border);
-      color: var(--ok);
       font-family: var(--font-sans);
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.02em;
       vertical-align: middle;
+    }
+
+    .row-badge-done {
+      background: var(--ok-dim);
+      border: 1px solid var(--ok-border);
+      color: var(--ok);
+    }
+
+    .row-badge-over {
+      background: var(--danger-dim);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
     }
 
     .row-bar {
@@ -484,7 +497,8 @@
     }
 
     .row-bar-fill.is-achieved { background: var(--ok); }
-    .row-bar-fill.is-zero { background: var(--danger); }
+    .row-bar-fill.is-zero,
+    .row-bar-fill.is-over { background: var(--danger); }
 
     .row-ext {
       display: grid;
@@ -991,6 +1005,8 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .drawer-sub.is-over { color: var(--danger); }
+
     .drawer-body {
       flex: 1;
       overflow-y: auto;
@@ -1096,7 +1112,8 @@
       .row-name-btn { font-size: 14px; }
       .row-progress { min-width: 80px; }
       .row-bar { width: 72px; }
-      .row-badge-done { display: none; }
+      .row-badge-done,
+      .row-badge-over { display: none; }
       .row-ext { width: 28px; height: 28px; }
       .view-tab { padding: 10px 12px; font-size: 13px; }
     }
@@ -1182,7 +1199,7 @@
     </div>
   </div>
 
-  <script src="./assets/js/task-tracker-core.js?v=20261227-3" defer></script>
+  <script src="./assets/js/task-tracker-core.js?v=20261227-4" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       'use strict';
@@ -1284,10 +1301,11 @@
 
         const activeCount = state.characters.filter((c) => c.count > 0).length;
         const achievedCount = state.characters.filter((c) => T.computeChampionProgress(c.name, c.count, state.config).achieved).length;
+        const overCount = state.characters.filter((c) => T.computeChampionProgress(c.name, c.count, state.config).overflow > 0).length;
         const rev = T.formatTime(state.generatedAt);
         el.summary.textContent =
           `${activeCount}/${state.characters.length} nhân vật · ${state.totalSkins.toLocaleString('vi-VN')} artwork` +
-          ` · ${achievedCount} đạt mốc${rev ? ` · Cập nhật ${rev}` : ''}`;
+          ` · ${achievedCount} đạt mốc${overCount ? ` · ${overCount} vượt mốc` : ''}${rev ? ` · Cập nhật ${rev}` : ''}`;
         el.tabRosterCount.textContent = String(state.characters.length);
 
         if (!rows.length) {
@@ -1309,15 +1327,19 @@
             const thumbHtml = c.thumb
               ? `<img class="row-thumb" width="640" height="360" src="${T.esc(c.thumb)}" alt="${T.esc(c.name)}" loading="lazy" decoding="async">`
               : '<div class="row-thumb row-thumb-empty" aria-hidden="true">0</div>';
-            const stateClass = c.count === 0 ? ' is-zero' : p.achieved ? ' is-achieved' : '';
-            const doneBadge = p.achieved ? '<span class="row-badge-done">Đạt mốc</span>' : '';
+            const stateClass = c.count === 0 ? ' is-zero' : p.overflow > 0 ? ' is-over' : p.achieved ? ' is-achieved' : '';
+            const statusBadge = p.overflow > 0
+              ? `<span class="row-badge-over">Vượt mốc +${p.overflow}</span>`
+              : p.achieved
+                ? '<span class="row-badge-done">Đạt mốc</span>'
+                : '';
             return `<li class="roster-item">
               <span class="row-index">${String(idx + 1).padStart(2, '0')}</span>
               ${thumbHtml}
               <button type="button" class="row-name-btn" data-char="${T.esc(c.name)}">${T.esc(c.name)}</button>
               <div class="row-progress">
                 <span class="row-count${stateClass}" aria-label="${c.count} trên ${p.target} artwork">
-                  <strong class="row-current">${c.count}</strong><span class="row-sep">/</span><span class="row-target">${p.target}</span>${doneBadge}
+                  <strong class="row-current">${c.count}</strong><span class="row-sep">/</span><span class="row-target">${p.target}</span>${statusBadge}
                 </span>
                 <span class="row-bar" aria-hidden="true"><i class="row-bar-fill${stateClass}" style="width:${p.percent}%"></i></span>
               </div>
@@ -1400,7 +1422,8 @@
         state.lastTrigger = trigger || document.activeElement;
         const p = T.computeChampionProgress(ch.name, ch.count, state.config);
         el.drawerTitle.textContent = ch.name;
-        el.drawerSub.textContent = `${ch.count} / ${p.target} artwork (${p.rawPercent}%)${p.achieved ? ' · Đạt mốc' : ''} trên web Vercel`;
+        el.drawerSub.textContent = `${ch.count} / ${p.target} artwork (${p.rawPercent}%)${p.overflow > 0 ? ` · Vượt mốc (+${p.overflow})` : p.achieved ? ' · Đạt mốc' : ''} trên web Vercel`;
+        el.drawerSub.classList.toggle('is-over', p.overflow > 0);
 
         const joined = findMinigamesForCharacter(ch.name);
         const kpiHtml = joined

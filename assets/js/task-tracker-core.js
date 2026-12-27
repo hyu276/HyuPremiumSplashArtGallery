@@ -8,6 +8,9 @@
   const CONFIG_BRANCH = 'content/task-tracker';
   const CONFIG_FILE_PATH = 'data/task-tracker.json';
   const CONFIG_RAW_URL = `https://raw.githubusercontent.com/${REPO}/${CONFIG_BRANCH}/${CONFIG_FILE_PATH}`;
+  const CONFIG_API_URL = `https://api.github.com/repos/${REPO}/contents/${CONFIG_FILE_PATH}?ref=${encodeURIComponent(CONFIG_BRANCH)}`;
+  const PUBLISHED_CACHE_KEY = 'hyu_tasktrack_published_v1';
+  const PUBLISHED_CACHE_TTL_MS = 10 * 60 * 1000;
   const DEFAULT_TARGET = 100;
   const VALID_STATUSES = new Set(['active', 'completed', 'upcoming', 'archived']);
   const STATUS_PRIORITY = { active: 0, upcoming: 1, completed: 2, archived: 3 };
@@ -564,9 +567,11 @@
 
     const pctValue = resolved.isMultiChampion ? resolved.percent : resolved.rawPercent;
     const caption = resolved.isMultiChampion
-      ? resolved.achieved
+      ? resolved.completedChampions === resolved.totalChampions && resolved.totalChampions > 0
         ? `Tất cả ${resolved.totalChampions} tướng đều đã đạt tối thiểu ${resolved.perTarget} skin`
-        : `Cộng dồn ${resolved.current}/${resolved.target} skin · Còn thiếu ${resolved.remaining} skin (mỗi tướng đủ ${resolved.perTarget} skin)`
+        : resolved.achieved
+          ? `Đã đánh dấu hoàn thành · Hiện đạt ${resolved.completedChampions}/${resolved.totalChampions} tướng (${resolved.current}/${resolved.target} skin)`
+          : `Cộng dồn ${resolved.current}/${resolved.target} skin · Còn thiếu ${resolved.remaining} skin (mỗi tướng đủ ${resolved.perTarget} skin)`
       : resolved.achieved
         ? `Đã hoàn thành mục tiêu${resolved.overflow > 0 ? ` (+${resolved.overflow} vượt mốc)` : ''}`
         : `Còn ${resolved.remaining} skin nữa để mở phần thưởng`;
@@ -634,15 +639,96 @@
     return buildCatalogueModel(raw);
   }
 
-  async function fetchTaskTrackerConfig(options) {
+  function decodeBase64Utf8(value) {
+    const bytes = Uint8Array.from(atob(String(value || '').replace(/\s+/g, '')), (c) => c.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  }
+
+  function savePublishedCache(config) {
     try {
-      const res = await fetch(CONFIG_RAW_URL, { cache: options?.forceFresh ? 'no-store' : 'no-cache' });
-      if (!res.ok) return { config: createDefaultConfig(), isFallback: true };
-      const raw = await res.json();
-      return { config: normalizeConfig(raw), isFallback: false };
+      const pruned = pruneConfigForSave(config);
+      localStorage.setItem(
+        PUBLISHED_CACHE_KEY,
+        JSON.stringify({
+          savedAt: Date.now(),
+          updatedAt: String(pruned.updatedAt || ''),
+          config: pruned
+        })
+      );
     } catch {
+      // ignore storage errors
+    }
+  }
+
+  function readPublishedCache() {
+    try {
+      const raw = localStorage.getItem(PUBLISHED_CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !parsed.config || !Number.isFinite(Number(parsed.savedAt))) {
+        localStorage.removeItem(PUBLISHED_CACHE_KEY);
+        return null;
+      }
+      if (Date.now() - Number(parsed.savedAt) > PUBLISHED_CACHE_TTL_MS) {
+        localStorage.removeItem(PUBLISHED_CACHE_KEY);
+        return null;
+      }
+      return parsed;
+    } catch {
+      return null;
+    }
+  }
+
+  function clearPublishedCache() {
+    try {
+      localStorage.removeItem(PUBLISHED_CACHE_KEY);
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function parseConfigPayload(raw) {
+    if (raw && typeof raw.content === 'string' && raw.encoding === 'base64') {
+      return normalizeConfig(JSON.parse(decodeBase64Utf8(raw.content)));
+    }
+    return normalizeConfig(raw);
+  }
+
+  async function fetchTaskTrackerConfig() {
+    const cacheBust = Date.now();
+    const candidates = [`${CONFIG_API_URL}&_t=${cacheBust}`, `${CONFIG_RAW_URL}?_t=${cacheBust}`];
+    let remoteConfig = null;
+    let isFallback = true;
+
+    for (const url of candidates) {
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) continue;
+        const raw = await res.json();
+        remoteConfig = parseConfigPayload(raw);
+        isFallback = false;
+        break;
+      } catch {
+        // try next source
+      }
+    }
+
+    const cached = readPublishedCache();
+    if (cached) {
+      const remoteTs = remoteConfig ? Date.parse(remoteConfig.updatedAt || '') || 0 : 0;
+      const cachedTs = Date.parse(cached.updatedAt || '') || 0;
+      if (isFallback || cachedTs > remoteTs) {
+        return { config: normalizeConfig(cached.config), isFallback: false };
+      }
+      if (!isFallback && remoteTs >= cachedTs) {
+        clearPublishedCache();
+      }
+    }
+
+    if (isFallback || !remoteConfig) {
       return { config: createDefaultConfig(), isFallback: true };
     }
+    return { config: remoteConfig, isFallback: false };
   }
 
   window.HyuTaskTracker = {
@@ -651,6 +737,7 @@
     CONFIG_BRANCH,
     CONFIG_FILE_PATH,
     CONFIG_RAW_URL,
+    CONFIG_API_URL,
     DEFAULT_TARGET,
     STATUS_LABELS,
     slug,
@@ -679,6 +766,7 @@
     getPublicMinigames,
     effectiveCardStatus,
     renderMinigameCardHtml,
+    savePublishedCache,
     fetchCatalogue,
     fetchTaskTrackerConfig
   };
