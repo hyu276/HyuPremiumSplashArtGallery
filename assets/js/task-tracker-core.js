@@ -14,7 +14,7 @@
   const STATUS_LABELS = {
     active: 'Đang diễn ra',
     upcoming: 'Sắp mở',
-    completed: 'Đã đạt mốc',
+    completed: 'Đã đạt',
     archived: 'Đã ẩn'
   };
 
@@ -359,8 +359,8 @@
 
     list.sort((a, b) => {
       if (a.minigame.pinned !== b.minigame.pinned) return a.minigame.pinned ? -1 : 1;
-      const pa = STATUS_PRIORITY[a.minigame.status] ?? 9;
-      const pb = STATUS_PRIORITY[b.minigame.status] ?? 9;
+      const pa = STATUS_PRIORITY[effectiveCardStatus(a)] ?? 9;
+      const pb = STATUS_PRIORITY[effectiveCardStatus(b)] ?? 9;
       if (pa !== pb) return pa - pb;
       return a.minigame.sortOrder - b.minigame.sortOrder || alphaCompare(a.minigame.title, b.minigame.title);
     });
