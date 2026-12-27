@@ -1096,6 +1096,45 @@ code {
 .mg-chip.is-meta { border-color: var(--line); color: var(--muted); }
 .mg-chip.is-warn { border-color: var(--warn-border); color: var(--warn); }
 
+.mg-champ-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+  max-height: 264px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.mg-champ-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: #141716;
+  color: var(--text);
+  min-width: 0;
+}
+
+.mg-champ-kpi.is-done {
+  border-color: var(--ok-border);
+  background: rgba(88, 214, 141, 0.06);
+}
+
+.mg-champ-kpi-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.mg-champ-kpi-name { font-size: 12px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mg-champ-kpi-check { color: var(--ok); font-weight: 700; }
+.mg-champ-kpi-val { font-family: var(--font-mono); font-size: 11px; color: var(--text-soft); white-space: nowrap; font-variant-numeric: tabular-nums; flex: none; }
+.mg-champ-kpi-val strong { color: var(--brand); font-weight: 700; }
+.mg-champ-kpi.is-done .mg-champ-kpi-val strong,
+.mg-champ-kpi.is-done .mg-champ-kpi-val small { color: var(--ok); }
+.mg-champ-kpi-val small { color: var(--muted); font-family: var(--font-sans); font-size: 10px; margin-left: 2px; }
+.mg-champ-kpi-track { display: block; width: 100%; height: 5px; border-radius: 999px; background: rgba(241, 241, 234, 0.12); overflow: hidden; }
+.mg-champ-kpi-fill { display: block; height: 100%; border-radius: inherit; background: var(--brand); }
+.mg-champ-kpi-fill.is-done { background: var(--ok); }
+.mg-champ-kpi-fill.is-zero { background: var(--danger); }
+
 .mg-meter-block { padding-top: 4px; }
 .mg-meter-readout { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 7px; font-variant-numeric: tabular-nums; }
 .mg-ratio { font-family: var(--font-mono); font-size: 14px; color: var(--text-soft); }

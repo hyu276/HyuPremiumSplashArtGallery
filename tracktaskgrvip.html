@@ -701,6 +701,94 @@
       color: var(--warn);
     }
 
+    .mg-champ-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      max-height: 264px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .mg-champ-kpi {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface-raised);
+      color: var(--text);
+      text-align: left;
+      width: 100%;
+      min-width: 0;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .mg-champ-kpi.is-link:hover {
+      border-color: var(--brand-border);
+      background: var(--surface-hover);
+    }
+
+    .mg-champ-kpi.is-done {
+      border-color: var(--ok-border);
+      background: rgba(88, 214, 141, 0.06);
+    }
+
+    .mg-champ-kpi-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .mg-champ-kpi-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mg-champ-kpi-check { color: var(--ok); font-weight: 700; }
+    .mg-champ-kpi-arrow { color: var(--text-muted); font-size: 11px; }
+
+    .mg-champ-kpi-val {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-soft);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      flex: none;
+    }
+
+    .mg-champ-kpi-val strong { color: var(--brand); font-weight: 700; }
+    .mg-champ-kpi.is-done .mg-champ-kpi-val strong,
+    .mg-champ-kpi.is-done .mg-champ-kpi-val small { color: var(--ok); }
+    .mg-champ-kpi-val small { color: var(--text-muted); font-family: var(--font-sans); font-size: 10px; margin-left: 2px; }
+
+    .mg-champ-kpi-track {
+      display: block;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(241, 241, 234, 0.12);
+      overflow: hidden;
+    }
+
+    .mg-champ-kpi-fill {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--brand);
+      transition: width 260ms ease;
+    }
+
+    .mg-champ-kpi-fill.is-done { background: var(--ok); }
+    .mg-champ-kpi-fill.is-zero { background: var(--danger); }
+
     .mg-meter-block {
       margin-top: auto;
       padding-top: 6px;
@@ -1094,7 +1182,7 @@
     </div>
   </div>
 
-  <script src="./assets/js/task-tracker-core.js?v=20261227-2" defer></script>
+  <script src="./assets/js/task-tracker-core.js?v=20261227-3" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       'use strict';
@@ -1166,7 +1254,7 @@
               <div class="mg-banner-line">
                 <span class="mg-banner-dot" aria-hidden="true"></span>
                 <span>${T.esc(top.minigame.title)}</span>
-                <span class="mg-banner-ratio">${top.current}/${top.target} (${top.rawPercent}%)</span>
+                <span class="mg-banner-ratio">${T.esc(T.formatCompactProgress(top))}</span>
               </div>
               <span class="mg-banner-sub">Phần thưởng: ${T.esc(top.minigame.rewardTitle || 'Đang cập nhật')}${T.esc(extra)}</span>
             </div>
@@ -1320,7 +1408,7 @@
           .map(
             (r) => `
             <button type="button" class="drawer-kpi" data-goto-minigames="1">
-              <span class="drawer-kpi-top"><span>Minigame KPI đang chạy</span><span>${r.current}/${r.target} (${r.rawPercent}%) →</span></span>
+              <span class="drawer-kpi-top"><span>Minigame KPI đang chạy</span><span>${T.esc(T.formatCompactProgress(r))} →</span></span>
               <span class="drawer-kpi-title">${T.esc(r.minigame.title)}</span>
               <span class="drawer-kpi-meta">Thưởng: ${T.esc(r.minigame.rewardTitle || 'Đang cập nhật')}</span>
             </button>`

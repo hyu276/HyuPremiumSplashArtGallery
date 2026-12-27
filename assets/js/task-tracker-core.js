@@ -203,6 +203,16 @@
     return out;
   }
 
+  function normalizeChampionBaselines(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+    const out = {};
+    for (const [key, value] of Object.entries(raw)) {
+      const clean = String(key || '').trim();
+      if (clean) out[clean] = sanitizeNonNegativeInt(value, 0);
+    }
+    return out;
+  }
+
   function normalizeMinigame(raw, index) {
     const src = raw && typeof raw === 'object' ? raw : {};
     const status = VALID_STATUSES.has(src.status) ? src.status : 'active';
@@ -219,6 +229,7 @@
       champions: scopeType === 'global' ? [] : normalizeMinigameChampions(src.champions),
       countMode,
       baselineCount: sanitizeNonNegativeInt(src.baselineCount, 0),
+      championBaselines: scopeType === 'global' ? {} : normalizeChampionBaselines(src.championBaselines),
       target: sanitizePositiveInt(src.target, DEFAULT_TARGET),
       filters: normalizeMinigameFilters(src.filters),
       rewardTitle: String(src.rewardTitle || '').trim(),
@@ -310,15 +321,19 @@
     };
   }
 
-  function matchesMinigameItem(item, minigame, championSet) {
-    if (minigame.scopeType === 'champions') {
-      if (!championSet.size || !championSet.has(item.normCategory || norm(item.category))) return false;
-    }
-    const f = minigame.filters || {};
+  function matchesMinigameFilters(item, filters) {
+    const f = filters || {};
     if (f.vietnameseOnly && !item.isVietnameseSkin) return false;
     if (f.rank && norm(item.rank) !== norm(f.rank)) return false;
     if (f.credit && norm(item.credit) !== norm(f.credit)) return false;
     return true;
+  }
+
+  function matchesMinigameItem(item, minigame, championSet) {
+    if (minigame.scopeType === 'champions') {
+      if (!championSet.size || !championSet.has(item.normCategory || norm(item.category))) return false;
+    }
+    return matchesMinigameFilters(item, minigame.filters);
   }
 
   function countMatchingArtworks(items, minigame) {
@@ -331,25 +346,118 @@
     return count;
   }
 
+  function countByChampion(items, filters) {
+    const counts = new Map();
+    if (!Array.isArray(items)) return counts;
+    for (const item of items) {
+      if (!matchesMinigameFilters(item, filters)) continue;
+      const key = item.normCategory || norm(item.category);
+      counts.set(key, (counts.get(key) || 0) + 1);
+    }
+    return counts;
+  }
+
+  function lookupChampionBaseline(minigame, name) {
+    const map = minigame.championBaselines || {};
+    if (Object.prototype.hasOwnProperty.call(map, name)) return sanitizeNonNegativeInt(map[name], 0);
+    const targetKey = norm(name);
+    for (const [k, v] of Object.entries(map)) {
+      if (norm(k) === targetKey) return sanitizeNonNegativeInt(v, 0);
+    }
+    return minigame.champions.length === 1 ? sanitizeNonNegativeInt(minigame.baselineCount, 0) : 0;
+  }
+
+  function resolvePerChampionBreakdown(minigame, items) {
+    const champions = minigame.champions || [];
+    if (!champions.length) return [];
+    const perTarget = sanitizePositiveInt(minigame.target, DEFAULT_TARGET);
+    const counts = countByChampion(items, minigame.filters);
+    const isDelta = minigame.countMode === 'delta';
+
+    return champions.map((name) => {
+      const totalMatched = counts.get(norm(name)) || 0;
+      const baseline = isDelta ? lookupChampionBaseline(minigame, name) : 0;
+      const current = isDelta ? Math.max(0, totalMatched - baseline) : totalMatched;
+      const rawPercent = perTarget > 0 ? Math.round((current / perTarget) * 100) : 100;
+      return {
+        name,
+        totalMatched,
+        current,
+        target: perTarget,
+        capped: Math.min(current, perTarget),
+        percent: Math.min(100, Math.max(0, rawPercent)),
+        rawPercent,
+        remaining: Math.max(0, perTarget - current),
+        achieved: current >= perTarget
+      };
+    });
+  }
+
   function resolveMinigameProgress(minigame, items) {
+    const perTarget = sanitizePositiveInt(minigame.target, DEFAULT_TARGET);
+    if (minigame.scopeType === 'champions') {
+      const perChampion = resolvePerChampionBreakdown(minigame, items);
+      const totalChampions = perChampion.length;
+      const isMultiChampion = totalChampions > 1;
+      const completedChampions = perChampion.filter((c) => c.achieved).length;
+      const requiredTotal = totalChampions > 0 ? totalChampions * perTarget : perTarget;
+      const cappedTotal = perChampion.reduce((sum, c) => sum + c.capped, 0);
+      const totalMatched = perChampion.reduce((sum, c) => sum + c.totalMatched, 0);
+      const current = totalChampions === 1 ? perChampion[0].current : cappedTotal;
+      const displayTarget = totalChampions === 1 ? perTarget : requiredTotal;
+      const percent = displayTarget > 0 ? Math.min(100, Math.max(0, Math.round((current / displayTarget) * 100))) : 0;
+      const rawPercent =
+        totalChampions === 1 && perTarget > 0 ? Math.round((perChampion[0].current / perTarget) * 100) : percent;
+      const overflow = totalChampions === 1 ? Math.max(0, perChampion[0].current - perTarget) : 0;
+      const achieved = minigame.status === 'completed' || (totalChampions > 0 && completedChampions === totalChampions);
+
+      return {
+        minigame,
+        isMultiChampion,
+        perChampion,
+        completedChampions,
+        totalChampions,
+        perTarget,
+        totalMatched,
+        current,
+        target: displayTarget,
+        percent,
+        rawPercent,
+        remaining: Math.max(0, displayTarget - current),
+        overflow,
+        achieved
+      };
+    }
+
     const totalMatched = countMatchingArtworks(items, minigame);
     const isDelta = minigame.countMode === 'delta';
     const current = isDelta ? Math.max(0, totalMatched - sanitizeNonNegativeInt(minigame.baselineCount, 0)) : totalMatched;
-    const target = sanitizePositiveInt(minigame.target, DEFAULT_TARGET);
-    const rawPercent = target > 0 ? Math.round((current / target) * 100) : 100;
-    const achieved = minigame.status === 'completed' || current >= target;
+    const rawPercent = perTarget > 0 ? Math.round((current / perTarget) * 100) : 100;
+    const achieved = minigame.status === 'completed' || current >= perTarget;
 
     return {
       minigame,
+      isMultiChampion: false,
+      perChampion: [],
+      completedChampions: 0,
+      totalChampions: 0,
+      perTarget,
       totalMatched,
       current,
-      target,
+      target: perTarget,
       percent: Math.min(100, Math.max(0, rawPercent)),
       rawPercent,
-      remaining: Math.max(0, target - current),
-      overflow: Math.max(0, current - target),
+      remaining: Math.max(0, perTarget - current),
+      overflow: Math.max(0, current - perTarget),
       achieved
     };
+  }
+
+  function formatCompactProgress(resolved) {
+    if (resolved.isMultiChampion) {
+      return `${resolved.completedChampions}/${resolved.totalChampions} tướng · ${resolved.current}/${resolved.target} skin (${resolved.percent}%)`;
+    }
+    return `${resolved.current}/${resolved.target} (${resolved.rawPercent}%)`;
   }
 
   function getPublicMinigames(config, items) {
@@ -383,31 +491,61 @@
     return '<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="4"/></svg>';
   }
 
-  function renderScopeChips(minigame, interactive) {
+  function renderScopeChips(resolved, interactive) {
+    const minigame = resolved.minigame;
     const chips = [];
-    if (minigame.scopeType === 'global') {
-      chips.push('<span class="mg-chip is-scope">Toàn bộ thư viện</span>');
-    } else if (!minigame.champions.length) {
-      chips.push('<span class="mg-chip is-warn">Chưa chọn tướng</span>');
-    } else {
-      for (const name of minigame.champions) {
-        if (interactive) {
-          chips.push(
-            `<button type="button" class="mg-chip is-link" data-char="${esc(name)}">${esc(name)} <span aria-hidden="true">→</span></button>`
-          );
-        } else {
-          chips.push(`<span class="mg-chip">${esc(name)}</span>`);
+    if (!resolved.isMultiChampion) {
+      if (minigame.scopeType === 'global') {
+        chips.push('<span class="mg-chip is-scope">Toàn bộ thư viện</span>');
+      } else if (!minigame.champions.length) {
+        chips.push('<span class="mg-chip is-warn">Chưa chọn tướng</span>');
+      } else {
+        for (const name of minigame.champions) {
+          if (interactive) {
+            chips.push(
+              `<button type="button" class="mg-chip is-link" data-char="${esc(name)}">${esc(name)} <span aria-hidden="true">→</span></button>`
+            );
+          } else {
+            chips.push(`<span class="mg-chip">${esc(name)}</span>`);
+          }
         }
       }
     }
     if (minigame.countMode === 'delta') {
-      chips.push(`<span class="mg-chip is-meta">Tính từ mốc ${minigame.baselineCount}</span>`);
+      chips.push(
+        resolved.isMultiChampion
+          ? '<span class="mg-chip is-meta">Tính skin mới từ mốc từng tướng</span>'
+          : `<span class="mg-chip is-meta">Tính từ mốc ${minigame.baselineCount}</span>`
+      );
     }
     const f = minigame.filters || {};
     if (f.vietnameseOnly) chips.push('<span class="mg-chip is-meta">Skin Việt Nam</span>');
     if (f.rank) chips.push(`<span class="mg-chip is-meta">Hạng ${esc(f.rank)}</span>`);
     if (f.credit) chips.push(`<span class="mg-chip is-meta">Credit: ${esc(f.credit)}</span>`);
     return chips.join('');
+  }
+
+  function renderPerChampionKpiList(resolved, interactive) {
+    if (!resolved.isMultiChampion) return '';
+    const rows = resolved.perChampion
+      .map((c) => {
+        const doneClass = c.achieved ? ' is-done' : c.current === 0 ? ' is-zero' : '';
+        const valText = c.achieved ? 'Đạt' : `${c.percent}%`;
+        const inner = `
+          <span class="mg-champ-kpi-head">
+            <span class="mg-champ-kpi-name">${c.achieved ? '<span class="mg-champ-kpi-check" aria-hidden="true">✓</span> ' : ''}${esc(c.name)}${interactive ? ' <span class="mg-champ-kpi-arrow" aria-hidden="true">→</span>' : ''}</span>
+            <span class="mg-champ-kpi-val"><strong>${c.current}</strong>/${c.target} <small>${esc(valText)}</small></span>
+          </span>
+          <span class="mg-champ-kpi-track" role="progressbar" aria-label="Tiến độ ${esc(c.name)}" aria-valuemin="0" aria-valuemax="${c.target}" aria-valuenow="${Math.min(c.current, c.target)}">
+            <i class="mg-champ-kpi-fill${doneClass}" style="width:${c.percent}%"></i>
+          </span>`;
+        if (interactive) {
+          return `<button type="button" class="mg-champ-kpi is-link${c.achieved ? ' is-done' : ''}" data-char="${esc(c.name)}">${inner}</button>`;
+        }
+        return `<div class="mg-champ-kpi${c.achieved ? ' is-done' : ''}">${inner}</div>`;
+      })
+      .join('');
+    return `<div class="mg-champ-kpis" aria-label="Tiến độ KPI từng nhân vật">${rows}</div>`;
   }
 
   function renderMinigameCardHtml(resolved, options) {
@@ -417,9 +555,21 @@
     const status = effectiveCardStatus(resolved);
     const label = STATUS_LABELS[status] || STATUS_LABELS.active;
     const deadlineText = formatDate(mg.deadline);
-    const caption = resolved.achieved
-      ? `Đã hoàn thành mục tiêu${resolved.overflow > 0 ? ` (+${resolved.overflow} vượt mốc)` : ''}`
-      : `Còn ${resolved.remaining} skin nữa để mở phần thưởng`;
+    const chipsHtml = renderScopeChips(resolved, interactive);
+    const champKpisHtml = renderPerChampionKpiList(resolved, interactive);
+
+    const ratioHtml = resolved.isMultiChampion
+      ? `<span class="mg-ratio"><strong>${resolved.completedChampions}</strong><span class="mg-sep">/</span><span>${resolved.totalChampions}</span> <small>tướng đạt mốc ${resolved.perTarget} skin</small></span>`
+      : `<span class="mg-ratio"><strong>${resolved.current}</strong><span class="mg-sep">/</span><span>${resolved.target}</span> <small>skin</small></span>`;
+
+    const pctValue = resolved.isMultiChampion ? resolved.percent : resolved.rawPercent;
+    const caption = resolved.isMultiChampion
+      ? resolved.achieved
+        ? `Tất cả ${resolved.totalChampions} tướng đều đã đạt tối thiểu ${resolved.perTarget} skin`
+        : `Cộng dồn ${resolved.current}/${resolved.target} skin · Còn thiếu ${resolved.remaining} skin (mỗi tướng đủ ${resolved.perTarget} skin)`
+      : resolved.achieved
+        ? `Đã hoàn thành mục tiêu${resolved.overflow > 0 ? ` (+${resolved.overflow} vượt mốc)` : ''}`
+        : `Còn ${resolved.remaining} skin nữa để mở phần thưởng`;
 
     const giftSvg =
       '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 4.8 0 0 1 12 8a4.8 4.8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>';
@@ -436,11 +586,12 @@
           </div>
           <h3 class="mg-title">${esc(mg.title || 'Thử thách mới')}</h3>
           ${mg.description ? `<p class="mg-desc">${esc(mg.description)}</p>` : ''}
-          <div class="mg-chips">${renderScopeChips(mg, interactive)}</div>
+          ${chipsHtml ? `<div class="mg-chips">${chipsHtml}</div>` : ''}
+          ${champKpisHtml}
           <div class="mg-meter-block">
             <div class="mg-meter-readout">
-              <span class="mg-ratio"><strong>${resolved.current}</strong><span class="mg-sep">/</span><span>${resolved.target}</span> <small>skin</small></span>
-              <span class="mg-pct">${resolved.rawPercent}%</span>
+              ${ratioHtml}
+              <span class="mg-pct">${pctValue}%</span>
             </div>
             <div class="mg-track" role="progressbar" aria-label="Tiến độ ${esc(mg.title || 'minigame')}" aria-valuemin="0" aria-valuemax="${resolved.target}" aria-valuenow="${Math.min(resolved.current, resolved.target)}">
               <i class="mg-fill is-${esc(status)}" style="width:${resolved.percent}%"></i>
@@ -522,7 +673,9 @@
     getChampionTarget,
     computeChampionProgress,
     countMatchingArtworks,
+    countByChampion,
     resolveMinigameProgress,
+    formatCompactProgress,
     getPublicMinigames,
     effectiveCardStatus,
     renderMinigameCardHtml,
