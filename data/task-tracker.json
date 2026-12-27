@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T17:11:13.543Z",
+  "updatedAt": "2026-12-27T17:19:26.695Z",
   "defaultTarget": 100,
   "championTargets": {},
   "minigames": [
@@ -18,6 +18,7 @@
       ],
       "countMode": "total",
       "baselineCount": 0,
+      "championBaselines": {},
       "target": 6,
       "filters": {
         "vietnameseOnly": false,
@@ -47,6 +48,7 @@
       ],
       "countMode": "total",
       "baselineCount": 0,
+      "championBaselines": {},
       "target": 12,
       "filters": {
         "vietnameseOnly": false,
@@ -76,6 +78,7 @@
       ],
       "countMode": "delta",
       "baselineCount": 0,
+      "championBaselines": {},
       "target": 7,
       "filters": {
         "vietnameseOnly": false,
@@ -89,6 +92,35 @@
       "pinned": false,
       "deadline": "",
       "sortOrder": 3
+    },
+    {
+      "id": "5-slot-cho-marja-max-105-skins",
+      "title": "+5 slot cho Marja > Max 105 skins",
+      "description": "Số skin trên web của những tướng sau đạt",
+      "scopeType": "champions",
+      "champions": [
+        "Zata",
+        "Flowborn",
+        "Maloch",
+        "Grakk",
+        "Ngộ Không"
+      ],
+      "countMode": "delta",
+      "baselineCount": 0,
+      "championBaselines": {},
+      "target": 10,
+      "filters": {
+        "vietnameseOnly": false,
+        "rank": "",
+        "credit": ""
+      },
+      "rewardTitle": "+5 slot cho Marja > Max 105 skins",
+      "rewardDetail": "",
+      "rewardTag": "",
+      "status": "active",
+      "pinned": true,
+      "deadline": "",
+      "sortOrder": 4
     }
   ]
 }
