@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-27T16:51:38.610Z",
+  "defaultTarget": 100,
+  "championTargets": {},
+  "minigames": [
+    {
+      "id": "1-slot-cho-marja",
+      "title": "+1 slot cho Ilumia > Max 101 skins",
+      "description": "",
+      "scopeType": "champions",
+      "champions": [
+        "Fennik",
+        "Dirak",
+        "Richter",
+        "Gildur",
+        "Ignis"
+      ],
+      "countMode": "total",
+      "baselineCount": 0,
+      "target": 6,
+      "filters": {
+        "vietnameseOnly": false,
+        "rank": "",
+        "credit": ""
+      },
+      "rewardTitle": "+1 slot cho Marja",
+      "rewardDetail": "",
+      "rewardTag": "",
+      "status": "completed",
+      "pinned": false,
+      "deadline": "",
+      "sortOrder": 1
+    },
+    {
+      "id": "1-slot-cho-dieu-thuyen-max-101-skins",
+      "title": "+2 slot cho Điêu Thuyền > Max 102 skins",
+      "description": "",
+      "scopeType": "champions",
+      "champions": [
+        "Fennik",
+        "Richter",
+        "Dirak",
+        "Gildur",
+        "Ignis",
+        "Mganga"
+      ],
+      "countMode": "total",
+      "baselineCount": 0,
+      "target": 12,
+      "filters": {
+        "vietnameseOnly": false,
+        "rank": "",
+        "credit": ""
+      },
+      "rewardTitle": "+1 slot cho Ilumia > Max 101 skins",
+      "rewardDetail": "",
+      "rewardTag": "",
+      "status": "active",
+      "pinned": false,
+      "deadline": "",
+      "sortOrder": 2
+    },
+    {
+      "id": "1-slot-cho-azzen-ka-max-101-skins",
+      "title": "+1 slot cho Azzen'ka > Max 101 skins",
+      "description": "",
+      "scopeType": "champions",
+      "champions": [
+        "Thane",
+        "Zata",
+        "Ata",
+        "Flowborn",
+        "Krizzix",
+        "Maloch"
+      ],
+      "countMode": "total",
+      "baselineCount": 0,
+      "target": 7,
+      "filters": {
+        "vietnameseOnly": false,
+        "rank": "",
+        "credit": ""
+      },
+      "rewardTitle": "+1 slot cho Ilumia > Max 101 skins",
+      "rewardDetail": "",
+      "rewardTag": "",
+      "status": "completed",
+      "pinned": false,
+      "deadline": "",
+      "sortOrder": 3
+    }
+  ]
+}
