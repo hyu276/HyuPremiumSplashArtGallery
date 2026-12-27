@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T17:19:26.695Z",
+  "updatedAt": "2026-12-27T17:22:06.986Z",
   "defaultTarget": 100,
   "championTargets": {},
   "minigames": [
@@ -88,7 +88,7 @@
       "rewardTitle": "+1 slot cho Ilumia > Max 101 skins",
       "rewardDetail": "",
       "rewardTag": "",
-      "status": "completed",
+      "status": "active",
       "pinned": false,
       "deadline": "",
       "sortOrder": 3
