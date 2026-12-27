@@ -120,6 +120,7 @@ window.addEventListener('DOMContentLoaded', () => {
     mgBaselineInput: document.getElementById('mg-baseline-input'),
     mgSnapBaselineBtn: document.getElementById('mg-snap-baseline-btn'),
     mgTargetInput: document.getElementById('mg-target-input'),
+    mgTargetLabel: document.getElementById('mg-target-label'),
     mgLiveKpiSummary: document.getElementById('mg-live-kpi-summary'),
     mgVnOnlyInput: document.getElementById('mg-vn-only-input'),
     mgRankSelect: document.getElementById('mg-rank-select'),
@@ -647,9 +648,33 @@ window.addEventListener('DOMContentLoaded', () => {
     };
   }
 
+  function snapshotBaselinesForDraft() {
+    if (state.mgDraft.scopeType === 'champions') {
+      const counts = T.countByChampion(state.catalogue.publicItems, state.mgDraft.filters);
+      const next = {};
+      for (const name of state.mgDraft.champions || []) {
+        next[name] = counts.get(T.norm(name)) || 0;
+      }
+      state.mgDraft.championBaselines = next;
+      state.mgDraft.baselineCount = state.mgDraft.champions.length === 1 ? next[state.mgDraft.champions[0]] || 0 : 0;
+    } else {
+      const matched = T.countMatchingArtworks(state.catalogue.publicItems, state.mgDraft);
+      state.mgDraft.baselineCount = matched;
+      state.mgDraft.championBaselines = {};
+    }
+    el.mgBaselineInput.value = String(state.mgDraft.baselineCount);
+  }
+
   function updateMinigameConditionalFields() {
-    el.mgChampionsField.hidden = state.mgDraft.scopeType === 'global';
-    el.mgBaselineField.hidden = state.mgDraft.countMode !== 'delta';
+    const isGlobal = state.mgDraft.scopeType === 'global';
+    const isMultiChamp = !isGlobal && (state.mgDraft.champions || []).length > 1;
+    el.mgChampionsField.hidden = isGlobal;
+    el.mgBaselineField.hidden = state.mgDraft.countMode !== 'delta' || isMultiChamp;
+    if (el.mgTargetLabel) {
+      el.mgTargetLabel.innerHTML = isGlobal
+        ? 'Mục tiêu toàn thư viện (tổng skin) <span class="tt-req">*</span>'
+        : 'Mục tiêu mỗi tướng (skin / tướng) <span class="tt-req">*</span>';
+    }
   }
 
   function renderChampionPicker() {
@@ -695,9 +720,16 @@ window.addEventListener('DOMContentLoaded', () => {
     const normalized = T.normalizeMinigame(state.mgDraft, 0);
     const resolved = T.resolveMinigameProgress(normalized, state.catalogue.publicItems);
     el.mgLivePreview.innerHTML = T.renderMinigameCardHtml(resolved, { interactive: false });
-    el.mgLiveKpiSummary.textContent =
-      `Số liệu thật hiện tại: khớp ${resolved.totalMatched} skin · Đang tính ${resolved.current} / ${resolved.target} (${resolved.rawPercent}%)` +
-      (resolved.achieved ? ' · Đã đạt mốc!' : ` · Còn thiếu ${resolved.remaining} skin`);
+    if (resolved.isMultiChampion) {
+      el.mgLiveKpiSummary.textContent =
+        `Mỗi tướng cần ${resolved.perTarget} skin · Đạt ${resolved.completedChampions}/${resolved.totalChampions} tướng · ` +
+        `Cộng dồn ${resolved.current} / ${resolved.target} skin (${resolved.percent}%)` +
+        (resolved.achieved ? ' · Đã đạt KPI!' : ` · Còn thiếu ${resolved.remaining} skin`);
+    } else {
+      el.mgLiveKpiSummary.textContent =
+        `Số liệu thật hiện tại: ${resolved.current} / ${resolved.target} skin (${resolved.rawPercent}%)` +
+        (resolved.achieved ? ' · Đã đạt KPI!' : ` · Còn thiếu ${resolved.remaining} skin`);
+    }
   }
 
   function renderMinigamesList() {
@@ -726,7 +758,7 @@ window.addEventListener('DOMContentLoaded', () => {
             <span class="tt-mg-row-title">${mg.pinned ? '📌 ' : ''}${T.esc(mg.title || mg.id)}</span>
             <span class="tt-pill${effStatus === 'completed' ? ' is-achieved' : ''}">${T.esc(T.STATUS_LABELS[effStatus] || effStatus)}</span>
           </div>
-          <div class="tt-mg-row-meta">${resolved.current}/${resolved.target} (${resolved.rawPercent}%) · Thưởng: ${T.esc(mg.rewardTitle || '—')}</div>
+          <div class="tt-mg-row-meta">${T.esc(T.formatCompactProgress(resolved))} · Thưởng: ${T.esc(mg.rewardTitle || '—')}</div>
           <div class="tt-mg-row-actions">
             <button type="button" class="tt-btn is-sm is-ghost" data-mg-move="-1" data-mg-idx="${idx}" ${idx === 0 ? 'disabled' : ''} aria-label="Đưa lên">↑</button>
             <button type="button" class="tt-btn is-sm is-ghost" data-mg-move="1" data-mg-idx="${idx}" ${idx >= state.working.minigames.length - 1 ? 'disabled' : ''} aria-label="Đưa xuống">↓</button>
@@ -1129,9 +1161,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const prevMode = state.mgDraft.countMode;
     readFormIntoDraft();
     if (e.target === el.mgModeSelect && prevMode !== 'delta' && state.mgDraft.countMode === 'delta') {
-      const matched = T.countMatchingArtworks(state.catalogue.publicItems, state.mgDraft);
-      state.mgDraft.baselineCount = matched;
-      el.mgBaselineInput.value = String(matched);
+      snapshotBaselinesForDraft();
     }
     updateMinigameConditionalFields();
     renderMinigamePreview();
@@ -1139,9 +1169,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   el.mgSnapBaselineBtn.addEventListener('click', () => {
     readFormIntoDraft();
-    const matched = T.countMatchingArtworks(state.catalogue.publicItems, state.mgDraft);
-    state.mgDraft.baselineCount = matched;
-    el.mgBaselineInput.value = String(matched);
+    snapshotBaselinesForDraft();
     renderMinigamePreview();
   });
 
@@ -1163,6 +1191,7 @@ window.addEventListener('DOMContentLoaded', () => {
       const name = addBtn.getAttribute('data-add-champ');
       if (name && !state.mgDraft.champions.includes(name)) {
         state.mgDraft.champions.push(name);
+        updateMinigameConditionalFields();
         renderChampionPicker();
         renderMinigamePreview();
       }
@@ -1172,6 +1201,7 @@ window.addEventListener('DOMContentLoaded', () => {
     if (rmBtn) {
       const name = rmBtn.getAttribute('data-rm-champ');
       state.mgDraft.champions = state.mgDraft.champions.filter((n) => n !== name);
+      updateMinigameConditionalFields();
       renderChampionPicker();
       renderMinigamePreview();
     }
