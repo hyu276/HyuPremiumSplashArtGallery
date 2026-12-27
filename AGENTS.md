@@ -64,10 +64,13 @@ If the agent cannot determine whether an action will trigger Vercel, it must ass
 - Official badge assets must be managed by the existing GitHub Pages admin/control plane, using the existing authenticated publication boundary. Do not introduce unauthenticated uploads or per-edit Vercel deployments.
 - Prepare changes on a feature branch, test desktop/mobile editing and PNG export, and merge as one coherent release only after verifying that the Vercel skip guard excludes Pages-only commits.
 
-## Track Task GR VIP: GitHub Pages only
+## Track Task GR VIP & Admin Task Track: GitHub Pages only (NEVER deploy to Vercel)
 
-- The standalone character skin tracker lives at repository-root `tracktaskgrvip.html` (`https://hyu276.github.io/HyuPremiumSplashArtGallery/tracktaskgrvip.html`), paired with its admin console `admintasktrack.html` (`https://hyu276.github.io/HyuPremiumSplashArtGallery/admintasktrack.html`) and shared static assets (`assets/js/task-tracker-core.js`, `assets/js/admin-tasktrack.js`, `assets/css/admin-tasktrack.css`).
-- These sites MUST be published exclusively through GitHub Pages. NEVER add a Next.js route, copy them into Next.js `public/`, import them into the Vercel bundle, create a Vercel deployment/project for them, or merge/redirect their URLs onto Vercel.
+- Both standalone sites MUST be published **exclusively on GitHub Pages** and MUST NEVER be deployed to Vercel:
+  - Public tracker: repository-root `tracktaskgrvip.html` -> `https://hyu276.github.io/HyuPremiumSplashArtGallery/tracktaskgrvip.html`
+  - Admin console: repository-root `admintasktrack.html` -> `https://hyu276.github.io/HyuPremiumSplashArtGallery/admintasktrack.html`
+  - Shared static assets: `assets/js/task-tracker-core.js`, `assets/js/admin-tasktrack.js`, `assets/css/admin-tasktrack.css`
+- NEVER deploy either site to Vercel, create any Vercel deployment/project for them, add Next.js routes (`app/tracktaskgrvip`, `app/admintasktrack`), copy them into Next.js `public/`, import them into the Next.js bundle, or redirect their public URLs to Vercel.
 - Changes exclusive to `tracktaskgrvip.html`, `admintasktrack.html`, their shared static assets, and their governance Markdown files (`AGENTS.md`, `Repository Rules/README.md`, `Repository Rules/10-TRACKTASKGRVIP-GITHUB-PAGES.md`) MUST NOT produce a Vercel production build (`scripts/vercel-ignore.sh`).
 - `admintasktrack.html` writes custom targets and minigame KPI definitions ONLY to the dedicated `content/task-tracker` branch (`data/task-tracker.json`), producing 0 Vercel deployments per publish.
 - Also read `Repository Rules/10-TRACKTASKGRVIP-GITHUB-PAGES.md` before modifying `tracktaskgrvip.html` or `admintasktrack.html`.
