@@ -66,7 +66,8 @@ If the agent cannot determine whether an action will trigger Vercel, it must ass
 
 ## Track Task GR VIP: GitHub Pages only
 
-- The standalone character skin tracker lives at repository-root `tracktaskgrvip.html` and its canonical live URL is `https://hyu276.github.io/HyuPremiumSplashArtGallery/tracktaskgrvip.html`.
-- This site MUST be published exclusively through GitHub Pages. NEVER add a Next.js route, copy it into Next.js `public/`, import it into the Vercel bundle, create a Vercel deployment/project for it, or merge/redirect its URL onto Vercel.
-- Changes exclusive to `tracktaskgrvip.html` and its governance Markdown files (`AGENTS.md`, `Repository Rules/README.md`, `Repository Rules/10-TRACKTASKGRVIP-GITHUB-PAGES.md`) MUST NOT produce a Vercel production build (`scripts/vercel-ignore.sh`).
-- Also read `Repository Rules/10-TRACKTASKGRVIP-GITHUB-PAGES.md` before modifying `tracktaskgrvip.html`.
+- The standalone character skin tracker lives at repository-root `tracktaskgrvip.html` (`https://hyu276.github.io/HyuPremiumSplashArtGallery/tracktaskgrvip.html`), paired with its admin console `admintasktrack.html` (`https://hyu276.github.io/HyuPremiumSplashArtGallery/admintasktrack.html`) and shared static assets (`assets/js/task-tracker-core.js`, `assets/js/admin-tasktrack.js`, `assets/css/admin-tasktrack.css`).
+- These sites MUST be published exclusively through GitHub Pages. NEVER add a Next.js route, copy them into Next.js `public/`, import them into the Vercel bundle, create a Vercel deployment/project for them, or merge/redirect their URLs onto Vercel.
+- Changes exclusive to `tracktaskgrvip.html`, `admintasktrack.html`, their shared static assets, and their governance Markdown files (`AGENTS.md`, `Repository Rules/README.md`, `Repository Rules/10-TRACKTASKGRVIP-GITHUB-PAGES.md`) MUST NOT produce a Vercel production build (`scripts/vercel-ignore.sh`).
+- `admintasktrack.html` writes custom targets and minigame KPI definitions ONLY to the dedicated `content/task-tracker` branch (`data/task-tracker.json`), producing 0 Vercel deployments per publish.
+- Also read `Repository Rules/10-TRACKTASKGRVIP-GITHUB-PAGES.md` before modifying `tracktaskgrvip.html` or `admintasktrack.html`.

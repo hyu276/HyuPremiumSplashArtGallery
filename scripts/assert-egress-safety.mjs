@@ -3,7 +3,7 @@ import { join, relative } from 'node:path';
 
 const ROOT=process.cwd();
 const SCAN_ROOTS=['app','components','lib','scripts','.github','cloudflare','data','admin-src','assets'];
-const ROOT_SCAN_FILES=['package.json','package-lock.json','next.config.ts','next.config.mjs','vercel.json','tsconfig.json','admin.html','index.html','about.html','blog.html','news.html','seomanager.html','minigame.html','demonewweb.html','tracktaskgrvip.html'];
+const ROOT_SCAN_FILES=['package.json','package-lock.json','next.config.ts','next.config.mjs','vercel.json','tsconfig.json','admin.html','index.html','about.html','blog.html','news.html','seomanager.html','minigame.html','demonewweb.html','tracktaskgrvip.html','admintasktrack.html'];
 const RETIRED_PROVIDER=['supa','base'].join('');
 const FORBIDDEN=[
   ['retired provider reference',RETIRED_PROVIDER],
@@ -259,6 +259,11 @@ if(adminHtml.includes('hyupremium.vercel.app/admin'))failures.push('GitHub Pages
 if(!adminHtml.includes('admin-github.bundle.js'))failures.push('GitHub Pages admin must load the static dashboard bundle');
 try{await readFile(join(ROOT,'app/admin/page.tsx'),'utf8');failures.push('Vercel /admin page route must not exist')}catch{}
 try{await readFile(join(ROOT,'app/admin-legacy/route.ts'),'utf8');failures.push('Vercel /admin-legacy route must not exist')}catch{}
+const admintasktrackHtml=await readFile(join(ROOT,'admintasktrack.html'),'utf8');
+if(admintasktrackHtml.includes('hyupremium.vercel.app/admintasktrack'))failures.push('GitHub Pages admintasktrack must not redirect to Vercel');
+if(!admintasktrackHtml.includes('admin-tasktrack.js'))failures.push('GitHub Pages admintasktrack must load admin-tasktrack.js');
+try{await readFile(join(ROOT,'app/admintasktrack/page.tsx'),'utf8');failures.push('Vercel /admintasktrack page route must not exist')}catch{}
+try{await readFile(join(ROOT,'app/tracktaskgrvip/page.tsx'),'utf8');failures.push('Vercel /tracktaskgrvip page route must not exist')}catch{}
 const adminDashboard=await readFile(join(ROOT,'components/GitHubAdminDashboard.tsx'),'utf8');
 if(!adminDashboard.includes("window.location.hostname==='hyu276.github.io'?'https://hyupremium.vercel.app/api/admin-backend':'/api/admin-backend'"))failures.push('GitHub Pages admin must use the Vercel API backend only as a cross-origin API');
 if(!adminDashboard.includes("import React, { useCallback"))failures.push('static GitHub Pages admin must import the React runtime explicitly for its standalone bundle');
