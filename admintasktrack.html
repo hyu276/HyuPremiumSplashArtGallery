@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%23090a09%27/%3E%3Ctext x=%2716%27 y=%2721%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-weight=%27900%27 font-size=%2713%27 fill=%27%2343dcff%27%3ETT%3C/text%3E%3C/svg%3E">
+  <title>Hyu Premium · Admin Task Track &amp; Minigame KPI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/admin-tasktrack.css?v=20261227-1">
+</head>
+<body>
+  <div class="tt-shell">
+    <header class="tt-topbar">
+      <div class="tt-top-left">
+        <a class="tt-brand" href="./tracktaskgrvip.html">
+          <span class="tt-brand-mark" aria-hidden="true">TT</span>
+          <span class="tt-brand-text">
+            <strong>HYU <em>TASK TRACK</em></strong>
+            <small>Quản trị mục tiêu &amp; Minigame KPI</small>
+          </span>
+        </a>
+        <nav class="tt-nav-links" aria-label="Liên kết nhanh">
+          <a href="./tracktaskgrvip.html">← Xem trang KPI</a>
+          <a href="./admin.html">Studio Admin ↗</a>
+        </nav>
+      </div>
+      <div class="tt-top-right" id="topbar-actions" hidden>
+        <span class="tt-dirty-pill" id="dirty-pill" role="status" aria-live="polite">Đã đồng bộ</span>
+        <button type="button" class="tt-btn" id="revert-btn" disabled>Hoàn tác nháp</button>
+        <button type="button" class="tt-btn is-primary" id="publish-btn" disabled>Xuất bản thay đổi</button>
+        <button type="button" class="tt-btn is-ghost" id="logout-btn" title="Đăng xuất khỏi phiên hiện tại">@hyu276 · Thoát</button>
+      </div>
+    </header>
+
+    <main class="tt-main">
+      <!-- Auth Gate -->
+      <section class="tt-auth-wrap" id="auth-view" aria-labelledby="auth-heading">
+        <div class="tt-auth-card">
+          <p class="tt-kicker">GitHub Pages · Chỉ dành cho @hyu276</p>
+          <h1 id="auth-heading">Đăng nhập quản trị Task Track</h1>
+          <p class="tt-auth-desc">
+            Dùng GitHub fine-grained token của repo <code>hyu276/HyuPremiumSplashArtGallery</code>
+            với quyền <strong>Contents: Read and write</strong>. Cấu hình được lưu vào nhánh nội dung riêng
+            <code>content/task-tracker</code> — không tạo bản build Vercel mỗi khi lưu.
+          </p>
+          <form id="auth-form" class="tt-auth-form" novalidate>
+            <label for="pat-input" class="tt-label">GitHub fine-grained PAT</label>
+            <input id="pat-input" class="tt-input is-mono" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..." required>
+            <label class="tt-check">
+              <input id="remember-pat" type="checkbox" checked>
+              <span>Ghi nhớ phiên mã hóa AES-GCM trên thiết bị này (dùng chung với Studio Admin)</span>
+            </label>
+            <div class="tt-auth-actions">
+              <button type="submit" class="tt-btn is-primary" id="login-btn">Đăng nhập</button>
+              <a class="tt-btn is-ghost" href="./tracktaskgrvip.html">Quay lại trang công khai</a>
+            </div>
+          </form>
+          <p class="tt-status" id="auth-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- Authenticated Workspace -->
+      <div id="workspace-view" hidden>
+        <div class="tt-subbar">
+          <div class="tt-tabs" role="tablist" aria-label="Phân khu quản trị">
+            <button type="button" class="tt-tab" role="tab" id="tab-targets" aria-selected="true" aria-controls="panel-targets">
+              <span>Mục tiêu Tướng</span>
+              <span class="tt-tab-badge" id="badge-custom-count">0</span>
+            </button>
+            <button type="button" class="tt-tab" role="tab" id="tab-minigames" aria-selected="false" aria-controls="panel-minigames">
+              <span>Minigame KPI &amp; Reward</span>
+              <span class="tt-tab-badge" id="badge-mg-count">0</span>
+            </button>
+          </div>
+          <div class="tt-subbar-meta">
+            <span id="workspace-meta">Đang tải dữ liệu...</span>
+            <button type="button" class="tt-btn is-sm is-ghost" id="reload-btn">Tải lại</button>
+          </div>
+        </div>
+
+        <div class="tt-banner-status" id="workspace-status" role="status" aria-live="polite" hidden></div>
+
+        <!-- TAB 1: Targets -->
+        <section class="tt-panel-wrap" id="panel-targets" role="tabpanel" aria-labelledby="tab-targets">
+          <div class="tt-targets-head">
+            <div class="tt-default-box">
+              <label for="default-target-input" class="tt-label">Mục tiêu mặc định toàn trang (xxx / N)</label>
+              <div class="tt-inline-group">
+                <input id="default-target-input" class="tt-input is-num" type="number" min="1" max="9999" step="1" value="100">
+                <button type="button" class="tt-btn is-sm" id="apply-default-btn">Áp dụng</button>
+              </div>
+              <small class="tt-hint">Mọi tướng chưa tùy chỉnh sẽ dùng số này.</small>
+            </div>
+            <div class="tt-stats-strip" id="targets-stats"></div>
+          </div>
+
+          <div class="tt-toolbar">
+            <div class="tt-search">
+              <label for="target-search" class="sr-only">Tìm nhân vật</label>
+              <input id="target-search" class="tt-input" type="search" placeholder="Tìm tướng (hỗ trợ gõ không dấu)..." autocomplete="off">
+            </div>
+            <div class="tt-filter-pills" id="target-filters" role="group" aria-label="Lọc danh sách tướng">
+              <button type="button" data-tf="all" aria-pressed="true">Tất cả</button>
+              <button type="button" data-tf="custom" aria-pressed="false">Đã tùy chỉnh</button>
+              <button type="button" data-tf="achieved" aria-pressed="false">Đạt / Vượt mốc</button>
+              <button type="button" data-tf="near" aria-pressed="false">Sắp đạt (≥80%)</button>
+            </div>
+            <label class="sr-only" for="target-sort">Sắp xếp tướng</label>
+            <select id="target-sort" class="tt-select">
+              <option value="most">Nhiều skin nhất</option>
+              <option value="progress">% hoàn thành cao nhất</option>
+              <option value="target">Mục tiêu cao nhất</option>
+              <option value="az">Tên A → Z</option>
+            </select>
+          </div>
+
+          <div class="tt-bulk-bar" id="bulk-bar">
+            <div class="tt-bulk-left">
+              <label class="tt-check is-compact">
+                <input type="checkbox" id="select-all-visible">
+                <span id="selected-count-label">Chọn tất cả đang hiện</span>
+              </label>
+            </div>
+            <div class="tt-bulk-right">
+              <div class="tt-inline-group">
+                <label class="sr-only" for="bulk-target-input">Mục tiêu hàng loạt</label>
+                <input id="bulk-target-input" class="tt-input is-num is-sm" type="number" min="1" max="9999" placeholder="150">
+                <button type="button" class="tt-btn is-sm" id="bulk-apply-btn" disabled>Áp dụng đã chọn</button>
+              </div>
+              <button type="button" class="tt-btn is-sm" id="bulk-reset-btn" disabled>Đặt lại mặc định</button>
+              <button type="button" class="tt-btn is-sm is-accent-soft" id="bump-overflow-btn">Nâng tướng vượt mốc lên 150</button>
+            </div>
+          </div>
+
+          <div class="tt-table-wrap" id="targets-table-container">
+            <div class="tt-empty">Đang tải danh sách nhân vật từ catalogue.json...</div>
+          </div>
+        </section>
+
+        <!-- TAB 2: Minigames -->
+        <section class="tt-panel-wrap" id="panel-minigames" role="tabpanel" aria-labelledby="tab-minigames" hidden>
+          <div class="tt-mg-studio">
+            <!-- Left Rail -->
+            <aside class="tt-mg-rail" aria-label="Danh sách minigame">
+              <div class="tt-rail-head">
+                <h2>Danh sách minigame</h2>
+                <button type="button" class="tt-btn is-primary is-sm" id="new-mg-btn">+ Tạo minigame</button>
+              </div>
+              <div class="tt-filter-pills is-wrap" id="mg-status-filters" role="group" aria-label="Lọc trạng thái minigame">
+                <button type="button" data-mf="all" aria-pressed="true">Tất cả</button>
+                <button type="button" data-mf="active" aria-pressed="false">Đang chạy</button>
+                <button type="button" data-mf="completed" aria-pressed="false">Đã đạt</button>
+                <button type="button" data-mf="upcoming" aria-pressed="false">Sắp mở</button>
+                <button type="button" data-mf="archived" aria-pressed="false">Đã ẩn</button>
+              </div>
+              <div class="tt-mg-list" id="mg-list"></div>
+            </aside>
+
+            <!-- Right Pane: Preview + Form -->
+            <div class="tt-mg-editor">
+              <div class="tt-preview-box">
+                <div class="tt-preview-head">
+                  <span>XEM TRƯỚC TRỰC TIẾP · TRÊN TRANG TRACK TASK GR VIP</span>
+                  <span class="tt-live-dot" aria-hidden="true"></span>
+                </div>
+                <div class="tt-preview-stage" id="mg-live-preview"></div>
+              </div>
+
+              <form id="mg-form" class="tt-form-card" novalidate>
+                <div class="tt-form-head">
+                  <h2 id="mg-form-title">Tạo minigame KPI mới</h2>
+                  <button type="button" class="tt-btn is-ghost is-sm" id="mg-cancel-btn">Làm mới form</button>
+                </div>
+
+                <div class="tt-form-grid">
+                  <div class="tt-field is-full">
+                    <label for="mg-title-input" class="tt-label">Tên minigame <span class="tt-req">*</span></label>
+                    <input id="mg-title-input" class="tt-input" type="text" maxlength="120" placeholder="Ví dụ: Đưa Marja chạm mốc 100 trang phục" required>
+                  </div>
+
+                  <div class="tt-field is-full">
+                    <label for="mg-desc-input" class="tt-label">Mô tả ngắn</label>
+                    <textarea id="mg-desc-input" class="tt-textarea" rows="2" maxlength="260" placeholder="Mục tiêu ngắn gọn hoặc lời kêu gọi cộng đồng..."></textarea>
+                  </div>
+
+                  <div class="tt-field">
+                    <label for="mg-status-select" class="tt-label">Trạng thái</label>
+                    <select id="mg-status-select" class="tt-select">
+                      <option value="active">Đang diễn ra</option>
+                      <option value="upcoming">Sắp mở</option>
+                      <option value="completed">Đã hoàn thành</option>
+                      <option value="archived">Đã ẩn (chỉ lưu nội bộ)</option>
+                    </select>
+                  </div>
+
+                  <div class="tt-field">
+                    <label for="mg-deadline-input" class="tt-label">Hạn chót (tùy chọn)</label>
+                    <input id="mg-deadline-input" class="tt-input is-mono" type="date">
+                  </div>
+
+                  <div class="tt-field is-full">
+                    <label class="tt-check">
+                      <input id="mg-pinned-input" type="checkbox">
+                      <span>Ghim thử thách này lên đầu danh sách</span>
+                    </label>
+                  </div>
+                </div>
+
+                <fieldset class="tt-fieldset">
+                  <legend>Cấu hình theo dõi KPI</legend>
+                  <div class="tt-form-grid">
+                    <div class="tt-field">
+                      <label for="mg-scope-select" class="tt-label">Phạm vi đếm skin</label>
+                      <select id="mg-scope-select" class="tt-select">
+                        <option value="champions">Theo tướng được chỉ định (1 hoặc nhiều)</option>
+                        <option value="global">Toàn bộ thư viện Hyu Premium</option>
+                      </select>
+                    </div>
+
+                    <div class="tt-field">
+                      <label for="mg-mode-select" class="tt-label">Cách tính tiến độ</label>
+                      <select id="mg-mode-select" class="tt-select">
+                        <option value="total">Tổng số skin hiện có</option>
+                        <option value="delta">Số skin làm thêm từ mốc khởi điểm</option>
+                      </select>
+                    </div>
+
+                    <div class="tt-field is-full" id="mg-champions-field">
+                      <label for="mg-champ-search" class="tt-label">Chọn tướng áp dụng <span class="tt-req">*</span></label>
+                      <div class="tt-selected-chips" id="mg-selected-chips"></div>
+                      <input id="mg-champ-search" class="tt-input" type="search" placeholder="Gõ tên tướng để thêm (VD: Marja, Dolia)..." autocomplete="off">
+                      <div class="tt-champ-results" id="mg-champ-results"></div>
+                    </div>
+
+                    <div class="tt-field" id="mg-baseline-field" hidden>
+                      <label for="mg-baseline-input" class="tt-label">Mốc khởi điểm (baseline)</label>
+                      <div class="tt-inline-group">
+                        <input id="mg-baseline-input" class="tt-input is-num" type="number" min="0" max="99999" value="0">
+                        <button type="button" class="tt-btn is-sm" id="mg-snap-baseline-btn">Chốt hiện tại</button>
+                      </div>
+                    </div>
+
+                    <div class="tt-field">
+                      <label for="mg-target-input" class="tt-label">Mục tiêu cần đạt (Target) <span class="tt-req">*</span></label>
+                      <input id="mg-target-input" class="tt-input is-num" type="number" min="1" max="99999" value="100" required>
+                    </div>
+
+                    <div class="tt-field is-full">
+                      <p class="tt-live-summary" id="mg-live-kpi-summary">Chọn tướng hoặc phạm vi để xem số liệu thật.</p>
+                    </div>
+                  </div>
+
+                  <details class="tt-details">
+                    <summary>Bộ lọc nâng cao (tùy chọn: Skin VN, Hạng, Credit)</summary>
+                    <div class="tt-form-grid tt-details-body">
+                      <div class="tt-field is-full">
+                        <label class="tt-check">
+                          <input id="mg-vn-only-input" type="checkbox">
+                          <span>Chỉ tính trang phục Việt Nam (isVietnameseSkin)</span>
+                        </label>
+                      </div>
+                      <div class="tt-field">
+                        <label for="mg-rank-select" class="tt-label">Chỉ tính hạng skin</label>
+                        <select id="mg-rank-select" class="tt-select">
+                          <option value="">Tất cả các hạng</option>
+                        </select>
+                      </div>
+                      <div class="tt-field">
+                        <label for="mg-credit-select" class="tt-label">Chỉ tính credit nghệ sĩ</label>
+                        <select id="mg-credit-select" class="tt-select">
+                          <option value="">Tất cả nghệ sĩ</option>
+                        </select>
+                      </div>
+                    </div>
+                  </details>
+                </fieldset>
+
+                <fieldset class="tt-fieldset">
+                  <legend>Phần thưởng (Reward)</legend>
+                  <div class="tt-form-grid">
+                    <div class="tt-field">
+                      <label for="mg-reward-tag-input" class="tt-label">Nhãn thưởng ngắn</label>
+                      <input id="mg-reward-tag-input" class="tt-input" type="text" maxlength="40" placeholder="VD: Wallpaper 4K, Giveaway">
+                    </div>
+                    <div class="tt-field">
+                      <label for="mg-reward-title-input" class="tt-label">Tên phần thưởng <span class="tt-req">*</span></label>
+                      <input id="mg-reward-title-input" class="tt-input" type="text" maxlength="120" placeholder="VD: Phát bộ ảnh 4K &amp; mở vote chủ đề mới" required>
+                    </div>
+                    <div class="tt-field is-full">
+                      <label for="mg-reward-detail-input" class="tt-label">Chi tiết / điều kiện nhận (tùy chọn)</label>
+                      <input id="mg-reward-detail-input" class="tt-input" type="text" maxlength="220" placeholder="VD: Công bố ngay khi thanh tiến trình đạt 100%.">
+                    </div>
+                  </div>
+                </fieldset>
+
+                <p class="tt-status" id="mg-form-status" role="status" aria-live="polite"></p>
+                <div class="tt-form-actions">
+                  <button type="submit" class="tt-btn is-primary" id="mg-save-btn">Lưu vào bản nháp</button>
+                  <button type="button" class="tt-btn is-ghost" id="mg-reset-form-btn">Hủy chỉnh sửa</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="./assets/js/task-tracker-core.js?v=20261227-1" defer></script>
+  <script src="./assets/js/admin-tasktrack.js?v=20261227-1" defer></script>
+</body>
+</html>
