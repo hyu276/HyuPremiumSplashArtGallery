@@ -12,7 +12,7 @@ if [ "$changes" = 'assets/js/admin-github.bundle.js' ]; then
 fi
 
 # Standalone GitHub Pages tracker lives on GitHub Pages, not on Vercel.
-if [ "$changes" = 'tracktaskgrvip.html' ]; then
+if printf '%s\n' "$changes" | grep -qx 'tracktaskgrvip.html' && ! printf '%s\n' "$changes" | grep -Eqv '^(tracktaskgrvip[.]html|AGENTS[.]md|Repository Rules/README[.]md|Repository Rules/10-TRACKTASKGRVIP-GITHUB-PAGES[.]md)$'; then
   exit 0
 fi
 
