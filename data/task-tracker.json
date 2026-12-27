@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T16:51:38.610Z",
+  "updatedAt": "2026-12-27T17:07:35.496Z",
   "defaultTarget": 100,
   "championTargets": {},
   "minigames": [
     {
       "id": "1-slot-cho-marja",
       "title": "+1 slot cho Ilumia > Max 101 skins",
-      "description": "",
+      "description": "Số skin trên web của những tướng sau đạt",
       "scopeType": "champions",
       "champions": [
         "Fennik",
@@ -27,7 +27,7 @@
       "rewardTitle": "+1 slot cho Marja",
       "rewardDetail": "",
       "rewardTag": "",
-      "status": "completed",
+      "status": "active",
       "pinned": false,
       "deadline": "",
       "sortOrder": 1
@@ -35,7 +35,7 @@
     {
       "id": "1-slot-cho-dieu-thuyen-max-101-skins",
       "title": "+2 slot cho Điêu Thuyền > Max 102 skins",
-      "description": "",
+      "description": "Số skin trên web của những tướng sau đạt",
       "scopeType": "champions",
       "champions": [
         "Fennik",
@@ -64,7 +64,7 @@
     {
       "id": "1-slot-cho-azzen-ka-max-101-skins",
       "title": "+1 slot cho Azzen'ka > Max 101 skins",
-      "description": "",
+      "description": "Số skin trên web của những tướng sau đạt",
       "scopeType": "champions",
       "champions": [
         "Thane",
