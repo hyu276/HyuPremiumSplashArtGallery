@@ -30,7 +30,8 @@ window.addEventListener('DOMContentLoaded', () => {
     mgFilter: 'all',
     editingMgId: '',
     mgDraft: null,
-    champSearch: ''
+    champSearch: '',
+    champSort: 'least'
   };
 
   function createEmptyMinigame(sortOrder) {
@@ -112,6 +113,8 @@ window.addEventListener('DOMContentLoaded', () => {
     mgChampionsField: document.getElementById('mg-champions-field'),
     mgSelectedChips: document.getElementById('mg-selected-chips'),
     mgChampSearch: document.getElementById('mg-champ-search'),
+    mgChampSort: document.getElementById('mg-champ-sort'),
+    mgChampMeta: document.getElementById('mg-champ-meta'),
     mgChampResults: document.getElementById('mg-champ-results'),
     mgBaselineField: document.getElementById('mg-baseline-field'),
     mgBaselineInput: document.getElementById('mg-baseline-input'),
@@ -356,8 +359,15 @@ window.addEventListener('DOMContentLoaded', () => {
     return { sha: blob.sha, commitSha: commit.sha, branchExists: true };
   }
 
+  function autoPromoteAchievedStatus(minigame) {
+    if (!minigame || minigame.status !== 'active') return minigame;
+    const resolved = T.resolveMinigameProgress(minigame, state.catalogue.publicItems);
+    return resolved.achieved ? { ...minigame, status: 'completed' } : minigame;
+  }
+
   async function publishConfigToGitHub() {
     const clean = T.pruneConfigForSave(state.working);
+    clean.minigames = clean.minigames.map(autoPromoteAchievedStatus);
     clean.updatedAt = new Date().toISOString();
     const jsonText = `${JSON.stringify(clean, null, 2)}\n`;
 
@@ -657,11 +667,28 @@ window.addEventListener('DOMContentLoaded', () => {
     const chosenSet = new Set(selected.map(T.norm));
     const matches = state.catalogue.characters
       .filter((c) => !chosenSet.has(c.normName) && (!q || c.normName.includes(q)))
-      .slice(0, 24);
+      .sort((a, b) => {
+        if (state.champSort === 'most') return b.count - a.count || T.alphaCompare(a.name, b.name);
+        if (state.champSort === 'az') return T.alphaCompare(a.name, b.name);
+        return a.count - b.count || T.alphaCompare(a.name, b.name);
+      });
 
-    el.mgChampResults.innerHTML = matches
-      .map((c) => `<button type="button" class="tt-champ-opt" data-add-champ="${T.esc(c.name)}">+ ${T.esc(c.name)} (${c.count})</button>`)
-      .join('');
+    if (el.mgChampSort) el.mgChampSort.value = state.champSort;
+    if (el.mgChampMeta) {
+      const sortLabel =
+        state.champSort === 'most'
+          ? 'Nhiều skin nhất → Ít nhất'
+          : state.champSort === 'az'
+            ? 'Tên A → Z'
+            : 'Ít skin nhất → Nhiều nhất';
+      el.mgChampMeta.textContent = `${matches.length} tướng · ${sortLabel}`;
+    }
+
+    el.mgChampResults.innerHTML = matches.length
+      ? matches
+          .map((c) => `<button type="button" class="tt-champ-opt" data-add-champ="${T.esc(c.name)}">+ ${T.esc(c.name)} (${c.count})</button>`)
+          .join('')
+      : '<span class="tt-hint">Không tìm thấy tướng phù hợp.</span>';
   }
 
   function renderMinigamePreview() {
@@ -678,23 +705,26 @@ window.addEventListener('DOMContentLoaded', () => {
       btn.setAttribute('aria-pressed', String(btn.getAttribute('data-mf') === state.mgFilter));
     }
     const list = state.working.minigames
-      .map((mg, idx) => ({ mg, idx, resolved: T.resolveMinigameProgress(mg, state.catalogue.publicItems) }))
-      .filter(({ mg }) => state.mgFilter === 'all' || mg.status === state.mgFilter);
+      .map((mg, idx) => {
+        const resolved = T.resolveMinigameProgress(mg, state.catalogue.publicItems);
+        return { mg, idx, resolved, effStatus: T.effectiveCardStatus(resolved) };
+      })
+      .filter(({ effStatus }) => state.mgFilter === 'all' || effStatus === state.mgFilter);
 
     if (!list.length) {
-      el.mgList.innerHTML = '<div class="tt-empty">Chưa có minigame nào. Nhấn "+ Tạo minigame" hoặc điền form bên cạnh.</div>';
+      el.mgList.innerHTML = '<div class="tt-empty">Không có minigame nào ở trạng thái này. Nhấn "+ Tạo minigame" hoặc đổi bộ lọc.</div>';
       return;
     }
 
     const pubJsonById = new Map(state.published.minigames.map((m) => [m.id, JSON.stringify(m)]));
     el.mgList.innerHTML = list
-      .map(({ mg, idx, resolved }) => {
+      .map(({ mg, idx, resolved, effStatus }) => {
         const dirty = pubJsonById.get(mg.id) !== JSON.stringify(mg);
         const sel = state.editingMgId === mg.id;
         return `<div class="tt-mg-row${sel ? ' is-selected' : ''}${dirty ? ' is-dirty' : ''}">
           <div class="tt-mg-row-top">
             <span class="tt-mg-row-title">${mg.pinned ? '📌 ' : ''}${T.esc(mg.title || mg.id)}</span>
-            <span class="tt-pill${mg.status === 'completed' || resolved.achieved ? ' is-achieved' : ''}">${T.esc(T.STATUS_LABELS[mg.status] || mg.status)}</span>
+            <span class="tt-pill${effStatus === 'completed' ? ' is-achieved' : ''}">${T.esc(T.STATUS_LABELS[effStatus] || effStatus)}</span>
           </div>
           <div class="tt-mg-row-meta">${resolved.current}/${resolved.target} (${resolved.rawPercent}%) · Thưởng: ${T.esc(mg.rewardTitle || '—')}</div>
           <div class="tt-mg-row-actions">
@@ -743,7 +773,9 @@ window.addEventListener('DOMContentLoaded', () => {
     if (!d.rewardTitle.trim()) return setStatus(el.mgFormStatus, 'Vui lòng nhập tên phần thưởng.', 'err');
 
     const id = state.editingMgId || uniqueMinigameId(d.title, '');
-    const record = T.normalizeMinigame({ ...d, id, target: targetNum }, state.working.minigames.length);
+    const normalized = T.normalizeMinigame({ ...d, id, target: targetNum }, state.working.minigames.length);
+    const record = autoPromoteAchievedStatus(normalized);
+    const autoCompleted = normalized.status === 'active' && record.status === 'completed';
 
     if (state.editingMgId) {
       state.working.minigames = state.working.minigames.map((m) => (m.id === state.editingMgId ? record : m));
@@ -755,9 +787,16 @@ window.addEventListener('DOMContentLoaded', () => {
     refreshDirtyUi();
     state.editingMgId = record.id;
     state.mgDraft = T.normalizeMinigame(record, 0);
+    el.mgStatusSelect.value = record.status;
     renderMinigamesList();
     renderMinigamePreview();
-    setStatus(el.mgFormStatus, 'Đã lưu minigame vào bản nháp. Nhấn "Xuất bản thay đổi" ở trên cùng để đẩy lên trang công khai.', 'ok');
+    setStatus(
+      el.mgFormStatus,
+      autoCompleted
+        ? 'Nhiệm vụ đã đạt KPI nên tự chuyển sang trạng thái Đã đạt. Nhấn "Xuất bản thay đổi" để cập nhật trang công khai.'
+        : 'Đã lưu minigame vào bản nháp. Nhấn "Xuất bản thay đổi" ở trên cùng để đẩy lên trang công khai.',
+      'ok'
+    );
   }
 
   /* ---- Data Loading & Auth Flow ---- */
@@ -1039,9 +1078,15 @@ window.addEventListener('DOMContentLoaded', () => {
     if (editBtn) {
       const found = state.working.minigames.find((m) => m.id === editBtn.getAttribute('data-mg-edit'));
       if (found) {
+        const promoted = autoPromoteAchievedStatus(found);
+        const wasPromoted = promoted.status !== found.status;
         state.editingMgId = found.id;
-        state.mgDraft = T.normalizeMinigame(found, 0);
-        setStatus(el.mgFormStatus, '', '');
+        state.mgDraft = T.normalizeMinigame(promoted, 0);
+        setStatus(
+          el.mgFormStatus,
+          wasPromoted ? 'Nhiệm vụ này đã đạt KPI và tự chuyển sang trạng thái Đã đạt.' : '',
+          wasPromoted ? 'ok' : ''
+        );
         syncDraftToForm();
         renderMinigamesList();
       }
@@ -1104,6 +1149,13 @@ window.addEventListener('DOMContentLoaded', () => {
     state.champSearch = e.target.value;
     renderChampionPicker();
   });
+
+  if (el.mgChampSort) {
+    el.mgChampSort.addEventListener('change', (e) => {
+      state.champSort = e.target.value || 'least';
+      renderChampionPicker();
+    });
+  }
 
   el.mgChampionsField.addEventListener('click', (e) => {
     const addBtn = e.target.closest('[data-add-champ]');

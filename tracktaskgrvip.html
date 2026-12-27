@@ -1028,7 +1028,6 @@
       </div>
       <div class="header-actions">
         <button type="button" class="btn-ghost" id="refresh-btn">Làm mới</button>
-        <a class="btn-ghost" href="./admintasktrack.html">Quản trị ↗</a>
         <a class="btn-ghost" href="https://hyupremium.vercel.app/champions" target="_blank" rel="noopener noreferrer">Web Vercel ↗</a>
       </div>
     </header>
@@ -1095,7 +1094,7 @@
     </div>
   </div>
 
-  <script src="./assets/js/task-tracker-core.js?v=20261227-1" defer></script>
+  <script src="./assets/js/task-tracker-core.js?v=20261227-2" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       'use strict';
@@ -1254,7 +1253,7 @@
         const filterDefs = [
           ['all', `Tất cả (${counts.all})`],
           ['active', `Đang diễn ra (${counts.active})`],
-          ['completed', `Đã đạt mốc (${counts.completed})`],
+          ['completed', `Đã đạt (${counts.completed})`],
           ['upcoming', `Sắp mở (${counts.upcoming})`]
         ].filter(([key]) => key === 'all' || counts[key] > 0);
 
@@ -1273,8 +1272,7 @@
           el.minigamesContainer.innerHTML = `
             <div class="state-msg">
               <strong>Chưa có minigame KPI nào</strong>
-              <p>Hãy mở trang quản trị để tạo thử thách theo dõi tiến độ và gắn phần thưởng cho các tướng.</p>
-              <a class="btn-ghost" href="./admintasktrack.html">Mở Admin Task Track ↗</a>
+              <p>Các thử thách theo dõi tiến độ skin và phần thưởng sẽ sớm được cập nhật tại đây.</p>
             </div>`;
           return;
         }

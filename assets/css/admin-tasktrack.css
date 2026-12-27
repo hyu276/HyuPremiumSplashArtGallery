@@ -932,11 +932,36 @@ code {
   line-height: 1;
 }
 
+.tt-picker-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tt-picker-controls .tt-input {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.tt-picker-sort {
+  width: auto;
+  min-width: 205px;
+  flex: none;
+}
+
+.tt-picker-meta {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .tt-champ-results {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
-  max-height: 132px;
+  max-height: 168px;
   overflow-y: auto;
   margin-top: 8px;
 }
@@ -1150,6 +1175,7 @@ code {
   .tt-top-right { width: 100%; justify-content: flex-start; }
   .tt-targets-head { padding: 14px; }
   .tt-form-card { padding: 14px; }
+  .tt-picker-sort { width: 100%; min-width: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
