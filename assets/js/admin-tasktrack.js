@@ -531,16 +531,20 @@ window.addEventListener('DOMContentLoaded', () => {
         const presetsHtml = PRESETS.map(
           (val) => `<button type="button" class="tt-preset-btn${p.target === val ? ' is-active' : ''}" data-preset="${val}" data-char-name="${T.esc(c.name)}">${val}</button>`
         ).join('');
-        const statusPill = p.achieved
-          ? '<span class="tt-pill is-achieved">Đạt mốc</span>'
-          : p.isCustomTarget
-            ? '<span class="tt-pill is-custom">Tùy chỉnh</span>'
-            : '<span class="tt-pill">Mặc định</span>';
+        const isOver = p.overflow > 0;
+        const barClass = isOver ? 'is-over' : p.achieved ? 'is-achieved' : '';
+        const statusPill = isOver
+          ? `<span class="tt-pill is-over">Vượt mốc +${p.overflow}</span>`
+          : p.achieved
+            ? '<span class="tt-pill is-achieved">Đạt mốc</span>'
+            : p.isCustomTarget
+              ? '<span class="tt-pill is-custom">Tùy chỉnh</span>'
+              : '<span class="tt-pill">Mặc định</span>';
 
         return `<tr class="${dirtyClass.trim()}" data-row-char="${T.esc(c.name)}">
           <td><input type="checkbox" data-sel-char="${T.esc(c.name)}" aria-label="Chọn ${T.esc(c.name)}"${checked}></td>
           <td><div class="tt-char-cell">${thumbHtml}<span class="tt-char-name">${T.esc(c.name)}</span></div></td>
-          <td class="tt-num-cell">${c.count}</td>
+          <td class="tt-num-cell${isOver ? ' is-over' : ''}">${c.count}</td>
           <td class="tt-td-target">
             <div class="tt-target-editor">
               <input type="number" min="1" max="9999" step="1" class="tt-input is-num${err ? ' is-invalid' : ''}" data-target-input="${T.esc(c.name)}" value="${p.target}" aria-label="Mục tiêu của ${T.esc(c.name)}">
@@ -550,8 +554,8 @@ window.addEventListener('DOMContentLoaded', () => {
             </div>
           </td>
           <td class="tt-td-prog tt-prog-cell">
-            <div class="tt-prog-top"><span>${c.count}/${p.target}</span><span>${p.rawPercent}%</span></div>
-            <div class="tt-bar"><i class="${p.achieved ? 'is-achieved' : ''}" style="width:${p.percent}%"></i></div>
+            <div class="tt-prog-top${isOver ? ' is-over' : ''}"><span>${c.count}/${p.target}</span><span>${p.rawPercent}%</span></div>
+            <div class="tt-bar"><i class="${barClass}" style="width:${p.percent}%"></i></div>
           </td>
           <td class="tt-td-status">${statusPill}</td>
         </tr>`;
@@ -894,6 +898,7 @@ window.addEventListener('DOMContentLoaded', () => {
       state.remoteSha = result.sha;
       state.branchExists = result.branchExists;
       clearLocalDraft();
+      if (typeof T.savePublishedCache === 'function') T.savePublishedCache(result.clean);
       setBanner(`Đã xuất bản thành công vào nhánh ${T.CONFIG_BRANCH} (commit ${result.commitSha.slice(0, 7)}). Không kích hoạt build Vercel.`, 'ok');
       renderTargetsTable();
       renderMinigamesList();

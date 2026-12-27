@@ -642,6 +642,8 @@ code {
   white-space: nowrap;
 }
 
+.tt-num-cell.is-over { color: var(--danger); }
+
 .tt-target-editor {
   display: flex;
   flex-wrap: wrap;
@@ -696,6 +698,8 @@ code {
   font-variant-numeric: tabular-nums;
 }
 
+.tt-prog-top.is-over span:first-child { color: var(--danger); font-weight: 700; }
+
 .tt-bar {
   height: 5px;
   border-radius: 999px;
@@ -710,6 +714,7 @@ code {
 }
 
 .tt-bar i.is-achieved { background: var(--ok); }
+.tt-bar i.is-over { background: var(--danger); }
 
 .tt-pill {
   display: inline-flex;
@@ -726,6 +731,7 @@ code {
 
 .tt-pill.is-custom { color: var(--warn); background: var(--warn-dim); border-color: var(--warn-border); }
 .tt-pill.is-achieved { color: var(--ok); background: var(--ok-dim); border-color: var(--ok-border); }
+.tt-pill.is-over { color: var(--danger); background: var(--danger-dim); border-color: var(--danger-border); }
 
 /* Minigame Studio Split */
 .tt-mg-studio {
