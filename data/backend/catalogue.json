@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-27T06:49:59.110Z",
+  "generatedAt": "2026-12-27T07:07:01.635Z",
   "items": [
     {
       "id": "anh-ao-kiem-vu",
@@ -85392,53 +85392,6 @@
       "skinline": "Boy phố"
     },
     {
-      "id": "than-thoai-3",
-      "name": "Thần Thoại",
-      "description": "",
-      "category": "Yue",
-      "rank": "SS",
-      "rankOrder": 3,
-      "credit": "Sol",
-      "universes": [],
-      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/yue-than-thoai-8747c71a9fa1f307-1600w.webp",
-      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/yue-than-thoai-8747c71a9fa1f307-1600w.webp",
-      "variants": {
-        "640": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/yue-than-thoai-8747c71a9fa1f307-640w.webp",
-          "width": 640,
-          "height": 360,
-          "bytes": 54928,
-          "mimeType": "image/webp"
-        },
-        "960": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/yue-than-thoai-8747c71a9fa1f307-960w.webp",
-          "width": 960,
-          "height": 540,
-          "bytes": 98392,
-          "mimeType": "image/webp"
-        },
-        "1600": {
-          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/yue-than-thoai-8747c71a9fa1f307-1600w.webp",
-          "width": 1600,
-          "height": 900,
-          "bytes": 198648,
-          "mimeType": "image/webp"
-        }
-      },
-      "expanded": {
-        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/yue-than-thoai-8747c71a9fa1f307.jpg",
-        "width": 2720,
-        "height": 1530,
-        "bytes": 790419,
-        "mimeType": "image/jpeg",
-        "sha256": "89f6823a7766c2a0a89335dce82fdc077985e923b0b483c8fe9382097140f7dc"
-      },
-      "tags": [],
-      "hidden": false,
-      "isVietnameseSkin": false,
-      "updatedAt": "2026-12-27T06:49:59.076Z"
-    },
-    {
       "id": "than-tien-vu-tru",
       "name": "Thần Tiễn Vũ Trụ",
       "description": "",
@@ -85484,6 +85437,53 @@
       "hidden": false,
       "isVietnameseSkin": false,
       "updatedAt": "2026-12-09T16:38:49.620Z"
+    },
+    {
+      "id": "than-thoai-3",
+      "name": "Tiên thố thượng dương",
+      "description": "",
+      "category": "Yue",
+      "rank": "SS",
+      "rankOrder": 3,
+      "credit": "Sol",
+      "universes": [],
+      "image": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/yue-than-thoai-8747c71a9fa1f307-1600w.webp",
+      "thumbnail": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/yue-than-thoai-8747c71a9fa1f307-1600w.webp",
+      "variants": {
+        "640": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/yue-than-thoai-8747c71a9fa1f307-640w.webp",
+          "width": 640,
+          "height": 360,
+          "bytes": 54928,
+          "mimeType": "image/webp"
+        },
+        "960": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/yue-than-thoai-8747c71a9fa1f307-960w.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 98392,
+          "mimeType": "image/webp"
+        },
+        "1600": {
+          "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/yue-than-thoai-8747c71a9fa1f307-1600w.webp",
+          "width": 1600,
+          "height": 900,
+          "bytes": 198648,
+          "mimeType": "image/webp"
+        }
+      },
+      "expanded": {
+        "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/yue-than-thoai-8747c71a9fa1f307.jpg",
+        "width": 2720,
+        "height": 1530,
+        "bytes": 790419,
+        "mimeType": "image/jpeg",
+        "sha256": "89f6823a7766c2a0a89335dce82fdc077985e923b0b483c8fe9382097140f7dc"
+      },
+      "tags": [],
+      "hidden": false,
+      "isVietnameseSkin": false,
+      "updatedAt": "2026-12-27T07:05:45.231Z"
     },
     {
       "id": "truyen-thuyet-chu-tuoc",
