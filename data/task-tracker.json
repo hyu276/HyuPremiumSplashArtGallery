@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T10:51:15.622Z",
+  "updatedAt": "2026-12-28T10:52:30.523Z",
   "defaultTarget": 100,
   "championTargets": {},
   "minigames": [
@@ -222,7 +222,7 @@
     },
     {
       "id": "20-slot-cho-dieu-thuyen-max-120-skins",
-      "title": "+20 slot cho Điêu Thuyền > Max 120 skins",
+      "title": "+20 slot cho Azzen'ka > Max 120 skins",
       "description": "",
       "scopeType": "champions",
       "champions": [
