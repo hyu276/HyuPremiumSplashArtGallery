@@ -15,6 +15,14 @@
   const VALID_STATUSES = new Set(['active', 'completed', 'upcoming', 'archived']);
   const VALID_REWARD_TYPES = new Set(['expand_limit', 'other']);
   const VALID_BULLETIN_TONES = new Set(['info', 'event', 'reward', 'alert']);
+  const VALID_DIFFICULTIES = new Set(['easy', 'medium', 'hard', 'hell']);
+  const DIFFICULTY_ORDER = { easy: 1, medium: 2, hard: 3, hell: 4 };
+  const DIFFICULTY_LABELS = {
+    easy: 'Dễ',
+    medium: 'Vừa',
+    hard: 'Khó',
+    hell: 'Địa ngục'
+  };
   const STATUS_PRIORITY = { active: 0, upcoming: 1, completed: 2, archived: 3 };
   const STATUS_LABELS = {
     active: 'Đang diễn ra',
@@ -259,6 +267,7 @@
   function normalizeMinigame(raw, index) {
     const src = raw && typeof raw === 'object' ? raw : {};
     const status = VALID_STATUSES.has(src.status) ? src.status : 'active';
+    const difficulty = VALID_DIFFICULTIES.has(src.difficulty) ? src.difficulty : '';
     const scopeType = src.scopeType === 'global' ? 'global' : 'champions';
     const countMode = src.countMode === 'delta' ? 'delta' : 'total';
     const fallbackId = `minigame-${index + 1}`;
@@ -288,6 +297,7 @@
       rewardDetail: String(src.rewardDetail || '').trim(),
       rewardTag: String(src.rewardTag || '').trim(),
       status,
+      difficulty,
       pinned: Boolean(src.pinned),
       deadline: /^\d{4}-\d{2}-\d{2}$/.test(String(src.deadline || '').trim()) ? String(src.deadline).trim() : '',
       sortOrder: sanitizeNonNegativeInt(src.sortOrder, index + 1)
@@ -638,6 +648,37 @@
     return list;
   }
 
+  function suggestMinigameDifficulty(minigame) {
+    const mg = minigame || {};
+    const target = sanitizePositiveInt(mg.target, DEFAULT_TARGET);
+    const champCount = mg.scopeType === 'global' ? 1 : Math.max(1, (mg.champions || []).length);
+    const totalReq = mg.scopeType === 'global' ? target : champCount * target;
+    const effort = mg.countMode === 'delta' ? Math.round(totalReq * 1.45) : totalReq;
+    let level = 'easy';
+    if (effort >= 1000 || champCount >= 25) level = 'hell';
+    else if (effort >= 250 || champCount >= 8) level = 'hard';
+    else if (effort >= 80) level = 'medium';
+    return { level, label: DIFFICULTY_LABELS[level], totalReq, champCount, effort };
+  }
+
+  function difficultyIconSvg(difficulty) {
+    if (difficulty === 'hell') {
+      return '<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0.8 7.45 4.55 11.2 6 7.45 7.45 6 11.2 4.55 7.45 0.8 6 4.55 4.55Z"/></svg>';
+    }
+    const lit = difficulty === 'hard' ? 3 : difficulty === 'medium' ? 2 : 1;
+    const o1 = lit >= 1 ? '1' : '0.26';
+    const o2 = lit >= 2 ? '1' : '0.26';
+    const o3 = lit >= 3 ? '1' : '0.26';
+    return `<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="1" y="7" width="2.4" height="4" rx="0.7" opacity="${o1}"/><rect x="4.8" y="4.5" width="2.4" height="6.5" rx="0.7" opacity="${o2}"/><rect x="8.6" y="1.5" width="2.4" height="9.5" rx="0.7" opacity="${o3}"/></svg>`;
+  }
+
+  function renderDifficultyBadgeHtml(difficulty, extraClass) {
+    if (!VALID_DIFFICULTIES.has(difficulty)) return '';
+    const label = DIFFICULTY_LABELS[difficulty];
+    const cls = extraClass ? ` ${extraClass}` : '';
+    return `<span class="mg-diff is-${esc(difficulty)}${cls}" title="Độ khó: ${esc(label)}">${difficultyIconSvg(difficulty)}<span class="mg-diff-text">${esc(label)}</span></span>`;
+  }
+
   function statusIconSvg(status) {
     if (status === 'completed') {
       return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
@@ -891,12 +932,18 @@
       ? renderExpandLimitRewardHtml(resolved, status, opts)
       : renderClassicRewardHtml(mg);
 
+    const diff = VALID_DIFFICULTIES.has(mg.difficulty) ? mg.difficulty : '';
+    const diffClass = diff ? ` is-diff-${esc(diff)}` : '';
+    const diffAttr = diff ? ` data-difficulty="${esc(diff)}"` : '';
+    const diffBadgeHtml = renderDifficultyBadgeHtml(diff);
+
     return `
-      <article class="mg-card is-${esc(status)}${mg.pinned ? ' is-pinned' : ''}" data-minigame-id="${esc(mg.id)}">
+      <article class="mg-card is-${esc(status)}${mg.pinned ? ' is-pinned' : ''}${diffClass}" data-minigame-id="${esc(mg.id)}"${diffAttr}>
         <div class="mg-card-body">
           <div class="mg-top">
             <div class="mg-badges">
               <span class="mg-status is-${esc(status)}">${statusIconSvg(status)}<span>${esc(label)}</span></span>
+              ${diffBadgeHtml}
               ${mg.pinned ? '<span class="mg-pin">Ghim</span>' : ''}
             </div>
             ${deadlineText ? `<span class="mg-deadline">Hạn ${esc(deadlineText)}</span>` : ''}
@@ -1043,6 +1090,8 @@
     DEFAULT_TARGET,
     STATUS_LABELS,
     BULLETIN_TONE_LABELS,
+    DIFFICULTY_LABELS,
+    DIFFICULTY_ORDER,
     slug,
     norm,
     alphaCompare,
@@ -1081,6 +1130,8 @@
     isBulletinVisible,
     getPublicBulletins,
     renderBulletinBoardHtml,
+    suggestMinigameDifficulty,
+    renderDifficultyBadgeHtml,
     renderMinigameCardHtml,
     savePublishedCache,
     fetchCatalogue,

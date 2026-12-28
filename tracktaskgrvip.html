@@ -565,6 +565,79 @@
       color: var(--bg);
     }
 
+    .mg-subtoolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 12px;
+      padding: 0 0 14px;
+    }
+
+    .mg-diff-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mg-diff-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 5px 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text-soft);
+      font-size: 12px;
+      font-weight: 700;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+    }
+
+    .mg-diff-filter-btn:hover { border-color: var(--text-muted); color: var(--text); }
+    .mg-diff-filter-btn[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+
+    .mg-diff-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex: none;
+    }
+
+    .mg-diff-dot.is-easy { background: #3dd68c; }
+    .mg-diff-dot.is-medium { background: #f5c451; }
+    .mg-diff-dot.is-hard { background: #ff636b; }
+    .mg-diff-dot.is-hell { background: linear-gradient(125deg, #c8a2ff 0%, #99b8ff 50%, #67e8ff 100%); }
+
+    .mg-diff-filter-btn.is-easy { border-color: rgba(88, 214, 141, 0.36); color: #a6f7c8; }
+    .mg-diff-filter-btn.is-medium { border-color: rgba(245, 196, 81, 0.38); color: #ffe38f; }
+    .mg-diff-filter-btn.is-hard { border-color: rgba(255, 107, 114, 0.42); color: #ffadb2; }
+    .mg-diff-filter-btn.is-hell { border-color: rgba(162, 184, 255, 0.48); color: #e6e9ff; }
+
+    .mg-diff-filter-btn.is-easy[aria-pressed="true"] { background: #4ade80; border-color: #4ade80; color: #05160c; }
+    .mg-diff-filter-btn.is-medium[aria-pressed="true"] { background: #f5c451; border-color: #f5c451; color: #191203; }
+    .mg-diff-filter-btn.is-hard[aria-pressed="true"] { background: #ff6b72; border-color: #ff6b72; color: #1f0507; }
+    .mg-diff-filter-btn.is-hell[aria-pressed="true"] {
+      background: linear-gradient(120deg, #c8a2ff 0%, #99b8ff 48%, #67e8ff 100%);
+      border-color: rgba(224, 240, 255, 0.82);
+      color: #070a14;
+    }
+    .mg-diff-filter-btn[aria-pressed="true"] .mg-diff-dot { background: currentColor; }
+
+    .mg-sort-select {
+      min-height: 34px;
+      padding: 5px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
     .mg-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -576,6 +649,7 @@
     }
 
     .mg-card {
+      position: relative;
       display: flex;
       flex-direction: column;
       border: 1px solid var(--line);
@@ -587,6 +661,28 @@
 
     .mg-card.is-completed { border-color: var(--ok-border); }
     .mg-card.is-pinned { box-shadow: inset 0 2px 0 var(--brand); }
+    .mg-card.is-pinned[data-difficulty] { box-shadow: none; }
+    .mg-card[data-difficulty]::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .mg-card.is-diff-easy::before { background: #3dd68c; }
+    .mg-card.is-diff-medium::before { background: #f5c451; }
+    .mg-card.is-diff-hard::before { background: #ff636b; }
+    .mg-card.is-diff-hell {
+      border-color: rgba(162, 184, 255, 0.38);
+      box-shadow: inset 0 1px 0 rgba(200, 162, 255, 0.16);
+    }
+    .mg-card.is-diff-hell::before {
+      height: 3px;
+      background: linear-gradient(90deg, #c8a2ff 0%, #99b8ff 48%, #67e8ff 100%);
+    }
 
     .mg-card-body {
       padding: 18px 18px 16px;
@@ -634,6 +730,54 @@
       color: var(--ok);
       background: var(--ok-dim);
       border-color: var(--ok-border);
+    }
+
+    .mg-diff {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .mg-diff.is-compact {
+      padding: 2px 8px;
+      gap: 4px;
+    }
+
+    .mg-diff svg { flex: none; }
+
+    .mg-diff.is-easy {
+      color: #a6f7c8;
+      background: rgba(34, 197, 94, 0.18);
+      border-color: rgba(88, 214, 141, 0.52);
+    }
+
+    .mg-diff.is-medium {
+      color: #ffe38f;
+      background: rgba(245, 196, 81, 0.18);
+      border-color: rgba(245, 196, 81, 0.54);
+    }
+
+    .mg-diff.is-hard {
+      color: #ffadb2;
+      background: rgba(239, 68, 68, 0.22);
+      border-color: rgba(255, 107, 114, 0.58);
+    }
+
+    .mg-diff.is-hell {
+      color: #070a14;
+      font-weight: 800;
+      background: linear-gradient(120deg, #c8a2ff 0%, #99b8ff 48%, #67e8ff 100%);
+      border-color: rgba(224, 240, 255, 0.78);
+      box-shadow: 0 0 10px rgba(153, 184, 255, 0.22);
     }
 
     .mg-pin {
@@ -1035,14 +1179,22 @@
 
     .drawer-kpi-top {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px 8px;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--brand);
+    }
+
+    .drawer-kpi-label {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
     }
 
     .drawer-kpi-title {
@@ -1572,6 +1724,14 @@
           </div>
           <div class="mg-filters" id="mg-filters" role="group" aria-label="Lọc thử thách"></div>
         </div>
+        <div class="mg-subtoolbar" id="mg-subtoolbar" hidden>
+          <div class="mg-diff-filters" id="mg-diff-filters" role="group" aria-label="Lọc theo độ khó"></div>
+          <select class="mg-sort-select" id="mg-sort-select" aria-label="Sắp xếp thử thách">
+            <option value="default">Sắp xếp: Mặc định</option>
+            <option value="diff-asc">Độ khó: Dễ → Địa ngục</option>
+            <option value="diff-desc">Độ khó: Địa ngục → Dễ</option>
+          </select>
+        </div>
         <div id="minigames-container">
           <div class="state-msg">Đang tải danh sách thử thách...</div>
         </div>
@@ -1592,7 +1752,7 @@
     </div>
   </div>
 
-  <script src="./assets/js/task-tracker-core.js?v=20261228-2" defer></script>
+  <script src="./assets/js/task-tracker-core.js?v=20261228-3" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       'use strict';
@@ -1615,6 +1775,8 @@
         sort: 'most',
         query: '',
         mgFilter: 'all',
+        mgDiffFilter: 'all',
+        mgSort: 'default',
         lastTrigger: null
       };
 
@@ -1635,6 +1797,9 @@
         sortAzBtn: document.getElementById('sort-az-btn'),
         listContainer: document.getElementById('list-container'),
         mgFilters: document.getElementById('mg-filters'),
+        mgSubtoolbar: document.getElementById('mg-subtoolbar'),
+        mgDiffFilters: document.getElementById('mg-diff-filters'),
+        mgSortSelect: document.getElementById('mg-sort-select'),
         minigamesContainer: document.getElementById('minigames-container'),
         drawerBackdrop: document.getElementById('drawer-backdrop'),
         drawerTitle: document.getElementById('drawer-title'),
@@ -1677,6 +1842,7 @@
             <div class="mg-banner-info">
               <div class="mg-banner-line">
                 <span class="mg-banner-dot" aria-hidden="true"></span>
+                ${T.renderDifficultyBadgeHtml(top.minigame.difficulty, 'is-compact')}
                 <span>${T.esc(top.minigame.title)}</span>
                 <span class="mg-banner-ratio">${T.esc(T.formatCompactProgress(top))}</span>
               </div>
@@ -1772,10 +1938,12 @@
       function renderMinigames() {
         const all = state.publicMinigames;
         const counts = { all: all.length, active: 0, completed: 0, upcoming: 0, expand: 0 };
+        const diffCounts = { all: all.length, easy: 0, medium: 0, hard: 0, hell: 0 };
         for (const r of all) {
           const st = T.effectiveCardStatus(r);
           if (counts[st] !== undefined) counts[st] += 1;
           if (T.isExpandRewardActive(r.minigame)) counts.expand += 1;
+          if (diffCounts[r.minigame.difficulty] !== undefined) diffCounts[r.minigame.difficulty] += 1;
         }
         el.tabMinigamesCount.textContent = String(counts.active || all.length);
 
@@ -1788,6 +1956,7 @@
         ].filter(([key]) => key === 'all' || counts[key] > 0);
 
         if (state.mgFilter !== 'all' && !counts[state.mgFilter]) state.mgFilter = 'all';
+        if (state.mgDiffFilter !== 'all' && !diffCounts[state.mgDiffFilter]) state.mgDiffFilter = 'all';
 
         el.mgFilters.innerHTML = all.length
           ? filterDefs
@@ -1798,6 +1967,26 @@
               .join('')
           : '';
 
+        const hasAnyDiff = diffCounts.easy + diffCounts.medium + diffCounts.hard + diffCounts.hell > 0;
+        if (el.mgSubtoolbar) el.mgSubtoolbar.hidden = !all.length || !hasAnyDiff;
+        if (el.mgDiffFilters && hasAnyDiff) {
+          const diffDefs = [
+            ['all', `Mọi độ khó (${diffCounts.all})`],
+            ['easy', `Dễ (${diffCounts.easy})`],
+            ['medium', `Vừa (${diffCounts.medium})`],
+            ['hard', `Khó (${diffCounts.hard})`],
+            ['hell', `Địa ngục (${diffCounts.hell})`]
+          ].filter(([key]) => key === 'all' || diffCounts[key] > 0);
+          el.mgDiffFilters.innerHTML = diffDefs
+            .map(([key, label]) => {
+              const cls = key === 'all' ? '' : ` is-${key}`;
+              const dot = key === 'all' ? '' : `<span class="mg-diff-dot is-${key}" aria-hidden="true"></span>`;
+              return `<button type="button" class="mg-diff-filter-btn${cls}" data-mg-diff="${key}" aria-pressed="${state.mgDiffFilter === key}">${dot}<span>${T.esc(label)}</span></button>`;
+            })
+            .join('');
+        }
+        if (el.mgSortSelect) el.mgSortSelect.value = state.mgSort;
+
         if (!all.length) {
           el.minigamesContainer.innerHTML = `
             <div class="state-msg">
@@ -1807,15 +1996,39 @@
           return;
         }
 
-        const visible = state.mgFilter === 'all'
-          ? all
+        let visible = state.mgFilter === 'all'
+          ? [...all]
           : state.mgFilter === 'expand'
             ? all.filter((r) => T.isExpandRewardActive(r.minigame))
             : all.filter((r) => T.effectiveCardStatus(r) === state.mgFilter);
 
+        if (state.mgDiffFilter !== 'all') {
+          visible = visible.filter((r) => r.minigame.difficulty === state.mgDiffFilter);
+        }
+
+        if (state.mgSort === 'diff-asc' || state.mgSort === 'diff-desc') {
+          const dir = state.mgSort === 'diff-asc' ? 1 : -1;
+          visible.sort((a, b) => {
+            const oa = T.DIFFICULTY_ORDER[a.minigame.difficulty] || 0;
+            const ob = T.DIFFICULTY_ORDER[b.minigame.difficulty] || 0;
+            if (!oa && ob) return 1;
+            if (oa && !ob) return -1;
+            if (oa !== ob) return (oa - ob) * dir;
+            return a.minigame.sortOrder - b.minigame.sortOrder || T.alphaCompare(a.minigame.title, b.minigame.title);
+          });
+        }
+
         if (!visible.length) {
           el.minigamesContainer.innerHTML =
-            '<div class="state-msg"><p>Không có thử thách nào ở trạng thái này.</p></div>';
+            '<div class="state-msg"><p>Không có thử thách nào khớp bộ lọc hiện tại.</p><button type="button" class="btn-ghost" id="clear-mg-filters-btn">Xóa bộ lọc</button></div>';
+          const resetBtn = document.getElementById('clear-mg-filters-btn');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+              state.mgFilter = 'all';
+              state.mgDiffFilter = 'all';
+              renderMinigames();
+            });
+          }
           return;
         }
 
@@ -1884,7 +2097,7 @@
           .map(
             (r) => `
             <button type="button" class="drawer-kpi is-reward-target" data-goto-minigames="1">
-              <span class="drawer-kpi-top"><span>Thưởng mở rộng +${r.minigame.expandReward.amount} suất cho ${T.esc(ch.name)}</span><span>${T.esc(T.formatCompactProgress(r))} →</span></span>
+              <span class="drawer-kpi-top"><span class="drawer-kpi-label"><span>Thưởng mở rộng +${r.minigame.expandReward.amount} suất</span>${T.renderDifficultyBadgeHtml(r.minigame.difficulty, 'is-compact')}</span><span>${T.esc(T.formatCompactProgress(r))} →</span></span>
               <span class="drawer-kpi-title">${T.esc(r.minigame.title)}</span>
               <span class="drawer-kpi-meta">Đạt mục tiêu sẽ nâng giới hạn ${p.target} → ${p.target + r.minigame.expandReward.amount} trang phục</span>
             </button>`
@@ -1896,7 +2109,7 @@
           .map(
             (r) => `
             <button type="button" class="drawer-kpi" data-goto-minigames="1">
-              <span class="drawer-kpi-top"><span>Thử thách đang diễn ra</span><span>${T.esc(T.formatCompactProgress(r))} →</span></span>
+              <span class="drawer-kpi-top"><span class="drawer-kpi-label"><span>Thử thách đang diễn ra</span>${T.renderDifficultyBadgeHtml(r.minigame.difficulty, 'is-compact')}</span><span>${T.esc(T.formatCompactProgress(r))} →</span></span>
               <span class="drawer-kpi-title">${T.esc(r.minigame.title)}</span>
               <span class="drawer-kpi-meta">Thưởng: ${T.esc(T.formatRewardLabel(r.minigame))}</span>
             </button>`
@@ -1978,6 +2191,20 @@
         state.mgFilter = btn.getAttribute('data-mg-filter') || 'all';
         renderMinigames();
       });
+      if (el.mgDiffFilters) {
+        el.mgDiffFilters.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-mg-diff]');
+          if (!btn) return;
+          state.mgDiffFilter = btn.getAttribute('data-mg-diff') || 'all';
+          renderMinigames();
+        });
+      }
+      if (el.mgSortSelect) {
+        el.mgSortSelect.addEventListener('change', (e) => {
+          state.mgSort = e.target.value || 'default';
+          renderMinigames();
+        });
+      }
       document.addEventListener('click', (e) => {
         const bbToggle = e.target.closest('[data-bb-toggle]');
         if (bbToggle) {
