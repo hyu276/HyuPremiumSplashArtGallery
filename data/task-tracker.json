@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T05:12:46.054Z",
+  "updatedAt": "2026-12-28T05:15:08.291Z",
   "defaultTarget": 100,
   "championTargets": {},
   "minigames": [
@@ -146,6 +146,41 @@
       "pinned": true,
       "deadline": "",
       "sortOrder": 4
+    },
+    {
+      "id": "10-slot-cho-dolia-max-110-slots",
+      "title": "+10 slot cho Dolia > Max 110 slots",
+      "description": "",
+      "scopeType": "champions",
+      "champions": [
+        "Flowborn",
+        "Kaine",
+        "Paine",
+        "Taara",
+        "Tachi"
+      ],
+      "countMode": "total",
+      "baselineCount": 0,
+      "championBaselines": {},
+      "target": 16,
+      "filters": {
+        "vietnameseOnly": false,
+        "rank": "",
+        "credit": ""
+      },
+      "rewardType": "expand_limit",
+      "expandReward": {
+        "champion": "Dolia",
+        "amount": 10,
+        "autoApply": true
+      },
+      "rewardTitle": "",
+      "rewardDetail": "",
+      "rewardTag": "",
+      "status": "active",
+      "pinned": false,
+      "deadline": "",
+      "sortOrder": 5
     }
   ],
   "bulletins": [
