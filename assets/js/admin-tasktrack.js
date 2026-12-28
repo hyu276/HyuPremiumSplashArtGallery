@@ -21,6 +21,7 @@ window.addEventListener('DOMContentLoaded', () => {
     published: T.createDefaultConfig(),
     working: T.createDefaultConfig(),
     catalogue: { characters: [], publicItems: [], ranks: [], credits: [], totalSkins: 0, generatedAt: '' },
+    charactersByNorm: new Map(),
     activeTab: 'targets',
     targetQuery: '',
     targetFilter: 'all',
@@ -31,7 +32,11 @@ window.addEventListener('DOMContentLoaded', () => {
     editingMgId: '',
     mgDraft: null,
     champSearch: '',
-    champSort: 'least'
+    champSort: 'least',
+    expandChampSearch: '',
+    bbFilter: 'all',
+    editingBbId: '',
+    bbDraft: null
   };
 
   function createEmptyMinigame(sortOrder) {
@@ -46,6 +51,8 @@ window.addEventListener('DOMContentLoaded', () => {
         baselineCount: 0,
         target: 100,
         filters: { vietnameseOnly: false, rank: '', credit: '' },
+        rewardType: 'expand_limit',
+        expandReward: { champion: '', amount: 1, autoApply: true },
         rewardTitle: '',
         rewardDetail: '',
         rewardTag: '',
@@ -58,7 +65,29 @@ window.addEventListener('DOMContentLoaded', () => {
     );
   }
 
+  function createEmptyBulletin(sortOrder) {
+    return T.normalizeBulletin(
+      {
+        id: '',
+        title: '',
+        body: '',
+        tone: 'info',
+        tag: '',
+        pinned: false,
+        active: true,
+        expiresAt: '',
+        linkLabel: '',
+        linkUrl: '',
+        createdAt: '',
+        updatedAt: '',
+        sortOrder: sortOrder || 1
+      },
+      0
+    );
+  }
+
   state.mgDraft = createEmptyMinigame(1);
+  state.bbDraft = createEmptyBulletin(1);
 
   const el = {
     authView: document.getElementById('auth-view'),
@@ -78,10 +107,13 @@ window.addEventListener('DOMContentLoaded', () => {
     reloadBtn: document.getElementById('reload-btn'),
     tabTargets: document.getElementById('tab-targets'),
     tabMinigames: document.getElementById('tab-minigames'),
+    tabBulletins: document.getElementById('tab-bulletins'),
     panelTargets: document.getElementById('panel-targets'),
     panelMinigames: document.getElementById('panel-minigames'),
+    panelBulletins: document.getElementById('panel-bulletins'),
     badgeCustomCount: document.getElementById('badge-custom-count'),
     badgeMgCount: document.getElementById('badge-mg-count'),
+    badgeBbCount: document.getElementById('badge-bb-count'),
     defaultTargetInput: document.getElementById('default-target-input'),
     applyDefaultBtn: document.getElementById('apply-default-btn'),
     targetsStats: document.getElementById('targets-stats'),
@@ -101,6 +133,7 @@ window.addEventListener('DOMContentLoaded', () => {
     mgLivePreview: document.getElementById('mg-live-preview'),
     mgForm: document.getElementById('mg-form'),
     mgFormTitle: document.getElementById('mg-form-title'),
+    mgToBulletinBtn: document.getElementById('mg-to-bulletin-btn'),
     mgCancelBtn: document.getElementById('mg-cancel-btn'),
     mgResetFormBtn: document.getElementById('mg-reset-form-btn'),
     mgTitleInput: document.getElementById('mg-title-input'),
@@ -125,11 +158,45 @@ window.addEventListener('DOMContentLoaded', () => {
     mgVnOnlyInput: document.getElementById('mg-vn-only-input'),
     mgRankSelect: document.getElementById('mg-rank-select'),
     mgCreditSelect: document.getElementById('mg-credit-select'),
+    mgRewardTypeGroup: document.getElementById('mg-reward-type-group'),
+    mgExpandFields: document.getElementById('mg-expand-fields'),
+    mgExpandChampSearch: document.getElementById('mg-expand-champ-search'),
+    mgExpandChampSelect: document.getElementById('mg-expand-champ-select'),
+    mgExpandAmountInput: document.getElementById('mg-expand-amount-input'),
+    mgExpandPresets: document.getElementById('mg-expand-presets'),
+    mgExpandAutoInput: document.getElementById('mg-expand-auto-input'),
+    mgExpandPreviewNote: document.getElementById('mg-expand-preview-note'),
     mgRewardTagInput: document.getElementById('mg-reward-tag-input'),
+    mgRewardTitleLabel: document.getElementById('mg-reward-title-label'),
     mgRewardTitleInput: document.getElementById('mg-reward-title-input'),
     mgRewardDetailInput: document.getElementById('mg-reward-detail-input'),
-    mgFormStatus: document.getElementById('mg-form-status')
+    mgFormStatus: document.getElementById('mg-form-status'),
+    newBbBtn: document.getElementById('new-bb-btn'),
+    bbStatusFilters: document.getElementById('bb-status-filters'),
+    bbList: document.getElementById('bb-list'),
+    bbLivePreview: document.getElementById('bb-live-preview'),
+    bbForm: document.getElementById('bb-form'),
+    bbFormTitle: document.getElementById('bb-form-title'),
+    bbCancelBtn: document.getElementById('bb-cancel-btn'),
+    bbResetFormBtn: document.getElementById('bb-reset-form-btn'),
+    bbTitleInput: document.getElementById('bb-title-input'),
+    bbToneSelect: document.getElementById('bb-tone-select'),
+    bbTagInput: document.getElementById('bb-tag-input'),
+    bbBodyInput: document.getElementById('bb-body-input'),
+    bbExpiresInput: document.getElementById('bb-expires-input'),
+    bbLinkPresetSelect: document.getElementById('bb-link-preset-select'),
+    bbLinkLabelField: document.getElementById('bb-link-label-field'),
+    bbLinkLabelInput: document.getElementById('bb-link-label-input'),
+    bbLinkUrlField: document.getElementById('bb-link-url-field'),
+    bbLinkUrlInput: document.getElementById('bb-link-url-input'),
+    bbPinnedInput: document.getElementById('bb-pinned-input'),
+    bbActiveInput: document.getElementById('bb-active-input'),
+    bbFormStatus: document.getElementById('bb-form-status')
   };
+
+  function workingLimitMap() {
+    return T.computeEffectiveLimitMap(state.working, state.catalogue.publicItems);
+  }
 
   /* ---- Encrypted IndexedDB Session (shared with admin.html) ---- */
   function openIdb() {
@@ -252,7 +319,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   /* ---- GitHub API ---- */
   function decodeBase64(value) {
-    const bytes = Uint8Array.from(atob(String(value || '').replace(/\s/g, '')), (c) => c.charCodeAt(0));
+    const bytes = Uint8Array.from(atob(String(value || '').replace(/\s+/g, '')), (c) => c.charCodeAt(0));
     return new TextDecoder().decode(bytes);
   }
 
@@ -347,7 +414,7 @@ window.addEventListener('DOMContentLoaded', () => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        message: 'content(tasktrack): khởi tạo mục tiêu và minigame KPI',
+        message: 'content(tasktrack): khởi tạo mục tiêu, minigame KPI và bảng tin',
         tree: tree.sha,
         parents: []
       })
@@ -380,7 +447,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     const payload = {
       branch: T.CONFIG_BRANCH,
-      message: 'content(tasktrack): cập nhật mục tiêu và minigame KPI',
+      message: 'content(tasktrack): cập nhật mục tiêu, minigame KPI và bảng tin',
       content: encodeBase64(jsonText)
     };
     if (state.remoteSha) payload.sha = state.remoteSha;
@@ -426,6 +493,9 @@ window.addEventListener('DOMContentLoaded', () => {
     if (JSON.stringify(pub.minigames) !== JSON.stringify(cur.minigames)) {
       diff += Math.max(1, Math.abs(pub.minigames.length - cur.minigames.length));
     }
+    if (JSON.stringify(pub.bulletins) !== JSON.stringify(cur.bulletins)) {
+      diff += Math.max(1, Math.abs(pub.bulletins.length - cur.bulletins.length));
+    }
     return diff;
   }
 
@@ -440,25 +510,29 @@ window.addEventListener('DOMContentLoaded', () => {
     const customCount = Object.keys(T.pruneConfigForSave(state.working).championTargets).length;
     el.badgeCustomCount.textContent = String(customCount);
     el.badgeMgCount.textContent = String(state.working.minigames.length);
+    if (el.badgeBbCount) el.badgeBbCount.textContent = String(state.working.bulletins.length);
   }
 
   function switchTab(tab) {
-    state.activeTab = tab === 'minigames' ? 'minigames' : 'targets';
-    const isMg = state.activeTab === 'minigames';
-    el.tabTargets.setAttribute('aria-selected', String(!isMg));
-    el.tabMinigames.setAttribute('aria-selected', String(isMg));
-    el.panelTargets.hidden = isMg;
-    el.panelMinigames.hidden = !isMg;
+    state.activeTab = tab === 'minigames' ? 'minigames' : tab === 'bulletins' ? 'bulletins' : 'targets';
+    el.tabTargets.setAttribute('aria-selected', String(state.activeTab === 'targets'));
+    el.tabMinigames.setAttribute('aria-selected', String(state.activeTab === 'minigames'));
+    el.tabBulletins.setAttribute('aria-selected', String(state.activeTab === 'bulletins'));
+    el.panelTargets.hidden = state.activeTab !== 'targets';
+    el.panelMinigames.hidden = state.activeTab !== 'minigames';
+    el.panelBulletins.hidden = state.activeTab !== 'bulletins';
   }
 
-  /* ---- Tab 1: Targets ---- */
+  /* ---- Tab 1: Targets (Base + Live Auto-Expanded Limits) ---- */
   function getFilteredTargetRows() {
     const q = T.norm(state.targetQuery);
+    const limitMap = workingLimitMap();
     const rows = state.catalogue.characters
       .filter((c) => !q || c.normName.includes(q))
-      .map((c) => ({ char: c, progress: T.computeChampionProgress(c.name, c.count, state.working) }))
+      .map((c) => ({ char: c, progress: T.computeChampionProgress(c.name, c.count, state.working, limitMap) }))
       .filter(({ progress: p }) => {
         if (state.targetFilter === 'custom') return p.isCustomTarget;
+        if (state.targetFilter === 'expanded') return p.expandBonus > 0;
         if (state.targetFilter === 'achieved') return p.achieved;
         if (state.targetFilter === 'near') return !p.achieved && p.rawPercent >= 80;
         return true;
@@ -474,23 +548,27 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   function isCharDirty(name) {
-    return T.getChampionTarget(state.working, name) !== T.getChampionTarget(state.published, name);
+    return T.getChampionBaseTarget(state.working, name) !== T.getChampionBaseTarget(state.published, name);
   }
 
   function renderTargetsStats() {
+    const limitMap = workingLimitMap();
     const total = state.catalogue.characters.length;
     let achieved = 0;
     let custom = 0;
+    let expanded = 0;
     let near = 0;
     for (const c of state.catalogue.characters) {
-      const p = T.computeChampionProgress(c.name, c.count, state.working);
+      const p = T.computeChampionProgress(c.name, c.count, state.working, limitMap);
       if (p.achieved) achieved += 1;
       if (p.isCustomTarget) custom += 1;
+      if (p.expandBonus > 0) expanded += 1;
       if (!p.achieved && p.rawPercent >= 80) near += 1;
     }
     el.targetsStats.innerHTML = `
       <div class="tt-stat"><strong>${total}</strong><span>Nhân vật</span></div>
       <div class="tt-stat is-warn"><strong>${custom}</strong><span>Đã tùy chỉnh</span></div>
+      <div class="tt-stat"><strong>${expanded}</strong><span>Mở rộng (+slot)</span></div>
       <div class="tt-stat is-ok"><strong>${achieved}</strong><span>Đạt / Vượt mốc</span></div>
       <div class="tt-stat"><strong>${near}</strong><span>Sắp đạt (≥80%)</span></div>`;
   }
@@ -526,20 +604,25 @@ window.addEventListener('DOMContentLoaded', () => {
         const dirtyClass = isCharDirty(c.name) ? ' is-dirty' : '';
         const err = state.targetErrors.get(c.name) || '';
         const thumbHtml = c.thumb
-          ? `<img class="tt-thumb" src="${T.esc(c.thumb)}" alt="" loading="lazy" decoding="async">`
+          ? `<img class="tt-thumb" width="640" height="360" src="${T.esc(c.thumb)}" alt="" loading="lazy" decoding="async">`
           : '<div class="tt-thumb tt-thumb-empty">0</div>';
         const presetsHtml = PRESETS.map(
-          (val) => `<button type="button" class="tt-preset-btn${p.target === val ? ' is-active' : ''}" data-preset="${val}" data-char-name="${T.esc(c.name)}">${val}</button>`
+          (val) => `<button type="button" class="tt-preset-btn${p.baseTarget === val ? ' is-active' : ''}" data-preset="${val}" data-char-name="${T.esc(c.name)}">${val}</button>`
         ).join('');
         const isOver = p.overflow > 0;
         const barClass = isOver ? 'is-over' : p.achieved ? 'is-achieved' : '';
+        const bonusTag = p.expandBonus > 0
+          ? `<span class="tt-expand-bonus-tag" title="Tự cộng từ minigame đã đạt: ${T.esc(p.expandSources.map((s) => `+${s.amount} (${s.title})`).join(', '))}">+${p.expandBonus} → ${p.target}</span>`
+          : '';
         const statusPill = isOver
           ? `<span class="tt-pill is-over">Vượt mốc +${p.overflow}</span>`
           : p.achieved
             ? '<span class="tt-pill is-achieved">Đạt mốc</span>'
-            : p.isCustomTarget
-              ? '<span class="tt-pill is-custom">Tùy chỉnh</span>'
-              : '<span class="tt-pill">Mặc định</span>';
+            : p.expandBonus > 0
+              ? `<span class="tt-pill is-expand">Mở rộng +${p.expandBonus}</span>`
+              : p.isCustomTarget
+                ? '<span class="tt-pill is-custom">Tùy chỉnh</span>'
+                : '<span class="tt-pill">Mặc định</span>';
 
         return `<tr class="${dirtyClass.trim()}" data-row-char="${T.esc(c.name)}">
           <td><input type="checkbox" data-sel-char="${T.esc(c.name)}" aria-label="Chọn ${T.esc(c.name)}"${checked}></td>
@@ -547,9 +630,10 @@ window.addEventListener('DOMContentLoaded', () => {
           <td class="tt-num-cell${isOver ? ' is-over' : ''}">${c.count}</td>
           <td class="tt-td-target">
             <div class="tt-target-editor">
-              <input type="number" min="1" max="9999" step="1" class="tt-input is-num${err ? ' is-invalid' : ''}" data-target-input="${T.esc(c.name)}" value="${p.target}" aria-label="Mục tiêu của ${T.esc(c.name)}">
+              <input type="number" min="1" max="9999" step="1" class="tt-input is-num${err ? ' is-invalid' : ''}" data-target-input="${T.esc(c.name)}" value="${p.baseTarget}" aria-label="Giới hạn gốc của ${T.esc(c.name)}">
               <div class="tt-presets">${presetsHtml}</div>
               ${p.isCustomTarget ? `<button type="button" class="tt-preset-btn" data-reset-char="${T.esc(c.name)}" title="Về mặc định (${state.working.defaultTarget})">↺</button>` : ''}
+              ${bonusTag}
               ${err ? `<span class="tt-row-err">${T.esc(err)}</span>` : ''}
             </div>
           </td>
@@ -569,8 +653,8 @@ window.addEventListener('DOMContentLoaded', () => {
             <th style="width:40px"></th>
             <th>Nhân vật</th>
             <th>Hiện có</th>
-            <th>Mục tiêu (xxx / N)</th>
-            <th>Tiến độ</th>
+            <th>Giới hạn gốc (+ Expand)</th>
+            <th>Tiến độ hiệu lực</th>
             <th>Trạng thái</th>
           </tr>
         </thead>
@@ -595,7 +679,7 @@ window.addEventListener('DOMContentLoaded', () => {
     return true;
   }
 
-  /* ---- Tab 2: Minigame Studio ---- */
+  /* ---- Tab 2: Minigame Studio (Expand Limit First) ---- */
   function populateFilterSelects() {
     const curRank = state.mgDraft.filters.rank || '';
     const curCredit = state.mgDraft.filters.credit || '';
@@ -605,6 +689,82 @@ window.addEventListener('DOMContentLoaded', () => {
     el.mgCreditSelect.innerHTML =
       '<option value="">Tất cả nghệ sĩ</option>' +
       state.catalogue.credits.map((c) => `<option value="${T.esc(c)}"${c === curCredit ? ' selected' : ''}>${T.esc(c)}</option>`).join('');
+  }
+
+  function renderExpandChampionSelect() {
+    const q = T.norm(state.expandChampSearch);
+    const limitMap = workingLimitMap();
+    const currentVal = state.mgDraft.expandReward?.champion || '';
+    const sorted = [...state.catalogue.characters]
+      .filter((c) => !q || c.normName.includes(q) || T.norm(currentVal) === c.normName)
+      .sort((a, b) => {
+        const pa = T.computeChampionProgress(a.name, a.count, state.working, limitMap);
+        const pb = T.computeChampionProgress(b.name, b.count, state.working, limitMap);
+        if (pb.overflow !== pa.overflow) return pb.overflow - pa.overflow;
+        return b.count - a.count || T.alphaCompare(a.name, b.name);
+      });
+
+    el.mgExpandChampSelect.innerHTML =
+      '<option value="">— Chọn nhân vật nhận slot —</option>' +
+      sorted
+        .map((c) => {
+          const p = T.computeChampionProgress(c.name, c.count, state.working, limitMap);
+          const sel = T.norm(c.name) === T.norm(currentVal) ? ' selected' : '';
+          const tag = p.overflow > 0 ? ` · Vượt +${p.overflow}` : p.expandBonus > 0 ? ` · Đã +${p.expandBonus}` : '';
+          return `<option value="${T.esc(c.name)}"${sel}>${T.esc(c.name)} (${c.count}/${p.target}${tag})</option>`;
+        })
+        .join('');
+    if (currentVal && !el.mgExpandChampSelect.value) {
+      el.mgExpandChampSelect.value = currentVal;
+    }
+  }
+
+  function guessExpandFromLegacyText(mg) {
+    const text = `${mg.rewardTitle || ''} ${mg.title || ''}`;
+    const slotMatch = /\+?(\d+)\s*slot/i.exec(text);
+    const amount = slotMatch ? T.sanitizePositiveInt(slotMatch[1], 1) : 1;
+    const normText = T.norm(text);
+    const matchedChar = state.catalogue.characters.find((c) => normText.includes(c.normName));
+    return { champion: matchedChar ? matchedChar.name : '', amount };
+  }
+
+  function updateExpandRewardUi() {
+    const isExpand = state.mgDraft.rewardType === 'expand_limit';
+    for (const btn of el.mgRewardTypeGroup.querySelectorAll('[data-reward-type]')) {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-reward-type') === state.mgDraft.rewardType));
+    }
+    el.mgExpandFields.hidden = !isExpand;
+    el.mgRewardTitleLabel.innerHTML = isExpand
+      ? 'Ghi chú thưởng phụ (tùy chọn)'
+      : 'Tên phần thưởng <span class="tt-req">*</span>';
+    el.mgRewardTitleInput.placeholder = isExpand
+      ? 'Để trống sẽ tự tạo theo Expand Limit'
+      : 'VD: Phát bộ ảnh 4K & mở vote chủ đề mới';
+
+    const curAmt = T.sanitizePositiveInt(state.mgDraft.expandReward?.amount, 1);
+    for (const btn of el.mgExpandPresets.querySelectorAll('[data-expand-amt]')) {
+      btn.classList.toggle('is-active', Number(btn.getAttribute('data-expand-amt')) === curAmt);
+    }
+
+    if (!isExpand) return;
+    const champ = state.mgDraft.expandReward?.champion || '';
+    if (!champ) {
+      el.mgExpandPreviewNote.textContent = 'Chọn nhân vật nhận slot để xem trước giới hạn mở rộng.';
+      return;
+    }
+    const limitMap = workingLimitMap();
+    const charObj = state.charactersByNorm.get(T.norm(champ));
+    const currentSkins = charObj ? charObj.count : 0;
+    const base = T.getChampionBaseTarget(state.working, champ);
+    const entry = T.getChampionExpandEntry(limitMap, champ);
+    const alreadyInMap = Boolean(entry && state.editingMgId && entry.sources.some((s) => s.id === state.editingMgId));
+    const currentEffective = base + (entry ? entry.bonus : 0);
+    const before = alreadyInMap ? Math.max(base, currentEffective - curAmt) : currentEffective;
+    const after = before + curAmt;
+    const modeNote = state.mgDraft.expandReward?.autoApply !== false
+      ? 'Tự động nâng giới hạn trên site ngay khi đạt KPI'
+      : 'Chỉ hiển thị thưởng (không tự cộng limit)';
+    el.mgExpandPreviewNote.textContent = `${champ}: ${before} → ${after} skin (+${curAmt} slot) · Hiện có ${currentSkins} skin · ${modeNote}`;
   }
 
   function syncDraftToForm() {
@@ -620,16 +780,21 @@ window.addEventListener('DOMContentLoaded', () => {
     el.mgBaselineInput.value = String(d.baselineCount);
     el.mgTargetInput.value = String(d.target);
     el.mgVnOnlyInput.checked = Boolean(d.filters.vietnameseOnly);
+    el.mgExpandAmountInput.value = String(d.expandReward?.amount || 1);
+    el.mgExpandAutoInput.checked = d.expandReward?.autoApply !== false;
     el.mgRewardTagInput.value = d.rewardTag;
     el.mgRewardTitleInput.value = d.rewardTitle;
     el.mgRewardDetailInput.value = d.rewardDetail;
     populateFilterSelects();
+    renderExpandChampionSelect();
     renderChampionPicker();
     updateMinigameConditionalFields();
+    updateExpandRewardUi();
     renderMinigamePreview();
   }
 
   function readFormIntoDraft() {
+    const rewardType = state.mgDraft.rewardType === 'other' ? 'other' : 'expand_limit';
     state.mgDraft = {
       ...state.mgDraft,
       title: el.mgTitleInput.value,
@@ -645,6 +810,12 @@ window.addEventListener('DOMContentLoaded', () => {
         vietnameseOnly: el.mgVnOnlyInput.checked,
         rank: el.mgRankSelect.value,
         credit: el.mgCreditSelect.value
+      },
+      rewardType,
+      expandReward: {
+        champion: el.mgExpandChampSelect.value,
+        amount: T.sanitizePositiveInt(el.mgExpandAmountInput.value, 1),
+        autoApply: el.mgExpandAutoInput.checked
       },
       rewardTag: el.mgRewardTagInput.value,
       rewardTitle: el.mgRewardTitleInput.value,
@@ -723,7 +894,12 @@ window.addEventListener('DOMContentLoaded', () => {
   function renderMinigamePreview() {
     const normalized = T.normalizeMinigame(state.mgDraft, 0);
     const resolved = T.resolveMinigameProgress(normalized, state.catalogue.publicItems);
-    el.mgLivePreview.innerHTML = T.renderMinigameCardHtml(resolved, { interactive: false });
+    el.mgLivePreview.innerHTML = T.renderMinigameCardHtml(resolved, {
+      interactive: false,
+      config: state.working,
+      limitMap: workingLimitMap(),
+      charactersByNorm: state.charactersByNorm
+    });
     if (resolved.isMultiChampion) {
       el.mgLiveKpiSummary.textContent =
         `Mỗi tướng cần ${resolved.perTarget} skin · Đạt ${resolved.completedChampions}/${resolved.totalChampions} tướng · ` +
@@ -734,6 +910,7 @@ window.addEventListener('DOMContentLoaded', () => {
         `Số liệu thật hiện tại: ${resolved.current} / ${resolved.target} skin (${resolved.rawPercent}%)` +
         (resolved.achieved ? ' · Đã đạt KPI!' : ` · Còn thiếu ${resolved.remaining} skin`);
     }
+    updateExpandRewardUi();
   }
 
   function renderMinigamesList() {
@@ -757,12 +934,16 @@ window.addEventListener('DOMContentLoaded', () => {
       .map(({ mg, idx, resolved, effStatus }) => {
         const dirty = pubJsonById.get(mg.id) !== JSON.stringify(mg);
         const sel = state.editingMgId === mg.id;
+        const rewardText = T.formatRewardLabel(mg);
+        const expandBadge = T.isExpandRewardActive(mg)
+          ? `<span class="tt-pill is-expand">+${mg.expandReward.amount} ${T.esc(mg.expandReward.champion)}</span>`
+          : '';
         return `<div class="tt-mg-row${sel ? ' is-selected' : ''}${dirty ? ' is-dirty' : ''}">
           <div class="tt-mg-row-top">
             <span class="tt-mg-row-title">${mg.pinned ? '📌 ' : ''}${T.esc(mg.title || mg.id)}</span>
-            <span class="tt-pill${effStatus === 'completed' ? ' is-achieved' : ''}">${T.esc(T.STATUS_LABELS[effStatus] || effStatus)}</span>
+            <div class="tt-inline-group">${expandBadge}<span class="tt-pill${effStatus === 'completed' ? ' is-achieved' : ''}">${T.esc(T.STATUS_LABELS[effStatus] || effStatus)}</span></div>
           </div>
-          <div class="tt-mg-row-meta">${T.esc(T.formatCompactProgress(resolved))} · Thưởng: ${T.esc(mg.rewardTitle || '—')}</div>
+          <div class="tt-mg-row-meta">${T.esc(T.formatCompactProgress(resolved))} · Thưởng: ${T.esc(rewardText)}</div>
           <div class="tt-mg-row-actions">
             <button type="button" class="tt-btn is-sm is-ghost" data-mg-move="-1" data-mg-idx="${idx}" ${idx === 0 ? 'disabled' : ''} aria-label="Đưa lên">↑</button>
             <button type="button" class="tt-btn is-sm is-ghost" data-mg-move="1" data-mg-idx="${idx}" ${idx >= state.working.minigames.length - 1 ? 'disabled' : ''} aria-label="Đưa xuống">↓</button>
@@ -779,7 +960,9 @@ window.addEventListener('DOMContentLoaded', () => {
     state.editingMgId = '';
     state.mgDraft = createEmptyMinigame(state.working.minigames.length + 1);
     state.champSearch = '';
+    state.expandChampSearch = '';
     el.mgChampSearch.value = '';
+    el.mgExpandChampSearch.value = '';
     setStatus(el.mgFormStatus, '', '');
     syncDraftToForm();
     renderMinigamesList();
@@ -806,7 +989,17 @@ window.addEventListener('DOMContentLoaded', () => {
     if (!Number.isFinite(targetNum) || targetNum < 1) {
       return setStatus(el.mgFormStatus, 'Mục tiêu (Target) phải là số nguyên lớn hơn 0.', 'err');
     }
-    if (!d.rewardTitle.trim()) return setStatus(el.mgFormStatus, 'Vui lòng nhập tên phần thưởng.', 'err');
+    if (d.rewardType === 'expand_limit') {
+      if (!d.expandReward?.champion) {
+        return setStatus(el.mgFormStatus, 'Vui lòng chọn nhân vật được mở rộng giới hạn (Expand Limit).', 'err');
+      }
+      const amt = Math.floor(Number(el.mgExpandAmountInput.value));
+      if (!Number.isFinite(amt) || amt < 1 || amt > 500) {
+        return setStatus(el.mgFormStatus, 'Số slot cộng thêm phải từ 1 đến 500.', 'err');
+      }
+    } else if (!d.rewardTitle.trim()) {
+      return setStatus(el.mgFormStatus, 'Vui lòng nhập tên phần thưởng.', 'err');
+    }
 
     const id = state.editingMgId || uniqueMinigameId(d.title, '');
     const normalized = T.normalizeMinigame({ ...d, id, target: targetNum }, state.working.minigames.length);
@@ -824,15 +1017,231 @@ window.addEventListener('DOMContentLoaded', () => {
     state.editingMgId = record.id;
     state.mgDraft = T.normalizeMinigame(record, 0);
     el.mgStatusSelect.value = record.status;
+    renderTargetsTable();
     renderMinigamesList();
     renderMinigamePreview();
+
+    const expandAppliedMsg =
+      record.status === 'completed' && T.isExpandRewardActive(record) && record.expandReward.autoApply
+        ? ` Giới hạn của ${record.expandReward.champion} đã tự động cộng +${record.expandReward.amount} slot trong bản nháp!`
+        : '';
     setStatus(
       el.mgFormStatus,
-      autoCompleted
-        ? 'Nhiệm vụ đã đạt KPI nên tự chuyển sang trạng thái Đã đạt. Nhấn "Xuất bản thay đổi" để cập nhật trang công khai.'
-        : 'Đã lưu minigame vào bản nháp. Nhấn "Xuất bản thay đổi" ở trên cùng để đẩy lên trang công khai.',
+      (autoCompleted
+        ? 'Nhiệm vụ đã đạt KPI nên tự chuyển sang trạng thái Đã đạt.'
+        : 'Đã lưu minigame vào bản nháp.') +
+        expandAppliedMsg +
+        ' Nhấn "Xuất bản thay đổi" để cập nhật trang công khai.',
       'ok'
     );
+  }
+
+  /* ---- Tab 3: Bulletin Board Studio ---- */
+  function uniqueBulletinId(title, ignoreId) {
+    const base = T.slug(title) || 'thong-bao';
+    const existing = new Set(state.working.bulletins.filter((b) => b.id !== ignoreId).map((b) => b.id));
+    if (!existing.has(base)) return base;
+    let n = 2;
+    while (existing.has(`${base}-${n}`)) n += 1;
+    return `${base}-${n}`;
+  }
+
+  function inferLinkPreset(url) {
+    if (!url) return '';
+    if (url === '#minigames') return '#minigames';
+    if (url === '#roster') return '#roster';
+    return 'custom';
+  }
+
+  function updateBulletinLinkFields() {
+    const preset = el.bbLinkPresetSelect.value;
+    el.bbLinkLabelField.hidden = !preset;
+    el.bbLinkUrlField.hidden = preset !== 'custom';
+  }
+
+  function syncBulletinDraftToForm() {
+    const d = state.bbDraft;
+    el.bbFormTitle.textContent = state.editingBbId ? `Sửa thông báo: ${d.title || state.editingBbId}` : 'Tạo thông báo bảng tin mới';
+    el.bbTitleInput.value = d.title;
+    el.bbToneSelect.value = d.tone;
+    el.bbTagInput.value = d.tag;
+    el.bbBodyInput.value = d.body;
+    el.bbExpiresInput.value = d.expiresAt;
+    const preset = inferLinkPreset(d.linkUrl);
+    el.bbLinkPresetSelect.value = preset;
+    el.bbLinkLabelInput.value = d.linkLabel;
+    el.bbLinkUrlInput.value = preset === 'custom' ? d.linkUrl : '';
+    el.bbPinnedInput.checked = Boolean(d.pinned);
+    el.bbActiveInput.checked = d.active !== false;
+    updateBulletinLinkFields();
+    renderBulletinPreview();
+  }
+
+  function readBulletinFormIntoDraft() {
+    const preset = el.bbLinkPresetSelect.value;
+    const linkUrl = preset === 'custom' ? T.sanitizeSafeUrl(el.bbLinkUrlInput.value) : preset;
+    state.bbDraft = {
+      ...state.bbDraft,
+      title: el.bbTitleInput.value,
+      tone: el.bbToneSelect.value,
+      tag: el.bbTagInput.value,
+      body: el.bbBodyInput.value,
+      expiresAt: el.bbExpiresInput.value,
+      linkLabel: preset ? el.bbLinkLabelInput.value : '',
+      linkUrl,
+      pinned: el.bbPinnedInput.checked,
+      active: el.bbActiveInput.checked
+    };
+  }
+
+  function renderBulletinPreview() {
+    const previewItem = T.normalizeBulletin(
+      {
+        ...state.bbDraft,
+        title: state.bbDraft.title.trim() || 'Tiêu đề thông báo xem trước',
+        updatedAt: state.bbDraft.updatedAt || new Date().toISOString()
+      },
+      0
+    );
+    el.bbLivePreview.innerHTML = T.renderBulletinBoardHtml([previewItem], { interactive: false });
+  }
+
+  function renderBulletinsList() {
+    for (const btn of el.bbStatusFilters.querySelectorAll('[data-bf]')) {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-bf') === state.bbFilter));
+    }
+    const today = T.todayIsoVn();
+    const list = state.working.bulletins
+      .map((b, idx) => {
+        const expired = T.isBulletinExpired(b, today);
+        const live = b.active && !expired && Boolean(b.title);
+        return { b, idx, expired, live };
+      })
+      .filter(({ live }) => {
+        if (state.bbFilter === 'live') return live;
+        if (state.bbFilter === 'hidden') return !live;
+        return true;
+      });
+
+    if (!list.length) {
+      el.bbList.innerHTML = '<div class="tt-empty">Chưa có thông báo nào ở bộ lọc này. Nhấn "+ Tạo thông báo" để đăng lên bảng tin chung.</div>';
+      return;
+    }
+
+    const pubJsonById = new Map(state.published.bulletins.map((item) => [item.id, JSON.stringify(item)]));
+    el.bbList.innerHTML = list
+      .map(({ b, idx, expired, live }) => {
+        const dirty = pubJsonById.get(b.id) !== JSON.stringify(b);
+        const sel = state.editingBbId === b.id;
+        const statusPill = expired
+          ? '<span class="tt-pill is-over">Hết hạn</span>'
+          : live
+            ? '<span class="tt-pill is-achieved">Đang hiển thị</span>'
+            : '<span class="tt-pill">Đã ẩn</span>';
+        const toneLabel = b.tag || T.BULLETIN_TONE_LABELS[b.tone] || 'Thông báo';
+        const expMeta = b.expiresAt ? ` · Hết hạn ${T.formatDate(b.expiresAt)}` : '';
+        return `<div class="tt-mg-row${sel ? ' is-selected' : ''}${dirty ? ' is-dirty' : ''}">
+          <div class="tt-mg-row-top">
+            <span class="tt-mg-row-title">${b.pinned ? '📌 ' : ''}${T.esc(b.title || b.id)}</span>
+            ${statusPill}
+          </div>
+          <div class="tt-mg-row-meta">${T.esc(toneLabel)}${T.esc(expMeta)}</div>
+          <div class="tt-mg-row-actions">
+            <button type="button" class="tt-btn is-sm is-ghost" data-bb-move="-1" data-bb-idx="${idx}" ${idx === 0 ? 'disabled' : ''} aria-label="Đưa lên">↑</button>
+            <button type="button" class="tt-btn is-sm is-ghost" data-bb-move="1" data-bb-idx="${idx}" ${idx >= state.working.bulletins.length - 1 ? 'disabled' : ''} aria-label="Đưa xuống">↓</button>
+            <button type="button" class="tt-btn is-sm is-ghost" data-bb-toggle="${T.esc(b.id)}">${b.active ? 'Ẩn' : 'Hiện'}</button>
+            <button type="button" class="tt-btn is-sm" data-bb-edit="${T.esc(b.id)}">Sửa</button>
+            <button type="button" class="tt-btn is-sm is-ghost" data-bb-dup="${T.esc(b.id)}">Nhân bản</button>
+            <button type="button" class="tt-btn is-sm is-danger" data-bb-del="${T.esc(b.id)}">Xóa</button>
+          </div>
+        </div>`;
+      })
+      .join('');
+  }
+
+  function resetBulletinForm() {
+    state.editingBbId = '';
+    state.bbDraft = createEmptyBulletin(state.working.bulletins.length + 1);
+    setStatus(el.bbFormStatus, '', '');
+    syncBulletinDraftToForm();
+    renderBulletinsList();
+  }
+
+  function handleSaveBulletin(event) {
+    event.preventDefault();
+    readBulletinFormIntoDraft();
+    const d = state.bbDraft;
+    if (!d.title.trim()) return setStatus(el.bbFormStatus, 'Vui lòng nhập tiêu đề thông báo.', 'err');
+    if (el.bbLinkPresetSelect.value === 'custom' && el.bbLinkUrlInput.value.trim() && !d.linkUrl) {
+      return setStatus(el.bbFormStatus, 'Liên kết ngoài phải bắt đầu bằng https:// hoặc http://.', 'err');
+    }
+
+    const nowIso = new Date().toISOString();
+    const id = state.editingBbId || uniqueBulletinId(d.title, '');
+    const record = T.normalizeBulletin(
+      {
+        ...d,
+        id,
+        createdAt: d.createdAt || nowIso,
+        updatedAt: nowIso
+      },
+      state.working.bulletins.length
+    );
+
+    if (state.editingBbId) {
+      state.working.bulletins = state.working.bulletins.map((b) => (b.id === state.editingBbId ? record : b));
+    } else {
+      state.working.bulletins.push(record);
+    }
+
+    saveLocalDraft();
+    refreshDirtyUi();
+    state.editingBbId = record.id;
+    state.bbDraft = T.normalizeBulletin(record, 0);
+    renderBulletinsList();
+    renderBulletinPreview();
+    setStatus(
+      el.bbFormStatus,
+      'Đã lưu thông báo vào bản nháp. Nhấn "Xuất bản thay đổi" ở trên cùng để hiển thị trên cả tracktaskgrvip.html và #minigames.',
+      'ok'
+    );
+  }
+
+  function prefillBulletinFromMinigame() {
+    readFormIntoDraft();
+    const mg = T.normalizeMinigame(state.mgDraft, 0);
+    const isExpand = T.isExpandRewardActive(mg);
+    const rewardText = T.formatRewardLabel(mg);
+    const bodyLines = [];
+    if (mg.description) bodyLines.push(mg.description);
+    if (mg.scopeType === 'champions' && mg.champions.length) {
+      bodyLines.push(`Nhân vật KPI: ${mg.champions.join(', ')} (mục tiêu ${mg.target} skin/tướng).`);
+    } else {
+      bodyLines.push(`Mục tiêu toàn thư viện: ${mg.target} skin.`);
+    }
+    bodyLines.push(`Phần thưởng: ${rewardText}${isExpand && mg.expandReward.autoApply ? ' (tự động nâng limit ngay khi đạt mốc).' : '.'}`);
+
+    state.editingBbId = '';
+    state.bbDraft = T.normalizeBulletin(
+      {
+        title: mg.title ? `[Minigame] ${mg.title}` : 'Thông báo minigame mới',
+        body: bodyLines.join('\n'),
+        tone: isExpand ? 'reward' : 'event',
+        tag: isExpand ? `+${mg.expandReward.amount} Limit` : 'Minigame',
+        pinned: true,
+        active: true,
+        expiresAt: mg.deadline || '',
+        linkLabel: 'Xem tiến độ Minigame KPI',
+        linkUrl: '#minigames',
+        sortOrder: state.working.bulletins.length + 1
+      },
+      state.working.bulletins.length
+    );
+    switchTab('bulletins');
+    syncBulletinDraftToForm();
+    renderBulletinsList();
+    setStatus(el.bbFormStatus, 'Đã điền sẵn thông báo từ minigame. Kiểm tra lại và nhấn "Lưu thông báo vào bản nháp".', 'ok');
+    el.bbTitleInput.focus();
   }
 
   /* ---- Data Loading & Auth Flow ---- */
@@ -841,6 +1250,7 @@ window.addEventListener('DOMContentLoaded', () => {
     try {
       const [catalogue, remote] = await Promise.all([T.fetchCatalogue({ forceFresh: true }), readConfigFromGitHub()]);
       state.catalogue = catalogue;
+      state.charactersByNorm = new Map(catalogue.characters.map((c) => [c.normName, c]));
       state.published = T.cloneConfig(remote.config);
       state.remoteSha = remote.sha;
       state.branchExists = remote.branchExists;
@@ -869,6 +1279,8 @@ window.addEventListener('DOMContentLoaded', () => {
       renderTargetsTable();
       syncDraftToForm();
       renderMinigamesList();
+      syncBulletinDraftToForm();
+      renderBulletinsList();
     } catch (err) {
       setBanner(`Không thể tải dữ liệu: ${err?.message || 'Lỗi không xác định'}. Bản nháp cục bộ vẫn được giữ nguyên.`, 'err');
     }
@@ -902,6 +1314,7 @@ window.addEventListener('DOMContentLoaded', () => {
       setBanner(`Đã xuất bản thành công vào nhánh ${T.CONFIG_BRANCH} (commit ${result.commitSha.slice(0, 7)}). Không kích hoạt build Vercel.`, 'ok');
       renderTargetsTable();
       renderMinigamesList();
+      renderBulletinsList();
       refreshDirtyUi();
     } catch (err) {
       const msg =
@@ -955,11 +1368,13 @@ window.addEventListener('DOMContentLoaded', () => {
     refreshDirtyUi();
     renderTargetsTable();
     resetMinigameForm();
+    resetBulletinForm();
     setBanner('Đã hoàn tác bản nháp về đúng phiên bản trên GitHub.', 'ok');
   });
 
   el.tabTargets.addEventListener('click', () => switchTab('targets'));
   el.tabMinigames.addEventListener('click', () => switchTab('minigames'));
+  el.tabBulletins.addEventListener('click', () => switchTab('bulletins'));
 
   el.applyDefaultBtn.addEventListener('click', () => {
     const num = Math.floor(Number(el.defaultTargetInput.value));
@@ -970,19 +1385,13 @@ window.addEventListener('DOMContentLoaded', () => {
     saveLocalDraft();
     refreshDirtyUi();
     renderTargetsTable();
+    renderExpandChampionSelect();
+    renderMinigamePreview();
     setBanner(`Đã đặt mục tiêu mặc định = ${num} trong bản nháp.`, 'warn');
   });
 
-  el.targetSearch.addEventListener('input', (e) => {
-    state.targetQuery = e.target.value;
-    renderTargetsTable();
-  });
-
-  el.targetSort.addEventListener('change', (e) => {
-    state.targetSort = e.target.value;
-    renderTargetsTable();
-  });
-
+  el.targetSearch.addEventListener('input', (e) => { state.targetQuery = e.target.value; renderTargetsTable(); });
+  el.targetSort.addEventListener('change', (e) => { state.targetSort = e.target.value; renderTargetsTable(); });
   el.targetFilters.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-tf]');
     if (!btn) return;
@@ -1004,7 +1413,7 @@ window.addEventListener('DOMContentLoaded', () => {
     }
     for (const name of state.selectedChars) setCharacterTarget(name, num);
     renderTargetsTable();
-    setBanner(`Đã đặt mục tiêu ${num} cho ${state.selectedChars.size} tướng trong bản nháp.`, 'warn');
+    setBanner(`Đã đặt giới hạn gốc ${num} cho ${state.selectedChars.size} tướng trong bản nháp.`, 'warn');
   });
 
   el.bulkResetBtn.addEventListener('click', () => {
@@ -1015,10 +1424,11 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 
   el.bumpOverflowBtn.addEventListener('click', () => {
+    const limitMap = workingLimitMap();
     let bumped = 0;
     for (const c of state.catalogue.characters) {
-      const p = T.computeChampionProgress(c.name, c.count, state.working);
-      if (p.achieved && p.target < 150) {
+      const p = T.computeChampionProgress(c.name, c.count, state.working, limitMap);
+      if (p.achieved && p.baseTarget < 150) {
         state.working.championTargets[c.name] = 150;
         bumped += 1;
       }
@@ -1027,7 +1437,7 @@ window.addEventListener('DOMContentLoaded', () => {
     refreshDirtyUi();
     renderTargetsTable();
     setBanner(
-      bumped ? `Đã nâng mục tiêu của ${bumped} tướng vượt mốc lên 150 trong bản nháp.` : 'Hiện không có tướng nào vượt mốc dưới 150.',
+      bumped ? `Đã nâng giới hạn gốc của ${bumped} tướng vượt mốc lên 150 trong bản nháp.` : 'Hiện không có tướng nào vượt mốc dưới 150.',
       bumped ? 'warn' : ''
     );
   });
@@ -1062,10 +1472,7 @@ window.addEventListener('DOMContentLoaded', () => {
       const nextEl = [...el.targetsTableContainer.querySelectorAll('[data-target-input]')].find(
         (node) => node.getAttribute('data-target-input') === nextName
       );
-      if (nextEl) {
-        nextEl.focus();
-        nextEl.select();
-      }
+      if (nextEl) { nextEl.focus(); nextEl.select(); }
     }
   });
 
@@ -1088,7 +1495,39 @@ window.addEventListener('DOMContentLoaded', () => {
   el.newMgBtn.addEventListener('click', resetMinigameForm);
   el.mgCancelBtn.addEventListener('click', resetMinigameForm);
   el.mgResetFormBtn.addEventListener('click', resetMinigameForm);
+  el.mgToBulletinBtn.addEventListener('click', prefillBulletinFromMinigame);
   el.mgForm.addEventListener('submit', handleSaveMinigame);
+
+  el.mgRewardTypeGroup.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-reward-type]');
+    if (!btn) return;
+    const nextType = btn.getAttribute('data-reward-type') === 'other' ? 'other' : 'expand_limit';
+    readFormIntoDraft();
+    state.mgDraft.rewardType = nextType;
+    if (nextType === 'expand_limit' && !state.mgDraft.expandReward?.champion) {
+      const guessed = guessExpandFromLegacyText(state.mgDraft);
+      if (guessed.champion) {
+        state.mgDraft.expandReward = { champion: guessed.champion, amount: guessed.amount, autoApply: true };
+        el.mgExpandAmountInput.value = String(guessed.amount);
+        renderExpandChampionSelect();
+      }
+    }
+    updateExpandRewardUi();
+    renderMinigamePreview();
+  });
+
+  el.mgExpandChampSearch.addEventListener('input', (e) => {
+    state.expandChampSearch = e.target.value;
+    renderExpandChampionSelect();
+  });
+
+  el.mgExpandPresets.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-expand-amt]');
+    if (!btn) return;
+    el.mgExpandAmountInput.value = btn.getAttribute('data-expand-amt') || '1';
+    readFormIntoDraft();
+    renderMinigamePreview();
+  });
 
   el.mgStatusFilters.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-mf]');
@@ -1140,6 +1579,7 @@ window.addEventListener('DOMContentLoaded', () => {
         state.working.minigames.push(copy);
         saveLocalDraft();
         refreshDirtyUi();
+        renderTargetsTable();
         renderMinigamesList();
       }
       return;
@@ -1153,6 +1593,7 @@ window.addEventListener('DOMContentLoaded', () => {
       if (state.editingMgId === id) resetMinigameForm();
       saveLocalDraft();
       refreshDirtyUi();
+      renderTargetsTable();
       renderMinigamesList();
     }
   });
@@ -1209,6 +1650,105 @@ window.addEventListener('DOMContentLoaded', () => {
       updateMinigameConditionalFields();
       renderChampionPicker();
       renderMinigamePreview();
+    }
+  });
+
+  /* ---- Bulletin Events ---- */
+  el.newBbBtn.addEventListener('click', resetBulletinForm);
+  el.bbCancelBtn.addEventListener('click', resetBulletinForm);
+  el.bbResetFormBtn.addEventListener('click', resetBulletinForm);
+  el.bbForm.addEventListener('submit', handleSaveBulletin);
+
+  el.bbStatusFilters.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-bf]');
+    if (!btn) return;
+    state.bbFilter = btn.getAttribute('data-bf') || 'all';
+    renderBulletinsList();
+  });
+
+  el.bbLinkPresetSelect.addEventListener('change', () => {
+    updateBulletinLinkFields();
+    readBulletinFormIntoDraft();
+    renderBulletinPreview();
+  });
+
+  el.bbForm.addEventListener('input', () => {
+    readBulletinFormIntoDraft();
+    renderBulletinPreview();
+  });
+
+  el.bbForm.addEventListener('change', () => {
+    readBulletinFormIntoDraft();
+    renderBulletinPreview();
+  });
+
+  el.bbList.addEventListener('click', (e) => {
+    const moveBtn = e.target.closest('[data-bb-move]');
+    if (moveBtn) {
+      const from = Number(moveBtn.getAttribute('data-bb-idx'));
+      const to = from + Number(moveBtn.getAttribute('data-bb-move'));
+      if (to >= 0 && to < state.working.bulletins.length) {
+        const [moved] = state.working.bulletins.splice(from, 1);
+        state.working.bulletins.splice(to, 0, moved);
+        saveLocalDraft();
+        refreshDirtyUi();
+        renderBulletinsList();
+      }
+      return;
+    }
+    const toggleBtn = e.target.closest('[data-bb-toggle]');
+    if (toggleBtn) {
+      const id = toggleBtn.getAttribute('data-bb-toggle');
+      state.working.bulletins = state.working.bulletins.map((b) =>
+        b.id === id ? { ...b, active: !b.active, updatedAt: new Date().toISOString() } : b
+      );
+      if (state.editingBbId === id) {
+        const cur = state.working.bulletins.find((b) => b.id === id);
+        if (cur) { state.bbDraft = T.normalizeBulletin(cur, 0); syncBulletinDraftToForm(); }
+      }
+      saveLocalDraft();
+      refreshDirtyUi();
+      renderBulletinsList();
+      return;
+    }
+    const editBtn = e.target.closest('[data-bb-edit]');
+    if (editBtn) {
+      const found = state.working.bulletins.find((b) => b.id === editBtn.getAttribute('data-bb-edit'));
+      if (found) {
+        state.editingBbId = found.id;
+        state.bbDraft = T.normalizeBulletin(found, 0);
+        setStatus(el.bbFormStatus, '', '');
+        syncBulletinDraftToForm();
+        renderBulletinsList();
+      }
+      return;
+    }
+    const dupBtn = e.target.closest('[data-bb-dup]');
+    if (dupBtn) {
+      const found = state.working.bulletins.find((b) => b.id === dupBtn.getAttribute('data-bb-dup'));
+      if (found) {
+        const nowIso = new Date().toISOString();
+        const copy = T.normalizeBulletin(
+          { ...found, id: uniqueBulletinId(`${found.title} copy`, ''), title: `${found.title} (Bản sao)`, createdAt: nowIso, updatedAt: nowIso },
+          state.working.bulletins.length
+        );
+        state.working.bulletins.push(copy);
+        saveLocalDraft();
+        refreshDirtyUi();
+        renderBulletinsList();
+      }
+      return;
+    }
+    const delBtn = e.target.closest('[data-bb-del]');
+    if (delBtn) {
+      const id = delBtn.getAttribute('data-bb-del');
+      const found = state.working.bulletins.find((b) => b.id === id);
+      if (!found || !confirm(`Xóa thông báo "${found.title}"?`)) return;
+      state.working.bulletins = state.working.bulletins.filter((b) => b.id !== id);
+      if (state.editingBbId === id) resetBulletinForm();
+      saveLocalDraft();
+      refreshDirtyUi();
+      renderBulletinsList();
     }
   });
 

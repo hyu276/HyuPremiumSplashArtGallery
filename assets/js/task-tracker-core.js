@@ -13,12 +13,20 @@
   const PUBLISHED_CACHE_TTL_MS = 10 * 60 * 1000;
   const DEFAULT_TARGET = 100;
   const VALID_STATUSES = new Set(['active', 'completed', 'upcoming', 'archived']);
+  const VALID_REWARD_TYPES = new Set(['expand_limit', 'other']);
+  const VALID_BULLETIN_TONES = new Set(['info', 'event', 'reward', 'alert']);
   const STATUS_PRIORITY = { active: 0, upcoming: 1, completed: 2, archived: 3 };
   const STATUS_LABELS = {
     active: 'Đang diễn ra',
     upcoming: 'Sắp mở',
     completed: 'Đã đạt',
     archived: 'Đã ẩn'
+  };
+  const BULLETIN_TONE_LABELS = {
+    info: 'Thông báo',
+    event: 'Sự kiện',
+    reward: 'Mở rộng Limit',
+    alert: 'Lưu ý'
   };
 
   function slug(value) {
@@ -77,6 +85,18 @@
     const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
     if (!match) return '';
     return `${match[3]}/${match[2]}/${match[1]}`;
+  }
+
+  function todayIsoVn(nowMs) {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Ho_Chi_Minh',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).formatToParts(new Date(Number.isFinite(nowMs) ? nowMs : Date.now()));
+    const map = {};
+    for (const p of parts) map[p.type] = p.value;
+    return `${map.year}-${map.month}-${map.day}`;
   }
 
   function thumb640(item) {
@@ -173,13 +193,22 @@
     return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
   }
 
+  function sanitizeSafeUrl(value) {
+    const raw = String(value || '').trim();
+    if (!raw) return '';
+    if (raw === '#minigames' || raw === '#roster') return raw;
+    if (/^https?:\/\//i.test(raw)) return raw;
+    return '';
+  }
+
   function createDefaultConfig() {
     return {
       version: 1,
       updatedAt: '',
       defaultTarget: DEFAULT_TARGET,
       championTargets: {},
-      minigames: []
+      minigames: [],
+      bulletins: []
     };
   }
 
@@ -216,6 +245,17 @@
     return out;
   }
 
+  function normalizeExpandReward(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      return { champion: '', amount: 1, autoApply: true };
+    }
+    return {
+      champion: String(raw.champion || '').trim(),
+      amount: sanitizePositiveInt(raw.amount, 1),
+      autoApply: raw.autoApply !== false
+    };
+  }
+
   function normalizeMinigame(raw, index) {
     const src = raw && typeof raw === 'object' ? raw : {};
     const status = VALID_STATUSES.has(src.status) ? src.status : 'active';
@@ -223,6 +263,13 @@
     const countMode = src.countMode === 'delta' ? 'delta' : 'total';
     const fallbackId = `minigame-${index + 1}`;
     const rawId = slug(src.id || src.title || fallbackId);
+    const expandReward = normalizeExpandReward(src.expandReward);
+    const hasExplicitType = VALID_REWARD_TYPES.has(src.rewardType);
+    const rewardType = hasExplicitType
+      ? src.rewardType
+      : expandReward.champion
+        ? 'expand_limit'
+        : 'other';
 
     return {
       id: rawId || fallbackId,
@@ -235,12 +282,37 @@
       championBaselines: scopeType === 'global' ? {} : normalizeChampionBaselines(src.championBaselines),
       target: sanitizePositiveInt(src.target, DEFAULT_TARGET),
       filters: normalizeMinigameFilters(src.filters),
+      rewardType,
+      expandReward: rewardType === 'expand_limit' ? expandReward : { champion: '', amount: 1, autoApply: true },
       rewardTitle: String(src.rewardTitle || '').trim(),
       rewardDetail: String(src.rewardDetail || '').trim(),
       rewardTag: String(src.rewardTag || '').trim(),
       status,
       pinned: Boolean(src.pinned),
       deadline: /^\d{4}-\d{2}-\d{2}$/.test(String(src.deadline || '').trim()) ? String(src.deadline).trim() : '',
+      sortOrder: sanitizeNonNegativeInt(src.sortOrder, index + 1)
+    };
+  }
+
+  function normalizeBulletin(raw, index) {
+    const src = raw && typeof raw === 'object' ? raw : {};
+    const fallbackId = `bulletin-${index + 1}`;
+    const rawId = slug(src.id || src.title || fallbackId);
+    const tone = VALID_BULLETIN_TONES.has(src.tone) ? src.tone : 'info';
+    const expiresRaw = String(src.expiresAt || '').trim();
+    return {
+      id: rawId || fallbackId,
+      title: String(src.title || '').trim(),
+      body: String(src.body || '').trim(),
+      tone,
+      tag: String(src.tag || '').trim(),
+      pinned: Boolean(src.pinned),
+      active: src.active !== false,
+      expiresAt: /^\d{4}-\d{2}-\d{2}$/.test(expiresRaw) ? expiresRaw : '',
+      linkLabel: String(src.linkLabel || '').trim(),
+      linkUrl: sanitizeSafeUrl(src.linkUrl),
+      createdAt: String(src.createdAt || '').trim(),
+      updatedAt: String(src.updatedAt || '').trim(),
       sortOrder: sanitizeNonNegativeInt(src.sortOrder, index + 1)
     };
   }
@@ -262,13 +334,16 @@
 
     const rawGames = Array.isArray(raw.minigames) ? raw.minigames : [];
     const minigames = rawGames.map((item, idx) => normalizeMinigame(item, idx));
+    const rawBulletins = Array.isArray(raw.bulletins) ? raw.bulletins : [];
+    const bulletins = rawBulletins.map((item, idx) => normalizeBulletin(item, idx));
 
     return {
       version: 1,
       updatedAt: String(raw.updatedAt || '').trim(),
       defaultTarget,
       championTargets,
-      minigames
+      minigames,
+      bulletins
     };
   }
 
@@ -288,6 +363,7 @@
     }
     clean.championTargets = prunedTargets;
     clean.minigames = clean.minigames.map((mg, idx) => ({ ...mg, sortOrder: idx + 1 }));
+    clean.bulletins = clean.bulletins.map((b, idx) => ({ ...b, sortOrder: idx + 1 }));
     return clean;
   }
 
@@ -297,31 +373,10 @@
     return JSON.stringify(clean);
   }
 
-  function getChampionTarget(config, category) {
+  function getChampionBaseTarget(config, category) {
     const custom = config?.championTargets?.[category];
     if (Number.isFinite(custom) && custom >= 1) return Math.floor(custom);
     return sanitizePositiveInt(config?.defaultTarget, DEFAULT_TARGET);
-  }
-
-  function computeChampionProgress(category, current, config) {
-    const safeCurrent = sanitizeNonNegativeInt(current, 0);
-    const target = getChampionTarget(config, category);
-    const rawPercent = target > 0 ? Math.round((safeCurrent / target) * 100) : 100;
-    const isCustomTarget =
-      Object.prototype.hasOwnProperty.call(config?.championTargets || {}, category) &&
-      config.championTargets[category] !== sanitizePositiveInt(config?.defaultTarget, DEFAULT_TARGET);
-
-    return {
-      category,
-      current: safeCurrent,
-      target,
-      percent: Math.min(100, Math.max(0, rawPercent)),
-      rawPercent,
-      achieved: safeCurrent >= target,
-      overflow: Math.max(0, safeCurrent - target),
-      remaining: Math.max(0, target - safeCurrent),
-      isCustomTarget
-    };
   }
 
   function matchesMinigameFilters(item, filters) {
@@ -456,11 +511,95 @@
     };
   }
 
+  function effectiveCardStatus(resolved) {
+    if (resolved.minigame.status === 'archived') return 'archived';
+    if (resolved.minigame.status === 'upcoming') return 'upcoming';
+    return resolved.achieved ? 'completed' : 'active';
+  }
+
+  function isExpandRewardActive(minigame) {
+    return (
+      minigame?.rewardType === 'expand_limit' &&
+      Boolean(minigame?.expandReward?.champion) &&
+      sanitizePositiveInt(minigame?.expandReward?.amount, 0) >= 1
+    );
+  }
+
+  function computeEffectiveLimitMap(config, items) {
+    const bonuses = new Map();
+    const list = Array.isArray(config?.minigames) ? config.minigames : [];
+    for (const rawMg of list) {
+      if (!isExpandRewardActive(rawMg) || rawMg.expandReward.autoApply === false) continue;
+      if (rawMg.status === 'archived' || rawMg.status === 'upcoming') continue;
+      const resolved = resolveMinigameProgress(rawMg, items);
+      if (effectiveCardStatus(resolved) !== 'completed') continue;
+
+      const key = norm(rawMg.expandReward.champion);
+      if (!key) continue;
+      const amount = sanitizePositiveInt(rawMg.expandReward.amount, 1);
+      const entry = bonuses.get(key) || { champion: rawMg.expandReward.champion, bonus: 0, sources: [] };
+      entry.bonus += amount;
+      entry.sources.push({
+        id: rawMg.id,
+        title: rawMg.title || rawMg.id,
+        amount
+      });
+      bonuses.set(key, entry);
+    }
+    return bonuses;
+  }
+
+  function getChampionExpandEntry(limitMap, category) {
+    if (!limitMap || !(limitMap instanceof Map)) return null;
+    return limitMap.get(norm(category)) || null;
+  }
+
+  function getChampionTarget(config, category, limitMap) {
+    const baseTarget = getChampionBaseTarget(config, category);
+    const entry = getChampionExpandEntry(limitMap, category);
+    return baseTarget + (entry ? entry.bonus : 0);
+  }
+
+  function computeChampionProgress(category, current, config, limitMap) {
+    const safeCurrent = sanitizeNonNegativeInt(current, 0);
+    const baseTarget = getChampionBaseTarget(config, category);
+    const expandEntry = getChampionExpandEntry(limitMap, category);
+    const expandBonus = expandEntry ? expandEntry.bonus : 0;
+    const target = baseTarget + expandBonus;
+    const rawPercent = target > 0 ? Math.round((safeCurrent / target) * 100) : 100;
+    const isCustomTarget =
+      Object.prototype.hasOwnProperty.call(config?.championTargets || {}, category) &&
+      config.championTargets[category] !== sanitizePositiveInt(config?.defaultTarget, DEFAULT_TARGET);
+
+    return {
+      category,
+      current: safeCurrent,
+      baseTarget,
+      expandBonus,
+      expandSources: expandEntry ? expandEntry.sources : [],
+      target,
+      percent: Math.min(100, Math.max(0, rawPercent)),
+      rawPercent,
+      achieved: safeCurrent >= target,
+      overflow: Math.max(0, safeCurrent - target),
+      remaining: Math.max(0, target - safeCurrent),
+      isCustomTarget
+    };
+  }
+
   function formatCompactProgress(resolved) {
     if (resolved.isMultiChampion) {
       return `${resolved.completedChampions}/${resolved.totalChampions} tướng · ${resolved.current}/${resolved.target} skin (${resolved.percent}%)`;
     }
     return `${resolved.current}/${resolved.target} (${resolved.rawPercent}%)`;
+  }
+
+  function formatRewardLabel(minigame) {
+    if (isExpandRewardActive(minigame)) {
+      const r = minigame.expandReward;
+      return minigame.rewardTitle || `+${r.amount} slot giới hạn cho ${r.champion}`;
+    }
+    return minigame?.rewardTitle || 'Đang cập nhật';
   }
 
   function getPublicMinigames(config, items) {
@@ -478,10 +617,25 @@
     return list;
   }
 
-  function effectiveCardStatus(resolved) {
-    if (resolved.minigame.status === 'archived') return 'archived';
-    if (resolved.minigame.status === 'upcoming') return 'upcoming';
-    return resolved.achieved ? 'completed' : 'active';
+  function isBulletinExpired(bulletin, todayIso) {
+    const exp = String(bulletin?.expiresAt || '').trim();
+    if (!exp) return false;
+    return exp < (todayIso || todayIsoVn());
+  }
+
+  function isBulletinVisible(bulletin, nowMs) {
+    if (!bulletin || !bulletin.active || !bulletin.title) return false;
+    return !isBulletinExpired(bulletin, todayIsoVn(nowMs));
+  }
+
+  function getPublicBulletins(config, nowMs) {
+    const today = todayIsoVn(nowMs);
+    const list = (config?.bulletins || []).filter((b) => b && b.active && b.title && !isBulletinExpired(b, today));
+    list.sort((a, b) => {
+      if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+      return a.sortOrder - b.sortOrder || Date.parse(b.updatedAt || b.createdAt || '') - Date.parse(a.updatedAt || a.createdAt || '');
+    });
+    return list;
   }
 
   function statusIconSvg(status) {
@@ -492,6 +646,85 @@
       return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
     }
     return '<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="4"/></svg>';
+  }
+
+  function bulletinToneIconSvg(tone) {
+    if (tone === 'reward') {
+      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>';
+    }
+    if (tone === 'event') {
+      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+    }
+    if (tone === 'alert') {
+      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 9 0 4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>';
+    }
+    return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
+  }
+
+  function formatMultilineHtml(text) {
+    return esc(text).replace(/\r?\n/g, '<br>');
+  }
+
+  function renderBulletinActionHtml(bulletin, interactive) {
+    const url = sanitizeSafeUrl(bulletin.linkUrl);
+    if (!url) return '';
+    const label = bulletin.linkLabel || (url === '#minigames' ? 'Xem Minigame KPI' : url === '#roster' ? 'Xem danh sách tướng' : 'Mở liên kết');
+    if (url === '#minigames' || url === '#roster') {
+      if (!interactive) return `<span class="bb-action">${esc(label)} →</span>`;
+      const attr = url === '#minigames' ? 'data-goto-minigames="1"' : 'data-goto-roster="1"';
+      return `<button type="button" class="bb-action" ${attr}>${esc(label)} <span aria-hidden="true">→</span></button>`;
+    }
+    return `<a class="bb-action" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
+  }
+
+  function renderBulletinItemHtml(bulletin, interactive) {
+    const tone = VALID_BULLETIN_TONES.has(bulletin.tone) ? bulletin.tone : 'info';
+    const toneLabel = bulletin.tag || BULLETIN_TONE_LABELS[tone] || BULLETIN_TONE_LABELS.info;
+    const expText = formatDate(bulletin.expiresAt);
+    const updatedText = formatTime(bulletin.updatedAt || bulletin.createdAt);
+    const actionHtml = renderBulletinActionHtml(bulletin, interactive);
+
+    return `
+      <article class="bb-item is-${esc(tone)}${bulletin.pinned ? ' is-pinned' : ''}" data-bulletin-id="${esc(bulletin.id)}">
+        <div class="bb-item-top">
+          <div class="bb-item-badges">
+            <span class="bb-tone is-${esc(tone)}">${bulletinToneIconSvg(tone)}<span>${esc(toneLabel)}</span></span>
+            ${bulletin.pinned ? '<span class="bb-pin">Ghim</span>' : ''}
+          </div>
+          <div class="bb-item-dates">
+            ${expText ? `<span>Hết hạn ${esc(expText)}</span>` : ''}
+            ${updatedText ? `<span>${esc(updatedText)}</span>` : ''}
+          </div>
+        </div>
+        <h3 class="bb-item-title">${esc(bulletin.title)}</h3>
+        ${bulletin.body ? `<p class="bb-item-body">${formatMultilineHtml(bulletin.body)}</p>` : ''}
+        ${actionHtml ? `<div class="bb-item-foot">${actionHtml}</div>` : ''}
+      </article>`;
+  }
+
+  function renderBulletinBoardHtml(bulletins, options) {
+    const opts = options || {};
+    const list = Array.isArray(bulletins) ? bulletins : [];
+    if (!list.length) return '';
+    const interactive = Boolean(opts.interactive);
+    const expanded = Boolean(opts.expanded);
+    const collapsedLimit = sanitizePositiveInt(opts.collapsedLimit, 2);
+    const hasMore = list.length > collapsedLimit;
+    const visible = !interactive || expanded ? list : list.slice(0, collapsedLimit);
+    const hiddenCount = Math.max(0, list.length - collapsedLimit);
+
+    return `
+      <section class="bb-board" aria-label="Bảng tin GR VIP">
+        <div class="bb-head">
+          <div class="bb-head-left">
+            <span class="bb-dot" aria-hidden="true"></span>
+            <h2 class="bb-heading">Bảng tin</h2>
+            <span class="bb-count">${list.length}</span>
+          </div>
+          ${interactive && hasMore ? `<button type="button" class="bb-toggle" data-bb-toggle="1" aria-expanded="${expanded}">${expanded ? 'Thu gọn' : `Xem thêm ${hiddenCount} tin`}</button>` : ''}
+        </div>
+        <div class="bb-list">${visible.map((b) => renderBulletinItemHtml(b, interactive)).join('')}</div>
+      </section>`;
   }
 
   function renderScopeChips(resolved, interactive) {
@@ -551,6 +784,84 @@
     return `<div class="mg-champ-kpis" aria-label="Tiến độ KPI từng nhân vật">${rows}</div>`;
   }
 
+  function computeExpandPreviewNumbers(minigame, status, config, limitMap) {
+    const champ = minigame.expandReward.champion;
+    const amount = sanitizePositiveInt(minigame.expandReward.amount, 1);
+    const baseTarget = getChampionBaseTarget(config, champ);
+    const entry = getChampionExpandEntry(limitMap, champ);
+    const applied = status === 'completed' && minigame.expandReward.autoApply !== false;
+    const currentEffective = baseTarget + (entry ? entry.bonus : 0);
+    const alreadyCounted = Boolean(entry && entry.sources.some((s) => s.id === minigame.id));
+
+    if (applied) {
+      const after = alreadyCounted ? currentEffective : currentEffective + amount;
+      const before = Math.max(baseTarget, after - amount);
+      return { before, after, amount, applied: true };
+    }
+    return { before: currentEffective, after: currentEffective + amount, amount, applied: false };
+  }
+
+  function renderExpandLimitRewardHtml(resolved, status, options) {
+    const mg = resolved.minigame;
+    const interactive = Boolean(options?.interactive);
+    const champ = mg.expandReward.champion;
+    const charInfo = options?.charactersByNorm?.get(norm(champ)) || null;
+    const nums = computeExpandPreviewNumbers(mg, status, options?.config, options?.limitMap);
+    const thumbHtml = charInfo?.thumb
+      ? `<img class="mg-expand-thumb" width="640" height="360" src="${esc(charInfo.thumb)}" alt="${esc(champ)}" loading="lazy" decoding="async">`
+      : '<span class="mg-expand-thumb is-empty" aria-hidden="true">+</span>';
+    const champHtml = interactive
+      ? `<button type="button" class="mg-expand-champ" data-char="${esc(champ)}">${esc(champ)} <span aria-hidden="true">→</span></button>`
+      : `<span class="mg-expand-champ is-static">${esc(champ)}</span>`;
+    const stateTag = nums.applied
+      ? '<span class="mg-expand-state is-applied">✓ Đã nâng tự động</span>'
+      : mg.expandReward.autoApply !== false
+        ? '<span class="mg-expand-state is-auto">Tự động mở rộng khi đạt</span>'
+        : '<span class="mg-expand-state">Mở rộng thủ công</span>';
+    const extraTitle = mg.rewardTitle && norm(mg.rewardTitle) !== norm(`+${nums.amount} slot cho ${champ}`) ? mg.rewardTitle : '';
+
+    return `
+      <div class="mg-reward is-expand${nums.applied ? ' is-applied' : ''}">
+        ${thumbHtml}
+        <div class="mg-reward-copy">
+          <div class="mg-reward-head">
+            <span class="mg-reward-label">Expand Limit</span>
+            <span class="mg-expand-delta">+${nums.amount} slot</span>
+            ${mg.rewardTag ? `<span class="mg-reward-tag">${esc(mg.rewardTag)}</span>` : ''}
+            ${stateTag}
+          </div>
+          <div class="mg-expand-main">
+            ${champHtml}
+            <span class="mg-expand-eq" aria-label="Giới hạn tăng từ ${nums.before} lên ${nums.after} skin">
+              <span>${nums.before}</span>
+              <span class="mg-expand-arrow" aria-hidden="true">→</span>
+              <strong>${nums.after}</strong>
+              <small>skin</small>
+            </span>
+          </div>
+          ${extraTitle ? `<p class="mg-reward-extra">${esc(extraTitle)}</p>` : ''}
+          ${mg.rewardDetail ? `<p class="mg-reward-detail">${esc(mg.rewardDetail)}</p>` : ''}
+        </div>
+      </div>`;
+  }
+
+  function renderClassicRewardHtml(minigame) {
+    const giftSvg =
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 4.8 0 0 1 12 8a4.8 4.8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>';
+    return `
+      <div class="mg-reward">
+        <span class="mg-reward-icon">${giftSvg}</span>
+        <div class="mg-reward-copy">
+          <div class="mg-reward-head">
+            <span class="mg-reward-label">Phần thưởng</span>
+            ${minigame.rewardTag ? `<span class="mg-reward-tag">${esc(minigame.rewardTag)}</span>` : ''}
+          </div>
+          <strong class="mg-reward-title">${esc(minigame.rewardTitle || 'Chưa cập nhật phần thưởng')}</strong>
+          ${minigame.rewardDetail ? `<p class="mg-reward-detail">${esc(minigame.rewardDetail)}</p>` : ''}
+        </div>
+      </div>`;
+  }
+
   function renderMinigameCardHtml(resolved, options) {
     const opts = options || {};
     const interactive = Boolean(opts.interactive);
@@ -576,8 +887,9 @@
         ? `Đã hoàn thành mục tiêu${resolved.overflow > 0 ? ` (+${resolved.overflow} vượt mốc)` : ''}`
         : `Còn ${resolved.remaining} skin nữa để mở phần thưởng`;
 
-    const giftSvg =
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 4.8 0 0 1 12 8a4.8 4.8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>';
+    const rewardHtml = isExpandRewardActive(mg)
+      ? renderExpandLimitRewardHtml(resolved, status, opts)
+      : renderClassicRewardHtml(mg);
 
     return `
       <article class="mg-card is-${esc(status)}${mg.pinned ? ' is-pinned' : ''}" data-minigame-id="${esc(mg.id)}">
@@ -604,17 +916,7 @@
             <p class="mg-caption">${esc(caption)}</p>
           </div>
         </div>
-        <div class="mg-reward">
-          <span class="mg-reward-icon">${giftSvg}</span>
-          <div class="mg-reward-copy">
-            <div class="mg-reward-head">
-              <span class="mg-reward-label">Phần thưởng</span>
-              ${mg.rewardTag ? `<span class="mg-reward-tag">${esc(mg.rewardTag)}</span>` : ''}
-            </div>
-            <strong class="mg-reward-title">${esc(mg.rewardTitle || 'Chưa cập nhật phần thưởng')}</strong>
-            ${mg.rewardDetail ? `<p class="mg-reward-detail">${esc(mg.rewardDetail)}</p>` : ''}
-          </div>
-        </div>
+        ${rewardHtml}
       </article>`;
   }
 
@@ -740,31 +1042,45 @@
     CONFIG_API_URL,
     DEFAULT_TARGET,
     STATUS_LABELS,
+    BULLETIN_TONE_LABELS,
     slug,
     norm,
     alphaCompare,
     esc,
     formatTime,
     formatDate,
+    todayIsoVn,
     thumb640,
     championThumb,
     buildCatalogueModel,
     sanitizePositiveInt,
     sanitizeNonNegativeInt,
+    sanitizeSafeUrl,
     createDefaultConfig,
+    normalizeExpandReward,
     normalizeMinigame,
+    normalizeBulletin,
     normalizeConfig,
     cloneConfig,
     pruneConfigForSave,
     comparableConfigSignature,
+    getChampionBaseTarget,
+    computeEffectiveLimitMap,
+    getChampionExpandEntry,
     getChampionTarget,
     computeChampionProgress,
+    isExpandRewardActive,
+    formatRewardLabel,
     countMatchingArtworks,
     countByChampion,
     resolveMinigameProgress,
     formatCompactProgress,
     getPublicMinigames,
     effectiveCardStatus,
+    isBulletinExpired,
+    isBulletinVisible,
+    getPublicBulletins,
+    renderBulletinBoardHtml,
     renderMinigameCardHtml,
     savePublishedCache,
     fetchCatalogue,

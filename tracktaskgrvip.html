@@ -1089,6 +1089,395 @@
       color: var(--text-muted);
     }
 
+
+    /* Shared Bulletin Board (visible on both Roster and #minigames) */
+    .bb-board {
+      margin-top: 16px;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .bb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-raised);
+    }
+
+    .bb-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bb-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand);
+      flex: none;
+    }
+
+    .bb-heading {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .bb-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 4px;
+      border: 1px solid var(--brand-border);
+      background: var(--brand-dim);
+      color: var(--brand);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bb-toggle {
+      min-height: 30px;
+      padding: 4px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .bb-toggle:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .bb-list {
+      display: grid;
+      gap: 1px;
+      background: var(--line);
+    }
+
+    .bb-item {
+      padding: 13px 16px;
+      background: var(--surface);
+      border-left: 3px solid var(--brand);
+      display: grid;
+      gap: 6px;
+    }
+
+    .bb-item.is-event { border-left-color: var(--warn); }
+    .bb-item.is-reward { border-left-color: var(--ok); }
+    .bb-item.is-alert { border-left-color: var(--danger); }
+
+    .bb-item-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+    }
+
+    .bb-item-badges {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bb-tone {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--brand-border);
+      background: var(--brand-dim);
+      color: var(--brand);
+    }
+
+    .bb-tone.is-event { border-color: var(--warn-border); background: var(--warn-dim); color: var(--warn); }
+    .bb-tone.is-reward { border-color: var(--ok-border); background: var(--ok-dim); color: var(--ok); }
+    .bb-tone.is-alert { border-color: var(--danger-border); background: var(--danger-dim); color: var(--danger); }
+
+    .bb-pin {
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-dim);
+      color: var(--warn);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .bb-item-dates {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bb-item-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .bb-item-body {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-soft);
+      overflow-wrap: anywhere;
+    }
+
+    .bb-item-foot {
+      margin-top: 2px;
+    }
+
+    .bb-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 30px;
+      padding: 4px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--brand-border);
+      background: var(--brand-dim);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .bb-action:hover {
+      background: var(--brand);
+      color: var(--bg);
+    }
+
+    /* Expand Limit Roster Badge & Drawer Breakdown */
+    .row-badge-expand {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 6px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--brand-dim);
+      border: 1px solid var(--brand-border);
+      color: var(--brand);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    .drawer-limit-card {
+      padding: 12px 14px;
+      border: 1px solid var(--ok-border);
+      border-radius: 8px;
+      background: rgba(88, 214, 141, 0.07);
+      display: grid;
+      gap: 6px;
+    }
+
+    .drawer-limit-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ok);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .drawer-limit-eq {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .drawer-limit-sources {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12px;
+      color: var(--text-soft);
+      display: grid;
+      gap: 3px;
+    }
+
+    .drawer-kpi.is-reward-target {
+      border-color: var(--warn-border);
+      background: var(--warn-dim);
+    }
+
+    .drawer-kpi.is-reward-target .drawer-kpi-top {
+      color: var(--warn);
+    }
+
+    /* Expand Limit Reward Showcase inside Minigame Card */
+    .mg-reward.is-expand {
+      align-items: center;
+      gap: 12px;
+      background: rgba(67, 220, 255, 0.07);
+      border-top: 1px solid var(--brand-border);
+    }
+
+    .mg-reward.is-expand.is-applied {
+      background: rgba(88, 214, 141, 0.08);
+      border-top-color: var(--ok-border);
+    }
+
+    .mg-expand-thumb {
+      width: 64px;
+      height: 36px;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      object-fit: cover;
+      flex: none;
+    }
+
+    .mg-expand-thumb.is-empty {
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .mg-reward.is-expand .mg-reward-label {
+      color: var(--brand);
+    }
+
+    .mg-reward.is-expand.is-applied .mg-reward-label {
+      color: var(--ok);
+    }
+
+    .mg-expand-delta {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: var(--brand);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mg-reward.is-expand.is-applied .mg-expand-delta {
+      background: var(--ok);
+    }
+
+    .mg-expand-state {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
+      color: var(--text-soft);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .mg-expand-state.is-auto {
+      border-color: var(--brand-border);
+      color: var(--brand);
+    }
+
+    .mg-expand-state.is-applied {
+      border-color: var(--ok-border);
+      background: var(--ok-dim);
+      color: var(--ok);
+    }
+
+    .mg-expand-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 12px;
+      margin-top: 4px;
+    }
+
+    .mg-expand-champ {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: left;
+    }
+
+    button.mg-expand-champ:hover {
+      color: var(--brand);
+      text-decoration: underline;
+    }
+
+    .mg-expand-eq {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-soft);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .mg-expand-eq strong {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .mg-reward.is-expand.is-applied .mg-expand-eq strong {
+      color: var(--ok);
+    }
+
+    .mg-expand-eq small {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .mg-expand-arrow { color: var(--text-muted); }
+
+    .mg-reward-extra {
+      margin: 4px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
     @media (max-width: 720px) {
       .mg-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -1136,6 +1525,8 @@
         <a class="btn-ghost" href="https://hyupremium.vercel.app/champions" target="_blank" rel="noopener noreferrer">Web Vercel ↗</a>
       </div>
     </header>
+
+    <div id="bulletin-board-host"></div>
 
     <div class="view-tabs" role="tablist" aria-label="Chế độ xem">
       <button type="button" class="view-tab" role="tab" id="tab-roster" aria-selected="true" aria-controls="panel-roster">
@@ -1199,7 +1590,7 @@
     </div>
   </div>
 
-  <script src="./assets/js/task-tracker-core.js?v=20261227-4" defer></script>
+  <script src="./assets/js/task-tracker-core.js?v=20261228-1" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       'use strict';
@@ -1209,11 +1600,15 @@
 
       const state = {
         characters: [],
+        charactersByNorm: new Map(),
         publicItems: [],
         totalSkins: 0,
         generatedAt: '',
         config: T.createDefaultConfig(),
+        limitMap: new Map(),
         publicMinigames: [],
+        publicBulletins: [],
+        bulletinsExpanded: false,
         activeTab: location.hash === '#minigames' ? 'minigames' : 'roster',
         sort: 'most',
         query: '',
@@ -1224,6 +1619,7 @@
       const el = {
         summary: document.getElementById('summary-line'),
         refreshBtn: document.getElementById('refresh-btn'),
+        bulletinHost: document.getElementById('bulletin-board-host'),
         tabRoster: document.getElementById('tab-roster'),
         tabMinigames: document.getElementById('tab-minigames'),
         tabRosterCount: document.getElementById('tab-roster-count'),
@@ -1257,6 +1653,14 @@
         }
       }
 
+      function renderBulletinBoard() {
+        el.bulletinHost.innerHTML = T.renderBulletinBoardHtml(state.publicBulletins, {
+          interactive: true,
+          expanded: state.bulletinsExpanded,
+          collapsedLimit: 2
+        });
+      }
+
       function renderActiveBanner() {
         const activeGames = state.publicMinigames.filter((r) => T.effectiveCardStatus(r) === 'active');
         if (!activeGames.length) {
@@ -1265,6 +1669,7 @@
         }
         const top = activeGames[0];
         const extra = activeGames.length > 1 ? ` · +${activeGames.length - 1} thử thách khác` : '';
+        const rewardText = T.formatRewardLabel(top.minigame);
         el.activeMgBanner.innerHTML = `
           <div class="mg-banner">
             <div class="mg-banner-info">
@@ -1273,7 +1678,7 @@
                 <span>${T.esc(top.minigame.title)}</span>
                 <span class="mg-banner-ratio">${T.esc(T.formatCompactProgress(top))}</span>
               </div>
-              <span class="mg-banner-sub">Phần thưởng: ${T.esc(top.minigame.rewardTitle || 'Đang cập nhật')}${T.esc(extra)}</span>
+              <span class="mg-banner-sub">Phần thưởng: ${T.esc(rewardText)}${T.esc(extra)}</span>
             </div>
             <button type="button" class="mg-banner-cta" id="open-minigames-btn">Xem minigame →</button>
           </div>`;
@@ -1285,7 +1690,7 @@
         const q = T.norm(state.query);
         const rows = state.characters
           .filter((c) => !q || c.normName.includes(q))
-          .map((c) => ({ char: c, progress: T.computeChampionProgress(c.name, c.count, state.config) }));
+          .map((c) => ({ char: c, progress: T.computeChampionProgress(c.name, c.count, state.config, state.limitMap) }));
 
         rows.sort((a, b) => {
           if (state.sort === 'most') return b.char.count - a.char.count || T.alphaCompare(a.char.name, b.char.name);
@@ -1300,12 +1705,20 @@
         el.sortAzBtn.setAttribute('aria-pressed', String(state.sort === 'az'));
 
         const activeCount = state.characters.filter((c) => c.count > 0).length;
-        const achievedCount = state.characters.filter((c) => T.computeChampionProgress(c.name, c.count, state.config).achieved).length;
-        const overCount = state.characters.filter((c) => T.computeChampionProgress(c.name, c.count, state.config).overflow > 0).length;
+        let achievedCount = 0;
+        let overCount = 0;
+        let expandedCount = 0;
+        for (const c of state.characters) {
+          const prog = T.computeChampionProgress(c.name, c.count, state.config, state.limitMap);
+          if (prog.achieved) achievedCount += 1;
+          if (prog.overflow > 0) overCount += 1;
+          if (prog.expandBonus > 0) expandedCount += 1;
+        }
         const rev = T.formatTime(state.generatedAt);
         el.summary.textContent =
           `${activeCount}/${state.characters.length} nhân vật · ${state.totalSkins.toLocaleString('vi-VN')} artwork` +
-          ` · ${achievedCount} đạt mốc${overCount ? ` · ${overCount} vượt mốc` : ''}${rev ? ` · Cập nhật ${rev}` : ''}`;
+          ` · ${achievedCount} đạt mốc${overCount ? ` · ${overCount} vượt mốc` : ''}` +
+          `${expandedCount ? ` · ${expandedCount} mở rộng limit` : ''}${rev ? ` · Cập nhật ${rev}` : ''}`;
         el.tabRosterCount.textContent = String(state.characters.length);
 
         if (!rows.length) {
@@ -1322,12 +1735,15 @@
           return;
         }
 
-        const html = rows
+        const htmlRows = rows
           .map(({ char: c, progress: p }, idx) => {
             const thumbHtml = c.thumb
               ? `<img class="row-thumb" width="640" height="360" src="${T.esc(c.thumb)}" alt="${T.esc(c.name)}" loading="lazy" decoding="async">`
               : '<div class="row-thumb row-thumb-empty" aria-hidden="true">0</div>';
             const stateClass = c.count === 0 ? ' is-zero' : p.overflow > 0 ? ' is-over' : p.achieved ? ' is-achieved' : '';
+            const expandBadge = p.expandBonus > 0
+              ? `<span class="row-badge-expand" title="Giới hạn gốc ${p.baseTarget} + ${p.expandBonus} slot từ minigame đã hoàn thành">+${p.expandBonus}</span>`
+              : '';
             const statusBadge = p.overflow > 0
               ? `<span class="row-badge-over">Vượt mốc +${p.overflow}</span>`
               : p.achieved
@@ -1339,7 +1755,7 @@
               <button type="button" class="row-name-btn" data-char="${T.esc(c.name)}">${T.esc(c.name)}</button>
               <div class="row-progress">
                 <span class="row-count${stateClass}" aria-label="${c.count} trên ${p.target} artwork">
-                  <strong class="row-current">${c.count}</strong><span class="row-sep">/</span><span class="row-target">${p.target}</span>${statusBadge}
+                  <strong class="row-current">${c.count}</strong><span class="row-sep">/</span><span class="row-target">${p.target}</span>${expandBadge}${statusBadge}
                 </span>
                 <span class="row-bar" aria-hidden="true"><i class="row-bar-fill${stateClass}" style="width:${p.percent}%"></i></span>
               </div>
@@ -1348,20 +1764,22 @@
           })
           .join('');
 
-        el.listContainer.innerHTML = `<ol class="roster">${html}</ol>`;
+        el.listContainer.innerHTML = `<ol class="roster">${htmlRows}</ol>`;
       }
 
       function renderMinigames() {
         const all = state.publicMinigames;
-        const counts = { all: all.length, active: 0, completed: 0, upcoming: 0 };
+        const counts = { all: all.length, active: 0, completed: 0, upcoming: 0, expand: 0 };
         for (const r of all) {
           const st = T.effectiveCardStatus(r);
           if (counts[st] !== undefined) counts[st] += 1;
+          if (T.isExpandRewardActive(r.minigame)) counts.expand += 1;
         }
         el.tabMinigamesCount.textContent = String(counts.active || all.length);
 
         const filterDefs = [
           ['all', `Tất cả (${counts.all})`],
+          ['expand', `Expand Limit (${counts.expand})`],
           ['active', `Đang diễn ra (${counts.active})`],
           ['completed', `Đã đạt (${counts.completed})`],
           ['upcoming', `Sắp mở (${counts.upcoming})`]
@@ -1382,12 +1800,17 @@
           el.minigamesContainer.innerHTML = `
             <div class="state-msg">
               <strong>Chưa có minigame KPI nào</strong>
-              <p>Các thử thách theo dõi tiến độ skin và phần thưởng sẽ sớm được cập nhật tại đây.</p>
+              <p>Các thử thách mở rộng giới hạn skin và phần thưởng sẽ sớm được cập nhật tại đây.</p>
             </div>`;
           return;
         }
 
-        const visible = state.mgFilter === 'all' ? all : all.filter((r) => T.effectiveCardStatus(r) === state.mgFilter);
+        const visible = state.mgFilter === 'all'
+          ? all
+          : state.mgFilter === 'expand'
+            ? all.filter((r) => T.isExpandRewardActive(r.minigame))
+            : all.filter((r) => T.effectiveCardStatus(r) === state.mgFilter);
+
         if (!visible.length) {
           el.minigamesContainer.innerHTML =
             '<div class="state-msg"><p>Không có minigame nào ở trạng thái này.</p></div>';
@@ -1395,45 +1818,85 @@
         }
 
         el.minigamesContainer.innerHTML = `<div class="mg-grid${visible.length === 1 ? ' is-single' : ''}">${visible
-          .map((r) => T.renderMinigameCardHtml(r, { interactive: true }))
+          .map((r) =>
+            T.renderMinigameCardHtml(r, {
+              interactive: true,
+              config: state.config,
+              limitMap: state.limitMap,
+              charactersByNorm: state.charactersByNorm
+            })
+          )
           .join('')}</div>`;
       }
 
       function renderAll() {
+        state.limitMap = T.computeEffectiveLimitMap(state.config, state.publicItems);
         state.publicMinigames = T.getPublicMinigames(state.config, state.publicItems);
+        state.publicBulletins = T.getPublicBulletins(state.config);
+        renderBulletinBoard();
         renderActiveBanner();
         renderRoster();
         renderMinigames();
         switchTab(state.activeTab, false);
       }
 
-      function findMinigamesForCharacter(charName) {
+      function findActiveMinigamesForCharacter(charName) {
         const key = T.norm(charName);
-        return state.publicMinigames.filter((r) => {
-          if (T.effectiveCardStatus(r) !== 'active') return false;
-          if (r.minigame.scopeType === 'global') return true;
-          return r.minigame.champions.some((n) => T.norm(n) === key);
-        });
+        const asKpi = [];
+        const asExpandTarget = [];
+        for (const r of state.publicMinigames) {
+          if (T.effectiveCardStatus(r) !== 'active') continue;
+          if (T.isExpandRewardActive(r.minigame) && T.norm(r.minigame.expandReward.champion) === key) {
+            asExpandTarget.push(r);
+          }
+          if (r.minigame.scopeType === 'global' || r.minigame.champions.some((n) => T.norm(n) === key)) {
+            asKpi.push(r);
+          }
+        }
+        return { asKpi, asExpandTarget };
       }
 
       function openDrawer(charName, trigger) {
-        const ch = state.characters.find((c) => c.name === charName);
+        const ch = state.characters.find((c) => c.name === charName) || state.charactersByNorm.get(T.norm(charName));
         if (!ch) return;
         state.lastTrigger = trigger || document.activeElement;
-        const p = T.computeChampionProgress(ch.name, ch.count, state.config);
+        const p = T.computeChampionProgress(ch.name, ch.count, state.config, state.limitMap);
         el.drawerTitle.textContent = ch.name;
-        el.drawerSub.textContent = `${ch.count} / ${p.target} artwork (${p.rawPercent}%)${p.overflow > 0 ? ` · Vượt mốc (+${p.overflow})` : p.achieved ? ' · Đạt mốc' : ''} trên web Vercel`;
+        el.drawerSub.textContent =
+          `${ch.count} / ${p.target} artwork (${p.rawPercent}%)` +
+          `${p.expandBonus > 0 ? ` · Đã mở rộng +${p.expandBonus}` : ''}` +
+          `${p.overflow > 0 ? ` · Vượt mốc (+${p.overflow})` : p.achieved ? ' · Đạt mốc' : ''} trên web Vercel`;
         el.drawerSub.classList.toggle('is-over', p.overflow > 0);
 
-        const joined = findMinigamesForCharacter(ch.name);
-        const kpiHtml = joined
+        const limitCardHtml = p.expandBonus > 0
+          ? `<div class="drawer-limit-card">
+              <div class="drawer-limit-head"><span>Giới hạn đã tự động mở rộng</span><span>+${p.expandBonus} slot</span></div>
+              <div class="drawer-limit-eq">Gốc ${p.baseTarget} + ${p.expandBonus} từ Minigame = ${p.target} skin</div>
+              <ul class="drawer-limit-sources">${p.expandSources.map((s) => `<li>+${s.amount} slot · ${T.esc(s.title)}</li>`).join('')}</ul>
+            </div>`
+          : '';
+
+        const { asKpi, asExpandTarget } = findActiveMinigamesForCharacter(ch.name);
+        const expandTargetHtml = asExpandTarget
+          .slice(0, 2)
+          .map(
+            (r) => `
+            <button type="button" class="drawer-kpi is-reward-target" data-goto-minigames="1">
+              <span class="drawer-kpi-top"><span>Thưởng mở rộng +${r.minigame.expandReward.amount} slot cho ${T.esc(ch.name)}</span><span>${T.esc(T.formatCompactProgress(r))} →</span></span>
+              <span class="drawer-kpi-title">${T.esc(r.minigame.title)}</span>
+              <span class="drawer-kpi-meta">Đạt KPI sẽ nâng giới hạn ${p.target} → ${p.target + r.minigame.expandReward.amount} skin</span>
+            </button>`
+          )
+          .join('');
+
+        const kpiHtml = asKpi
           .slice(0, 2)
           .map(
             (r) => `
             <button type="button" class="drawer-kpi" data-goto-minigames="1">
               <span class="drawer-kpi-top"><span>Minigame KPI đang chạy</span><span>${T.esc(T.formatCompactProgress(r))} →</span></span>
               <span class="drawer-kpi-title">${T.esc(r.minigame.title)}</span>
-              <span class="drawer-kpi-meta">Thưởng: ${T.esc(r.minigame.rewardTitle || 'Đang cập nhật')}</span>
+              <span class="drawer-kpi-meta">Thưởng: ${T.esc(T.formatRewardLabel(r.minigame))}</span>
             </button>`
           )
           .join('');
@@ -1453,7 +1916,7 @@
               .join('')
           : '<div class="state-msg">Nhân vật này hiện chưa có artwork công khai trên web.</div>';
 
-        el.drawerBody.innerHTML = kpiHtml + listHtml;
+        el.drawerBody.innerHTML = limitCardHtml + expandTargetHtml + kpiHtml + listHtml;
         el.drawerBackdrop.hidden = false;
         el.drawerClose.focus();
       }
@@ -1472,6 +1935,7 @@
             T.fetchTaskTrackerConfig({ forceFresh })
           ]);
           state.characters = catalogue.characters;
+          state.charactersByNorm = new Map(catalogue.characters.map((c) => [c.normName, c]));
           state.publicItems = catalogue.publicItems;
           state.totalSkins = catalogue.totalSkins;
           state.generatedAt = catalogue.generatedAt;
@@ -1513,6 +1977,12 @@
         renderMinigames();
       });
       document.addEventListener('click', (e) => {
+        const bbToggle = e.target.closest('[data-bb-toggle]');
+        if (bbToggle) {
+          state.bulletinsExpanded = !state.bulletinsExpanded;
+          renderBulletinBoard();
+          return;
+        }
         const charBtn = e.target.closest('[data-char]');
         if (charBtn) {
           openDrawer(charBtn.getAttribute('data-char'), charBtn);
@@ -1521,6 +1991,11 @@
         if (e.target.closest('[data-goto-minigames]')) {
           closeDrawer();
           switchTab('minigames', true);
+          return;
+        }
+        if (e.target.closest('[data-goto-roster]')) {
+          closeDrawer();
+          switchTab('roster', true);
         }
       });
       el.drawerClose.addEventListener('click', closeDrawer);
