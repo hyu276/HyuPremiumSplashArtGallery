@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T05:15:08.291Z",
+  "updatedAt": "2026-12-28T05:16:59.842Z",
   "defaultTarget": 100,
   "championTargets": {},
   "minigames": [
@@ -181,6 +181,44 @@
       "pinned": false,
       "deadline": "",
       "sortOrder": 5
+    },
+    {
+      "id": "10-slot-cho-liliana-max-110-slots",
+      "title": "+10 slot cho Liliana> Max 110 slots",
+      "description": "",
+      "scopeType": "champions",
+      "champions": [
+        "Alice",
+        "Bonnie",
+        "Murad",
+        "Kahlii",
+        "Keera",
+        "Mina",
+        "Veres",
+        "Elando'rr"
+      ],
+      "countMode": "total",
+      "baselineCount": 0,
+      "championBaselines": {},
+      "target": 32,
+      "filters": {
+        "vietnameseOnly": false,
+        "rank": "",
+        "credit": ""
+      },
+      "rewardType": "expand_limit",
+      "expandReward": {
+        "champion": "Liliana",
+        "amount": 10,
+        "autoApply": true
+      },
+      "rewardTitle": "",
+      "rewardDetail": "",
+      "rewardTag": "",
+      "status": "active",
+      "pinned": false,
+      "deadline": "",
+      "sortOrder": 6
     }
   ],
   "bulletins": [
