@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T14:10:33.523Z",
+  "updatedAt": "2026-12-28T14:22:58.161Z",
   "defaultTarget": 100,
   "championTargets": {},
   "minigames": [
@@ -37,7 +37,8 @@
       "status": "active",
       "pinned": false,
       "deadline": "",
-      "sortOrder": 1
+      "sortOrder": 1,
+      "difficulty": "easy"
     },
     {
       "id": "1-slot-cho-dieu-thuyen-max-101-skins",
@@ -73,7 +74,8 @@
       "status": "active",
       "pinned": false,
       "deadline": "",
-      "sortOrder": 2
+      "sortOrder": 2,
+      "difficulty": "easy"
     },
     {
       "id": "1-slot-cho-azzen-ka-max-101-skins",
@@ -109,7 +111,8 @@
       "status": "active",
       "pinned": false,
       "deadline": "",
-      "sortOrder": 3
+      "sortOrder": 3,
+      "difficulty": "easy"
     },
     {
       "id": "5-slot-cho-marja-max-105-skins",
@@ -145,7 +148,8 @@
       "status": "active",
       "pinned": false,
       "deadline": "",
-      "sortOrder": 4
+      "sortOrder": 4,
+      "difficulty": "medium"
     },
     {
       "id": "10-slot-cho-dolia-max-110-slots",
@@ -180,7 +184,8 @@
       "status": "active",
       "pinned": false,
       "deadline": "",
-      "sortOrder": 5
+      "sortOrder": 5,
+      "difficulty": "medium"
     },
     {
       "id": "10-slot-cho-liliana-max-110-slots",
@@ -218,7 +223,8 @@
       "status": "active",
       "pinned": false,
       "deadline": "",
-      "sortOrder": 6
+      "sortOrder": 6,
+      "difficulty": "hard"
     },
     {
       "id": "20-slot-cho-dieu-thuyen-max-120-skins",
@@ -269,7 +275,8 @@
       "status": "active",
       "pinned": true,
       "deadline": "",
-      "sortOrder": 7
+      "sortOrder": 7,
+      "difficulty": "hard"
     },
     {
       "id": "50-slot-cho-azzen-ka-max-150-skins",
@@ -331,7 +338,8 @@
       "status": "active",
       "pinned": false,
       "deadline": "",
-      "sortOrder": 8
+      "sortOrder": 8,
+      "difficulty": "hell"
     },
     {
       "id": "10-slot-cho-dieu-thuyen-max-110-skins",
@@ -364,7 +372,8 @@
       "status": "active",
       "pinned": false,
       "deadline": "",
-      "sortOrder": 9
+      "sortOrder": 9,
+      "difficulty": "medium"
     },
     {
       "id": "200-slot-cho-ilumia-max-300-skins",
@@ -466,7 +475,8 @@
       "status": "active",
       "pinned": false,
       "deadline": "",
-      "sortOrder": 10
+      "sortOrder": 10,
+      "difficulty": "hell"
     }
   ],
   "bulletins": [
