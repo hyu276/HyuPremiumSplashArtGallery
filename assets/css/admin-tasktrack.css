@@ -1022,8 +1022,70 @@ code {
   font-size: 13px;
 }
 
+/* Difficulty Tier Picker */
+.tt-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.tt-label-row .tt-label { margin-bottom: 0; }
+
+.tt-diff-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tt-diff-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-1);
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 700;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.tt-diff-btn:hover { border-color: var(--muted); color: var(--text); }
+.tt-diff-btn.is-none[aria-pressed="true"] { border-color: var(--brand); background: var(--brand-dim); color: var(--brand); }
+.tt-diff-btn.is-easy { border-color: rgba(88, 214, 141, 0.36); color: #a6f7c8; }
+.tt-diff-btn.is-medium { border-color: rgba(245, 196, 81, 0.38); color: #ffe38f; }
+.tt-diff-btn.is-hard { border-color: rgba(255, 107, 114, 0.42); color: #ffadb2; }
+.tt-diff-btn.is-hell { border-color: rgba(162, 184, 255, 0.48); color: #e6e9ff; }
+
+.tt-diff-btn.is-easy[aria-pressed="true"] { background: #4ade80; border-color: #4ade80; color: #05160c; }
+.tt-diff-btn.is-medium[aria-pressed="true"] { background: #f5c451; border-color: #f5c451; color: #191203; }
+.tt-diff-btn.is-hard[aria-pressed="true"] { background: #ff6b72; border-color: #ff6b72; color: #1f0507; }
+.tt-diff-btn.is-hell[aria-pressed="true"] {
+  background: linear-gradient(120deg, #c8a2ff 0%, #99b8ff 48%, #67e8ff 100%);
+  border-color: rgba(224, 240, 255, 0.85);
+  color: #070a14;
+  font-weight: 800;
+}
+
+.tt-diff-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+.tt-diff-swatch.is-easy { background: #3dd68c; }
+.tt-diff-swatch.is-medium { background: #f5c451; }
+.tt-diff-swatch.is-hard { background: #ff636b; }
+.tt-diff-swatch.is-hell { background: linear-gradient(125deg, #c8a2ff 0%, #99b8ff 50%, #67e8ff 100%); }
+.tt-diff-btn[aria-pressed="true"] .tt-diff-swatch { background: currentColor; }
+
 /* Shared Minigame Card Styles for Live Preview */
 .mg-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   border: 1px solid rgba(241, 241, 234, 0.12);
@@ -1035,6 +1097,28 @@ code {
 
 .mg-card.is-completed { border-color: var(--ok-border); }
 .mg-card.is-pinned { box-shadow: inset 0 2px 0 var(--brand); }
+.mg-card.is-pinned[data-difficulty] { box-shadow: none; }
+.mg-card[data-difficulty]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+  z-index: 1;
+}
+.mg-card.is-diff-easy::before { background: #3dd68c; }
+.mg-card.is-diff-medium::before { background: #f5c451; }
+.mg-card.is-diff-hard::before { background: #ff636b; }
+.mg-card.is-diff-hell {
+  border-color: rgba(162, 184, 255, 0.38);
+  box-shadow: inset 0 1px 0 rgba(200, 162, 255, 0.16);
+}
+.mg-card.is-diff-hell::before {
+  height: 3px;
+  background: linear-gradient(90deg, #c8a2ff 0%, #99b8ff 48%, #67e8ff 100%);
+}
 
 .mg-card-body {
   padding: 18px 18px 16px;
@@ -1068,6 +1152,33 @@ code {
 
 .mg-status.is-active { color: var(--brand); background: var(--brand-dim); border-color: var(--brand-border); }
 .mg-status.is-completed { color: var(--ok); background: var(--ok-dim); border-color: var(--ok-border); }
+
+.mg-diff {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.mg-diff.is-compact { padding: 2px 8px; gap: 4px; }
+.mg-diff svg { flex: none; }
+.mg-diff.is-easy { color: #a6f7c8; background: rgba(34, 197, 94, 0.18); border-color: rgba(88, 214, 141, 0.52); }
+.mg-diff.is-medium { color: #ffe38f; background: rgba(245, 196, 81, 0.18); border-color: rgba(245, 196, 81, 0.54); }
+.mg-diff.is-hard { color: #ffadb2; background: rgba(239, 68, 68, 0.22); border-color: rgba(255, 107, 114, 0.58); }
+.mg-diff.is-hell {
+  color: #070a14;
+  font-weight: 800;
+  background: linear-gradient(120deg, #c8a2ff 0%, #99b8ff 48%, #67e8ff 100%);
+  border-color: rgba(224, 240, 255, 0.78);
+  box-shadow: 0 0 10px rgba(153, 184, 255, 0.22);
+}
 
 .mg-pin {
   padding: 3px 8px;

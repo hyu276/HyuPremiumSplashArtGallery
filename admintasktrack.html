@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/admin-tasktrack.css?v=20261228-4">
+  <link rel="stylesheet" href="./assets/css/admin-tasktrack.css?v=20261228-5">
 </head>
 <body>
   <div class="tt-shell">
@@ -206,6 +206,21 @@
                   <div class="tt-field">
                     <label for="mg-deadline-input" class="tt-label">Hạn chót (tùy chọn)</label>
                     <input id="mg-deadline-input" class="tt-input is-mono" type="date">
+                  </div>
+
+                  <div class="tt-field is-full">
+                    <div class="tt-label-row">
+                      <span class="tt-label">Độ khó nhiệm vụ</span>
+                      <button type="button" class="tt-btn is-sm is-ghost" id="mg-suggest-diff-btn">Gợi ý tự động</button>
+                    </div>
+                    <div class="tt-diff-picker" id="mg-diff-group" role="group" aria-label="Chọn độ khó nhiệm vụ">
+                      <button type="button" class="tt-diff-btn is-none" data-diff="" aria-pressed="true">Chưa gắn</button>
+                      <button type="button" class="tt-diff-btn is-easy" data-diff="easy" aria-pressed="false"><span class="tt-diff-swatch is-easy" aria-hidden="true"></span><span>Dễ</span></button>
+                      <button type="button" class="tt-diff-btn is-medium" data-diff="medium" aria-pressed="false"><span class="tt-diff-swatch is-medium" aria-hidden="true"></span><span>Vừa</span></button>
+                      <button type="button" class="tt-diff-btn is-hard" data-diff="hard" aria-pressed="false"><span class="tt-diff-swatch is-hard" aria-hidden="true"></span><span>Khó</span></button>
+                      <button type="button" class="tt-diff-btn is-hell" data-diff="hell" aria-pressed="false"><span class="tt-diff-swatch is-hell" aria-hidden="true"></span><span>Địa ngục</span></button>
+                    </div>
+                    <small class="tt-hint" id="mg-diff-hint">Dễ (xanh lá) · Vừa (vàng) · Khó (đỏ) · Địa ngục (gradient lavender – diamond blue).</small>
                   </div>
 
                   <div class="tt-field is-full">
@@ -485,7 +500,7 @@
     </main>
   </div>
 
-  <script src="./assets/js/task-tracker-core.js?v=20261228-2" defer></script>
-  <script src="./assets/js/admin-tasktrack.js?v=20261228-2" defer></script>
+  <script src="./assets/js/task-tracker-core.js?v=20261228-3" defer></script>
+  <script src="./assets/js/admin-tasktrack.js?v=20261228-3" defer></script>
 </body>
 </html>

@@ -57,6 +57,7 @@ window.addEventListener('DOMContentLoaded', () => {
         rewardDetail: '',
         rewardTag: '',
         status: 'active',
+        difficulty: '',
         pinned: false,
         deadline: '',
         sortOrder: sortOrder || 1
@@ -140,6 +141,9 @@ window.addEventListener('DOMContentLoaded', () => {
     mgDescInput: document.getElementById('mg-desc-input'),
     mgStatusSelect: document.getElementById('mg-status-select'),
     mgDeadlineInput: document.getElementById('mg-deadline-input'),
+    mgDiffGroup: document.getElementById('mg-diff-group'),
+    mgSuggestDiffBtn: document.getElementById('mg-suggest-diff-btn'),
+    mgDiffHint: document.getElementById('mg-diff-hint'),
     mgPinnedInput: document.getElementById('mg-pinned-input'),
     mgScopeSelect: document.getElementById('mg-scope-select'),
     mgModeSelect: document.getElementById('mg-mode-select'),
@@ -767,6 +771,14 @@ window.addEventListener('DOMContentLoaded', () => {
     el.mgExpandPreviewNote.textContent = `${champ}: ${before} → ${after} trang phục (+${curAmt} suất) · Hiện có ${currentSkins} trang phục · ${modeNote}`;
   }
 
+  function updateDifficultyPickerUi() {
+    if (!el.mgDiffGroup) return;
+    const cur = state.mgDraft.difficulty || '';
+    for (const btn of el.mgDiffGroup.querySelectorAll('[data-diff]')) {
+      btn.setAttribute('aria-pressed', String((btn.getAttribute('data-diff') || '') === cur));
+    }
+  }
+
   function syncDraftToForm() {
     const d = state.mgDraft;
     el.mgFormTitle.textContent = state.editingMgId ? `Sửa thử thách: ${d.title || state.editingMgId}` : 'Tạo thử thách mới';
@@ -789,6 +801,7 @@ window.addEventListener('DOMContentLoaded', () => {
     renderExpandChampionSelect();
     renderChampionPicker();
     updateMinigameConditionalFields();
+    updateDifficultyPickerUi();
     updateExpandRewardUi();
     renderMinigamePreview();
   }
@@ -935,13 +948,14 @@ window.addEventListener('DOMContentLoaded', () => {
         const dirty = pubJsonById.get(mg.id) !== JSON.stringify(mg);
         const sel = state.editingMgId === mg.id;
         const rewardText = T.formatRewardLabel(mg);
+        const diffBadge = T.renderDifficultyBadgeHtml(mg.difficulty, 'is-compact');
         const expandBadge = T.isExpandRewardActive(mg)
           ? `<span class="tt-pill is-expand">+${mg.expandReward.amount} ${T.esc(mg.expandReward.champion)}</span>`
           : '';
         return `<div class="tt-mg-row${sel ? ' is-selected' : ''}${dirty ? ' is-dirty' : ''}">
           <div class="tt-mg-row-top">
             <span class="tt-mg-row-title">${mg.pinned ? '📌 ' : ''}${T.esc(mg.title || mg.id)}</span>
-            <div class="tt-inline-group">${expandBadge}<span class="tt-pill${effStatus === 'completed' ? ' is-achieved' : ''}">${T.esc(T.STATUS_LABELS[effStatus] || effStatus)}</span></div>
+            <div class="tt-inline-group">${diffBadge}${expandBadge}<span class="tt-pill${effStatus === 'completed' ? ' is-achieved' : ''}">${T.esc(T.STATUS_LABELS[effStatus] || effStatus)}</span></div>
           </div>
           <div class="tt-mg-row-meta">${T.esc(T.formatCompactProgress(resolved))} · Thưởng: ${T.esc(rewardText)}</div>
           <div class="tt-mg-row-actions">
@@ -963,6 +977,7 @@ window.addEventListener('DOMContentLoaded', () => {
     state.expandChampSearch = '';
     el.mgChampSearch.value = '';
     el.mgExpandChampSearch.value = '';
+    if (el.mgDiffHint) el.mgDiffHint.textContent = 'Dễ (xanh lá) · Vừa (vàng) · Khó (đỏ) · Địa ngục (gradient lavender – diamond blue).';
     setStatus(el.mgFormStatus, '', '');
     syncDraftToForm();
     renderMinigamesList();
@@ -1213,6 +1228,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const isExpand = T.isExpandRewardActive(mg);
     const rewardText = T.formatRewardLabel(mg);
     const bodyLines = [];
+    if (mg.difficulty && T.DIFFICULTY_LABELS[mg.difficulty]) bodyLines.push(`Độ khó: ${T.DIFFICULTY_LABELS[mg.difficulty]}.`);
     if (mg.description) bodyLines.push(mg.description);
     if (mg.scopeType === 'champions' && mg.champions.length) {
       bodyLines.push(`Nhân vật áp dụng: ${mg.champions.join(', ')} (mục tiêu ${mg.target} trang phục/tướng).`);
@@ -1497,6 +1513,31 @@ window.addEventListener('DOMContentLoaded', () => {
   el.mgResetFormBtn.addEventListener('click', resetMinigameForm);
   el.mgToBulletinBtn.addEventListener('click', prefillBulletinFromMinigame);
   el.mgForm.addEventListener('submit', handleSaveMinigame);
+
+  if (el.mgDiffGroup) {
+    el.mgDiffGroup.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-diff]');
+      if (!btn) return;
+      readFormIntoDraft();
+      state.mgDraft.difficulty = btn.getAttribute('data-diff') || '';
+      updateDifficultyPickerUi();
+      renderMinigamePreview();
+    });
+  }
+
+  if (el.mgSuggestDiffBtn) {
+    el.mgSuggestDiffBtn.addEventListener('click', () => {
+      readFormIntoDraft();
+      const rec = T.suggestMinigameDifficulty(state.mgDraft);
+      state.mgDraft.difficulty = rec.level;
+      updateDifficultyPickerUi();
+      renderMinigamePreview();
+      if (el.mgDiffHint) {
+        const scopeNote = state.mgDraft.scopeType === 'global' ? `${rec.totalReq} trang phục toàn thư viện` : `${rec.champCount} tướng · tổng ${rec.totalReq.toLocaleString('vi-VN')} trang phục`;
+        el.mgDiffHint.textContent = `Đã gợi ý: ${rec.label} (${scopeNote}). Bạn vẫn có thể đổi thủ công bất cứ lúc nào.`;
+      }
+    });
+  }
 
   el.mgRewardTypeGroup.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-reward-type]');
