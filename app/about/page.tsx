@@ -4,9 +4,15 @@ import Link from 'next/link';
 import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
 import { getTeamMembers, safeSocialUrl, type TeamMember } from '@/lib/team';
 import { metadataForPath } from '@/lib/seo';
+import { AboutCommunityPortal, type PortalAvatar } from './AboutCommunityPortal';
 import './about.css';
 
 export const revalidate = 300;
+
+const ZALO_COMMUNITY_URL = 'https://zalo.me/g/ftnvvl918';
+const PERKS_URL = 'https://beacons.ai/hyutecverse';
+const ACTIVITY_TRACKER_URL = 'https://hyu276.github.io/HyuPremiumSplashArtGallery/tracktaskgrvip.html';
+const PORTAL_AVATAR_LIMIT = 4;
 
 export async function generateMetadata(): Promise<Metadata> {
   return metadataForPath('/about', {
@@ -111,8 +117,20 @@ function SocialIcon({ social }: { social: SocialKey }) {
   );
 }
 
+function pickPortalAvatars(team: TeamMember[]): PortalAvatar[] {
+  const picked: PortalAvatar[] = [];
+  for (const member of team) {
+    const src = member.variants?.['320']?.url || member.variants?.['640']?.url || member.image;
+    if (!src) continue;
+    picked.push({ id: member.id, name: member.name, src });
+    if (picked.length >= PORTAL_AVATAR_LIMIT) break;
+  }
+  return picked;
+}
+
 export default async function About() {
   const team = await getTeamMembers();
+  const portalAvatars = pickPortalAvatars(team);
 
   return (
     <>
@@ -120,22 +138,27 @@ export default async function About() {
       <main className="about-page">
         <section className="about-hero">
           <div className="about-hero-inner">
-            <p className="about-kicker">
-              <i aria-hidden="true" /> Hyu Premium / Đội ngũ đứng sau
-            </p>
-            <h1>
-              Những người đứng sau
-              <br />
-              <em>Hyu Premium.</em>
-            </h1>
-            <p className="about-lead">
-              Gặp gỡ đội ngũ cốt lõi cùng toàn bộ các nghệ sĩ đóng góp tranh vẽ splash art và skin sáng tạo làm nên thư viện Hyu Premium.
-            </p>
-            <div className="about-hero-meta">
-              <span className="about-count-pill">
-                <strong>{team.length}</strong> Thành viên &amp; Nghệ sĩ
-              </span>
+            <div className="about-hero-copy">
+              <p className="about-kicker">
+                <i aria-hidden="true" /> Hyu Premium / Đội ngũ đứng sau
+              </p>
+              <h1>
+                Những người đứng sau
+                <br />
+                <em>Hyu Premium.</em>
+              </h1>
+              <p className="about-lead">
+                Gặp gỡ đội ngũ cốt lõi cùng toàn bộ các nghệ sĩ đóng góp tranh vẽ splash art và skin sáng tạo làm nên thư viện Hyu Premium.
+              </p>
             </div>
+
+            <AboutCommunityPortal
+              avatars={portalAvatars}
+              totalMembers={team.length}
+              zaloUrl={ZALO_COMMUNITY_URL}
+              perksUrl={PERKS_URL}
+              activityUrl={ACTIVITY_TRACKER_URL}
+            />
           </div>
         </section>
 
@@ -145,6 +168,9 @@ export default async function About() {
               <p className="about-section-eyebrow">Thành viên &amp; Tác giả</p>
               <h2 id="team-heading">Đội ngũ Hyu Premium</h2>
             </div>
+            <span className="about-count-pill">
+              <strong>{team.length}</strong> Thành viên &amp; Nghệ sĩ
+            </span>
           </div>
 
           {team.length ? (
