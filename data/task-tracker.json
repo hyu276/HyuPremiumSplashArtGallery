@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T10:53:33.290Z",
+  "updatedAt": "2026-12-28T10:56:00.966Z",
   "defaultTarget": 100,
   "championTargets": {},
   "minigames": [
@@ -270,6 +270,59 @@
       "pinned": true,
       "deadline": "",
       "sortOrder": 7
+    },
+    {
+      "id": "50-slot-cho-azzen-ka-max-150-skins",
+      "title": "+50 slot cho Azzen'ka > Max 150 skins",
+      "description": "",
+      "scopeType": "champions",
+      "champions": [
+        "Aleister",
+        "Elando'rr",
+        "Murad",
+        "Alice",
+        "Mina",
+        "Kahlii",
+        "Dyadia",
+        "Qi",
+        "Tel'Annas",
+        "Billow",
+        "Goverra",
+        "Annette",
+        "Lauriel",
+        "Erin",
+        "Krixi",
+        "Sinestrea",
+        "Keera",
+        "Veres",
+        "Heino",
+        "Astrid",
+        "Edras",
+        "Yena",
+        "Florentino"
+      ],
+      "countMode": "total",
+      "baselineCount": 0,
+      "championBaselines": {},
+      "target": 49,
+      "filters": {
+        "vietnameseOnly": false,
+        "rank": "",
+        "credit": ""
+      },
+      "rewardType": "expand_limit",
+      "expandReward": {
+        "champion": "Marja",
+        "amount": 50,
+        "autoApply": true
+      },
+      "rewardTitle": "",
+      "rewardDetail": "",
+      "rewardTag": "",
+      "status": "active",
+      "pinned": false,
+      "deadline": "",
+      "sortOrder": 8
     }
   ],
   "bulletins": [
