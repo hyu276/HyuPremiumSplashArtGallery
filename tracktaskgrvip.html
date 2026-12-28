@@ -717,18 +717,20 @@
 
     .mg-champ-kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 8px;
       max-height: 264px;
       overflow-y: auto;
-      padding-right: 2px;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line-strong) transparent;
     }
 
     .mg-champ-kpi {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      padding: 8px 10px;
+      padding: 8px 9px;
       border-radius: 6px;
       border: 1px solid var(--line);
       background: var(--surface-raised);
@@ -781,7 +783,7 @@
     .mg-champ-kpi-val strong { color: var(--brand); font-weight: 700; }
     .mg-champ-kpi.is-done .mg-champ-kpi-val strong,
     .mg-champ-kpi.is-done .mg-champ-kpi-val small { color: var(--ok); }
-    .mg-champ-kpi-val small { color: var(--text-muted); font-family: var(--font-sans); font-size: 12px; margin-left: 4px; }
+    .mg-champ-kpi-val small { color: var(--text-muted); font-family: var(--font-sans); font-size: 12px; margin-left: 3px; }
 
     .mg-champ-kpi-track {
       display: block;
