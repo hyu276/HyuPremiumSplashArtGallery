@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T10:56:00.966Z",
+  "updatedAt": "2026-12-28T10:57:28.199Z",
   "defaultTarget": 100,
   "championTargets": {},
   "minigames": [
@@ -299,7 +299,16 @@
         "Astrid",
         "Edras",
         "Yena",
-        "Florentino"
+        "Florentino",
+        "Airi",
+        "Capheny",
+        "Rouie",
+        "Triệu Vân",
+        "Bonnie",
+        "Enzo",
+        "Stuart",
+        "Valhein",
+        "Evita"
       ],
       "countMode": "total",
       "baselineCount": 0,
@@ -312,7 +321,7 @@
       },
       "rewardType": "expand_limit",
       "expandReward": {
-        "champion": "Marja",
+        "champion": "Azzen'ka",
         "amount": 50,
         "autoApply": true
       },
