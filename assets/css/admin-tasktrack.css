@@ -49,7 +49,7 @@ code {
   background: var(--panel-2);
   border: 1px solid var(--line);
   font-family: var(--font-mono);
-  font-size: 0.9em;
+  font-size: max(12px, 0.9em);
   color: var(--brand);
 }
 
@@ -132,7 +132,7 @@ code {
 }
 
 .tt-brand-text small {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -332,7 +332,7 @@ code {
 
 .tt-kicker {
   margin: 0 0 6px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -445,7 +445,7 @@ code {
   padding: 0 6px;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   background: var(--panel-2);
   color: var(--text-soft);
@@ -503,7 +503,7 @@ code {
 .tt-stat span {
   display: block;
   margin-top: 3px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -584,7 +584,7 @@ code {
 .tt-table th {
   padding: 10px 12px;
   text-align: left;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -624,7 +624,7 @@ code {
 .tt-thumb-empty {
   display: grid;
   place-items: center;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -671,7 +671,7 @@ code {
   background: var(--surface-1);
   color: var(--text-soft);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -680,7 +680,7 @@ code {
 
 .tt-row-err {
   width: 100%;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--danger);
 }
 
@@ -721,7 +721,7 @@ code {
   align-items: center;
   padding: 2px 8px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
   border: 1px solid var(--line);
@@ -805,7 +805,7 @@ code {
 
 .tt-mg-row-meta {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-soft);
   font-variant-numeric: tabular-nums;
 }
@@ -837,7 +837,7 @@ code {
   justify-content: space-between;
   padding: 9px 14px;
   border-bottom: 1px solid var(--line);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--muted);
@@ -958,7 +958,7 @@ code {
 
 .tt-picker-meta {
   margin: 6px 0 0;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -1059,7 +1059,7 @@ code {
   gap: 5px;
   padding: 3px 9px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   border: 1px solid var(--line);
   background: #141716;
@@ -1072,14 +1072,14 @@ code {
 .mg-pin {
   padding: 3px 8px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--warn);
   background: var(--warn-dim);
   border: 1px solid var(--warn-border);
 }
 
-.mg-deadline { font-family: var(--font-mono); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mg-deadline { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .mg-title { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.28; letter-spacing: -0.02em; color: var(--text); }
 .mg-desc { margin: -3px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-soft); }
 .mg-chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -1104,7 +1104,7 @@ code {
 
 .mg-champ-kpis {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
   gap: 8px;
   max-height: 264px;
   overflow-y: auto;
@@ -1131,11 +1131,11 @@ code {
 .mg-champ-kpi-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
 .mg-champ-kpi-name { font-size: 12px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mg-champ-kpi-check { color: var(--ok); font-weight: 700; }
-.mg-champ-kpi-val { font-family: var(--font-mono); font-size: 11px; color: var(--text-soft); white-space: nowrap; font-variant-numeric: tabular-nums; flex: none; }
+.mg-champ-kpi-val { font-family: var(--font-mono); font-size: 12px; color: var(--text-soft); white-space: nowrap; font-variant-numeric: tabular-nums; flex: none; }
 .mg-champ-kpi-val strong { color: var(--brand); font-weight: 700; }
 .mg-champ-kpi.is-done .mg-champ-kpi-val strong,
 .mg-champ-kpi.is-done .mg-champ-kpi-val small { color: var(--ok); }
-.mg-champ-kpi-val small { color: var(--muted); font-family: var(--font-sans); font-size: 10px; margin-left: 2px; }
+.mg-champ-kpi-val small { color: var(--muted); font-family: var(--font-sans); font-size: 12px; margin-left: 4px; }
 .mg-champ-kpi-track { display: block; width: 100%; height: 5px; border-radius: 999px; background: rgba(241, 241, 234, 0.12); overflow: hidden; }
 .mg-champ-kpi-fill { display: block; height: 100%; border-radius: inherit; background: var(--brand); }
 .mg-champ-kpi-fill.is-done { background: var(--ok); }
@@ -1177,8 +1177,8 @@ code {
 
 .mg-reward-copy { min-width: 0; flex: 1; }
 .mg-reward-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 2px; }
-.mg-reward-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--warn); }
-.mg-reward-tag { padding: 1px 7px; border-radius: 4px; border: 1px solid var(--warn-border); background: rgba(245, 196, 81, 0.1); color: var(--warn); font-size: 11px; font-weight: 600; }
+.mg-reward-label { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--warn); }
+.mg-reward-tag { padding: 1px 7px; border-radius: 4px; border: 1px solid var(--warn-border); background: rgba(245, 196, 81, 0.1); color: var(--warn); font-size: 12px; font-weight: 600; }
 .mg-reward-title { display: block; font-size: 14px; font-weight: 700; color: var(--text); }
 .mg-reward-detail { margin: 3px 0 0; font-size: 12px; color: var(--text-soft); }
 
