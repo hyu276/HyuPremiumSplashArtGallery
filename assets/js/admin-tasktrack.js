@@ -342,7 +342,7 @@ window.addEventListener('DOMContentLoaded', () => {
     });
     const body = await res.json().catch(() => ({}));
     if (!res.ok) {
-      const err = new Error(body.message || `HTTP ${res.status}`);
+      const err = new Error(body.message || `Mã lỗi ${res.status}`);
       err.status = res.status;
       throw err;
     }
@@ -351,7 +351,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   async function verifyGitHubOwner(token) {
     if (!token.startsWith('github_pat_')) {
-      throw new Error('Vui lòng dùng fine-grained token bắt đầu bằng github_pat_.');
+      throw new Error('Vui lòng dùng mã truy cập GitHub bắt đầu bằng github_pat_.');
     }
     const prev = state.token;
     state.token = token;
@@ -361,16 +361,16 @@ window.addEventListener('DOMContentLoaded', () => {
         ghRequest(API_BASE)
       ]);
       if (String(user.login || '').toLowerCase() !== OWNER) {
-        throw new Error(`Token phải thuộc tài khoản chủ repo @${OWNER}.`);
+        throw new Error(`Mã truy cập phải thuộc tài khoản chủ kho lưu trữ @${OWNER}.`);
       }
       if (!repo.permissions?.push && !repo.permissions?.admin) {
-        throw new Error('Token cần quyền Contents: Read and write cho repository này.');
+        throw new Error('Mã truy cập cần quyền Đọc và ghi nội dung cho kho lưu trữ này.');
       }
       return String(user.login);
     } catch (err) {
       state.token = prev;
       if (err.status === 401 || err.status === 403) {
-        throw new Error('Token không hợp lệ hoặc đã hết hạn.');
+        throw new Error('Mã truy cập không hợp lệ hoặc đã hết hạn.');
       }
       throw err;
     }
@@ -414,7 +414,7 @@ window.addEventListener('DOMContentLoaded', () => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        message: 'content(tasktrack): khởi tạo mục tiêu, minigame KPI và bảng tin',
+        message: 'content(tasktrack): khởi tạo giới hạn, thử thách và bảng tin',
         tree: tree.sha,
         parents: []
       })
@@ -447,7 +447,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     const payload = {
       branch: T.CONFIG_BRANCH,
-      message: 'content(tasktrack): cập nhật mục tiêu, minigame KPI và bảng tin',
+      message: 'content(tasktrack): cập nhật giới hạn, thử thách và bảng tin',
       content: encodeBase64(jsonText)
     };
     if (state.remoteSha) payload.sha = state.remoteSha;
@@ -568,7 +568,7 @@ window.addEventListener('DOMContentLoaded', () => {
     el.targetsStats.innerHTML = `
       <div class="tt-stat"><strong>${total}</strong><span>Nhân vật</span></div>
       <div class="tt-stat is-warn"><strong>${custom}</strong><span>Đã tùy chỉnh</span></div>
-      <div class="tt-stat"><strong>${expanded}</strong><span>Mở rộng (+slot)</span></div>
+      <div class="tt-stat"><strong>${expanded}</strong><span>Mở rộng (+suất)</span></div>
       <div class="tt-stat is-ok"><strong>${achieved}</strong><span>Đạt / Vượt mốc</span></div>
       <div class="tt-stat"><strong>${near}</strong><span>Sắp đạt (≥80%)</span></div>`;
   }
@@ -612,7 +612,7 @@ window.addEventListener('DOMContentLoaded', () => {
         const isOver = p.overflow > 0;
         const barClass = isOver ? 'is-over' : p.achieved ? 'is-achieved' : '';
         const bonusTag = p.expandBonus > 0
-          ? `<span class="tt-expand-bonus-tag" title="Tự cộng từ minigame đã đạt: ${T.esc(p.expandSources.map((s) => `+${s.amount} (${s.title})`).join(', '))}">+${p.expandBonus} → ${p.target}</span>`
+          ? `<span class="tt-expand-bonus-tag" title="Tự cộng từ thử thách đã đạt: ${T.esc(p.expandSources.map((s) => `+${s.amount} (${s.title})`).join(', '))}">+${p.expandBonus} → ${p.target}</span>`
           : '';
         const statusPill = isOver
           ? `<span class="tt-pill is-over">Vượt mốc +${p.overflow}</span>`
@@ -653,7 +653,7 @@ window.addEventListener('DOMContentLoaded', () => {
             <th style="width:40px"></th>
             <th>Nhân vật</th>
             <th>Hiện có</th>
-            <th>Giới hạn gốc (+ Expand)</th>
+            <th>Giới hạn gốc (+ Mở rộng)</th>
             <th>Tiến độ hiệu lực</th>
             <th>Trạng thái</th>
           </tr>
@@ -687,7 +687,7 @@ window.addEventListener('DOMContentLoaded', () => {
       '<option value="">Tất cả các hạng</option>' +
       state.catalogue.ranks.map((r) => `<option value="${T.esc(r)}"${r === curRank ? ' selected' : ''}>${T.esc(r)}</option>`).join('');
     el.mgCreditSelect.innerHTML =
-      '<option value="">Tất cả nghệ sĩ</option>' +
+      '<option value="">Tất cả tác giả</option>' +
       state.catalogue.credits.map((c) => `<option value="${T.esc(c)}"${c === curCredit ? ' selected' : ''}>${T.esc(c)}</option>`).join('');
   }
 
@@ -705,7 +705,7 @@ window.addEventListener('DOMContentLoaded', () => {
       });
 
     el.mgExpandChampSelect.innerHTML =
-      '<option value="">— Chọn nhân vật nhận slot —</option>' +
+      '<option value="">— Chọn nhân vật nhận thêm suất —</option>' +
       sorted
         .map((c) => {
           const p = T.computeChampionProgress(c.name, c.count, state.working, limitMap);
@@ -721,7 +721,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   function guessExpandFromLegacyText(mg) {
     const text = `${mg.rewardTitle || ''} ${mg.title || ''}`;
-    const slotMatch = /\+?(\d+)\s*slot/i.exec(text);
+    const slotMatch = /\+?(\d+)\s*(?:slot|suất|suat)/i.exec(text);
     const amount = slotMatch ? T.sanitizePositiveInt(slotMatch[1], 1) : 1;
     const normText = T.norm(text);
     const matchedChar = state.catalogue.characters.find((c) => normText.includes(c.normName));
@@ -738,8 +738,8 @@ window.addEventListener('DOMContentLoaded', () => {
       ? 'Ghi chú thưởng phụ (tùy chọn)'
       : 'Tên phần thưởng <span class="tt-req">*</span>';
     el.mgRewardTitleInput.placeholder = isExpand
-      ? 'Để trống sẽ tự tạo theo Expand Limit'
-      : 'VD: Phát bộ ảnh 4K & mở vote chủ đề mới';
+      ? 'Để trống sẽ tự tạo theo Mở rộng giới hạn'
+      : 'VD: Phát bộ ảnh siêu nét & mở bình chọn chủ đề mới';
 
     const curAmt = T.sanitizePositiveInt(state.mgDraft.expandReward?.amount, 1);
     for (const btn of el.mgExpandPresets.querySelectorAll('[data-expand-amt]')) {
@@ -749,7 +749,7 @@ window.addEventListener('DOMContentLoaded', () => {
     if (!isExpand) return;
     const champ = state.mgDraft.expandReward?.champion || '';
     if (!champ) {
-      el.mgExpandPreviewNote.textContent = 'Chọn nhân vật nhận slot để xem trước giới hạn mở rộng.';
+      el.mgExpandPreviewNote.textContent = 'Chọn nhân vật nhận thêm suất để xem trước giới hạn mở rộng.';
       return;
     }
     const limitMap = workingLimitMap();
@@ -762,14 +762,14 @@ window.addEventListener('DOMContentLoaded', () => {
     const before = alreadyInMap ? Math.max(base, currentEffective - curAmt) : currentEffective;
     const after = before + curAmt;
     const modeNote = state.mgDraft.expandReward?.autoApply !== false
-      ? 'Tự động nâng giới hạn trên site ngay khi đạt KPI'
-      : 'Chỉ hiển thị thưởng (không tự cộng limit)';
-    el.mgExpandPreviewNote.textContent = `${champ}: ${before} → ${after} skin (+${curAmt} slot) · Hiện có ${currentSkins} skin · ${modeNote}`;
+      ? 'Tự động nâng giới hạn trên trang ngay khi đạt mục tiêu'
+      : 'Chỉ hiển thị phần thưởng (không tự cộng giới hạn)';
+    el.mgExpandPreviewNote.textContent = `${champ}: ${before} → ${after} trang phục (+${curAmt} suất) · Hiện có ${currentSkins} trang phục · ${modeNote}`;
   }
 
   function syncDraftToForm() {
     const d = state.mgDraft;
-    el.mgFormTitle.textContent = state.editingMgId ? `Sửa minigame: ${d.title || state.editingMgId}` : 'Tạo minigame KPI mới';
+    el.mgFormTitle.textContent = state.editingMgId ? `Sửa thử thách: ${d.title || state.editingMgId}` : 'Tạo thử thách mới';
     el.mgTitleInput.value = d.title;
     el.mgDescInput.value = d.description;
     el.mgStatusSelect.value = d.status;
@@ -847,8 +847,8 @@ window.addEventListener('DOMContentLoaded', () => {
     el.mgBaselineField.hidden = state.mgDraft.countMode !== 'delta' || isMultiChamp;
     if (el.mgTargetLabel) {
       el.mgTargetLabel.innerHTML = isGlobal
-        ? 'Mục tiêu toàn thư viện (tổng skin) <span class="tt-req">*</span>'
-        : 'Mục tiêu mỗi tướng (skin / tướng) <span class="tt-req">*</span>';
+        ? 'Mục tiêu toàn thư viện (tổng trang phục) <span class="tt-req">*</span>'
+        : 'Mục tiêu mỗi tướng (trang phục / tướng) <span class="tt-req">*</span>';
     }
   }
 
@@ -877,10 +877,10 @@ window.addEventListener('DOMContentLoaded', () => {
     if (el.mgChampMeta) {
       const sortLabel =
         state.champSort === 'most'
-          ? 'Nhiều skin nhất → Ít nhất'
+          ? 'Nhiều trang phục nhất → Ít nhất'
           : state.champSort === 'az'
             ? 'Tên A → Z'
-            : 'Ít skin nhất → Nhiều nhất';
+            : 'Ít trang phục nhất → Nhiều nhất';
       el.mgChampMeta.textContent = `${matches.length} tướng · ${sortLabel}`;
     }
 
@@ -902,13 +902,13 @@ window.addEventListener('DOMContentLoaded', () => {
     });
     if (resolved.isMultiChampion) {
       el.mgLiveKpiSummary.textContent =
-        `Mỗi tướng cần ${resolved.perTarget} skin · Đạt ${resolved.completedChampions}/${resolved.totalChampions} tướng · ` +
-        `Cộng dồn ${resolved.current} / ${resolved.target} skin (${resolved.percent}%)` +
-        (resolved.achieved ? ' · Đã đạt KPI!' : ` · Còn thiếu ${resolved.remaining} skin`);
+        `Mỗi tướng cần ${resolved.perTarget} trang phục · Đạt ${resolved.completedChampions}/${resolved.totalChampions} tướng · ` +
+        `Cộng dồn ${resolved.current} / ${resolved.target} trang phục (${resolved.percent}%)` +
+        (resolved.achieved ? ' · Đã đạt mục tiêu!' : ` · Còn thiếu ${resolved.remaining} trang phục`);
     } else {
       el.mgLiveKpiSummary.textContent =
-        `Số liệu thật hiện tại: ${resolved.current} / ${resolved.target} skin (${resolved.rawPercent}%)` +
-        (resolved.achieved ? ' · Đã đạt KPI!' : ` · Còn thiếu ${resolved.remaining} skin`);
+        `Số liệu thật hiện tại: ${resolved.current} / ${resolved.target} trang phục (${resolved.rawPercent}%)` +
+        (resolved.achieved ? ' · Đã đạt mục tiêu!' : ` · Còn thiếu ${resolved.remaining} trang phục`);
     }
     updateExpandRewardUi();
   }
@@ -925,7 +925,7 @@ window.addEventListener('DOMContentLoaded', () => {
       .filter(({ effStatus }) => state.mgFilter === 'all' || effStatus === state.mgFilter);
 
     if (!list.length) {
-      el.mgList.innerHTML = '<div class="tt-empty">Không có minigame nào ở trạng thái này. Nhấn "+ Tạo minigame" hoặc đổi bộ lọc.</div>';
+      el.mgList.innerHTML = '<div class="tt-empty">Không có thử thách nào ở trạng thái này. Nhấn "+ Tạo thử thách" hoặc đổi bộ lọc.</div>';
       return;
     }
 
@@ -981,21 +981,21 @@ window.addEventListener('DOMContentLoaded', () => {
     event.preventDefault();
     readFormIntoDraft();
     const d = state.mgDraft;
-    if (!d.title.trim()) return setStatus(el.mgFormStatus, 'Vui lòng nhập tên minigame.', 'err');
+    if (!d.title.trim()) return setStatus(el.mgFormStatus, 'Vui lòng nhập tên thử thách.', 'err');
     if (d.scopeType === 'champions' && !d.champions.length) {
       return setStatus(el.mgFormStatus, 'Vui lòng chọn ít nhất 1 tướng hoặc chuyển sang Toàn bộ thư viện.', 'err');
     }
     const targetNum = Math.floor(Number(el.mgTargetInput.value));
     if (!Number.isFinite(targetNum) || targetNum < 1) {
-      return setStatus(el.mgFormStatus, 'Mục tiêu (Target) phải là số nguyên lớn hơn 0.', 'err');
+      return setStatus(el.mgFormStatus, 'Mục tiêu phải là số nguyên lớn hơn 0.', 'err');
     }
     if (d.rewardType === 'expand_limit') {
       if (!d.expandReward?.champion) {
-        return setStatus(el.mgFormStatus, 'Vui lòng chọn nhân vật được mở rộng giới hạn (Expand Limit).', 'err');
+        return setStatus(el.mgFormStatus, 'Vui lòng chọn nhân vật được mở rộng giới hạn.', 'err');
       }
       const amt = Math.floor(Number(el.mgExpandAmountInput.value));
       if (!Number.isFinite(amt) || amt < 1 || amt > 500) {
-        return setStatus(el.mgFormStatus, 'Số slot cộng thêm phải từ 1 đến 500.', 'err');
+        return setStatus(el.mgFormStatus, 'Số suất cộng thêm phải từ 1 đến 500.', 'err');
       }
     } else if (!d.rewardTitle.trim()) {
       return setStatus(el.mgFormStatus, 'Vui lòng nhập tên phần thưởng.', 'err');
@@ -1023,13 +1023,13 @@ window.addEventListener('DOMContentLoaded', () => {
 
     const expandAppliedMsg =
       record.status === 'completed' && T.isExpandRewardActive(record) && record.expandReward.autoApply
-        ? ` Giới hạn của ${record.expandReward.champion} đã tự động cộng +${record.expandReward.amount} slot trong bản nháp!`
+        ? ` Giới hạn của ${record.expandReward.champion} đã tự động cộng +${record.expandReward.amount} suất trong bản nháp!`
         : '';
     setStatus(
       el.mgFormStatus,
       (autoCompleted
-        ? 'Nhiệm vụ đã đạt KPI nên tự chuyển sang trạng thái Đã đạt.'
-        : 'Đã lưu minigame vào bản nháp.') +
+        ? 'Thử thách đã đạt mục tiêu nên tự chuyển sang trạng thái Đã đạt.'
+        : 'Đã lưu thử thách vào bản nháp.') +
         expandAppliedMsg +
         ' Nhấn "Xuất bản thay đổi" để cập nhật trang công khai.',
       'ok'
@@ -1202,7 +1202,7 @@ window.addEventListener('DOMContentLoaded', () => {
     renderBulletinPreview();
     setStatus(
       el.bbFormStatus,
-      'Đã lưu thông báo vào bản nháp. Nhấn "Xuất bản thay đổi" ở trên cùng để hiển thị trên cả tracktaskgrvip.html và #minigames.',
+      'Đã lưu thông báo vào bản nháp. Nhấn "Xuất bản thay đổi" ở trên cùng để hiển thị chung ở cả hai mục trên trang công khai.',
       'ok'
     );
   }
@@ -1215,23 +1215,23 @@ window.addEventListener('DOMContentLoaded', () => {
     const bodyLines = [];
     if (mg.description) bodyLines.push(mg.description);
     if (mg.scopeType === 'champions' && mg.champions.length) {
-      bodyLines.push(`Nhân vật KPI: ${mg.champions.join(', ')} (mục tiêu ${mg.target} skin/tướng).`);
+      bodyLines.push(`Nhân vật áp dụng: ${mg.champions.join(', ')} (mục tiêu ${mg.target} trang phục/tướng).`);
     } else {
-      bodyLines.push(`Mục tiêu toàn thư viện: ${mg.target} skin.`);
+      bodyLines.push(`Mục tiêu toàn thư viện: ${mg.target} trang phục.`);
     }
-    bodyLines.push(`Phần thưởng: ${rewardText}${isExpand && mg.expandReward.autoApply ? ' (tự động nâng limit ngay khi đạt mốc).' : '.'}`);
+    bodyLines.push(`Phần thưởng: ${rewardText}${isExpand && mg.expandReward.autoApply ? ' (tự động nâng giới hạn ngay khi đạt mốc).' : '.'}`);
 
     state.editingBbId = '';
     state.bbDraft = T.normalizeBulletin(
       {
-        title: mg.title ? `[Minigame] ${mg.title}` : 'Thông báo minigame mới',
+        title: mg.title ? `[Thử thách] ${mg.title}` : 'Thông báo thử thách mới',
         body: bodyLines.join('\n'),
         tone: isExpand ? 'reward' : 'event',
-        tag: isExpand ? `+${mg.expandReward.amount} Limit` : 'Minigame',
+        tag: isExpand ? `+${mg.expandReward.amount} Giới hạn` : 'Thử thách',
         pinned: true,
         active: true,
         expiresAt: mg.deadline || '',
-        linkLabel: 'Xem tiến độ Minigame KPI',
+        linkLabel: 'Xem tiến độ thử thách',
         linkUrl: '#minigames',
         sortOrder: state.working.bulletins.length + 1
       },
@@ -1240,13 +1240,13 @@ window.addEventListener('DOMContentLoaded', () => {
     switchTab('bulletins');
     syncBulletinDraftToForm();
     renderBulletinsList();
-    setStatus(el.bbFormStatus, 'Đã điền sẵn thông báo từ minigame. Kiểm tra lại và nhấn "Lưu thông báo vào bản nháp".', 'ok');
+    setStatus(el.bbFormStatus, 'Đã điền sẵn thông báo từ thử thách. Kiểm tra lại và nhấn "Lưu thông báo vào bản nháp".', 'ok');
     el.bbTitleInput.focus();
   }
 
   /* ---- Data Loading & Auth Flow ---- */
   async function loadWorkspace() {
-    setBanner('Đang đồng bộ catalogue và cấu hình từ GitHub...', '');
+    setBanner('Đang đồng bộ danh mục và cấu hình từ GitHub...', '');
     try {
       const [catalogue, remote] = await Promise.all([T.fetchCatalogue({ forceFresh: true }), readConfigFromGitHub()]);
       state.catalogue = catalogue;
@@ -1264,13 +1264,13 @@ window.addEventListener('DOMContentLoaded', () => {
         setBanner(
           remote.branchExists
             ? 'Đã tải cấu hình mới nhất từ nhánh content/task-tracker.'
-            : 'Nhánh content/task-tracker chưa tồn tại. Lần xuất bản đầu tiên sẽ tự động tạo nhánh này (0 build Vercel).',
+            : 'Nhánh dữ liệu content/task-tracker chưa tồn tại. Lần xuất bản đầu tiên sẽ tự động tạo nhánh này (không tạo bản dựng trang chính).',
           'ok'
         );
       }
 
       const rev = T.formatTime(catalogue.generatedAt);
-      el.workspaceMeta.textContent = `${catalogue.characters.length} nhân vật · ${catalogue.totalSkins.toLocaleString('vi-VN')} artwork${rev ? ` · ${rev}` : ''}`;
+      el.workspaceMeta.textContent = `${catalogue.characters.length} nhân vật · ${catalogue.totalSkins.toLocaleString('vi-VN')} trang phục${rev ? ` · ${rev}` : ''}`;
 
       el.authView.hidden = true;
       el.topbarActions.hidden = false;
@@ -1297,7 +1297,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   async function handlePublish() {
     if (state.targetErrors.size) {
-      setBanner('Vui lòng sửa các ô mục tiêu báo đỏ trước khi xuất bản.', 'err');
+      setBanner('Vui lòng sửa các ô giới hạn báo đỏ trước khi xuất bản.', 'err');
       switchTab('targets');
       return;
     }
@@ -1311,7 +1311,7 @@ window.addEventListener('DOMContentLoaded', () => {
       state.branchExists = result.branchExists;
       clearLocalDraft();
       if (typeof T.savePublishedCache === 'function') T.savePublishedCache(result.clean);
-      setBanner(`Đã xuất bản thành công vào nhánh ${T.CONFIG_BRANCH} (commit ${result.commitSha.slice(0, 7)}). Không kích hoạt build Vercel.`, 'ok');
+      setBanner(`Đã xuất bản thành công vào nhánh ${T.CONFIG_BRANCH} (bản lưu ${result.commitSha.slice(0, 7)}). Không tạo bản dựng trang chính.`, 'ok');
       renderTargetsTable();
       renderMinigamesList();
       renderBulletinsList();
@@ -1319,9 +1319,9 @@ window.addEventListener('DOMContentLoaded', () => {
     } catch (err) {
       const msg =
         err.status === 409 || err.status === 422
-          ? 'Xung đột phiên bản trên GitHub (có thể tab khác vừa xuất bản). Bản nháp của bạn vẫn còn nguyên — hãy bấm "Tải lại" để đối soát.'
+          ? 'Xung đột phiên bản trên GitHub (có thể cửa sổ khác vừa xuất bản). Bản nháp của bạn vẫn còn nguyên — hãy bấm "Tải lại" để đối soát.'
           : err.status === 401 || err.status === 403
-            ? 'Token hết hạn hoặc thiếu quyền Contents: Read and write. Bản nháp vẫn được giữ nguyên.'
+            ? 'Mã truy cập hết hạn hoặc thiếu quyền Đọc và ghi nội dung. Bản nháp vẫn được giữ nguyên.'
             : `Xuất bản thất bại: ${err?.message || 'Lỗi mạng'}. Bản nháp vẫn được giữ nguyên.`;
       setBanner(msg, 'err');
       refreshDirtyUi();
@@ -1334,7 +1334,7 @@ window.addEventListener('DOMContentLoaded', () => {
   el.authForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const token = el.patInput.value.trim();
-    if (!token) return setStatus(el.authStatus, 'Vui lòng nhập GitHub token.', 'err');
+    if (!token) return setStatus(el.authStatus, 'Vui lòng nhập mã truy cập GitHub.', 'err');
     el.loginBtn.disabled = true;
     setStatus(el.authStatus, 'Đang xác thực quyền với GitHub...', '');
     try {
@@ -1361,7 +1361,7 @@ window.addEventListener('DOMContentLoaded', () => {
   el.reloadBtn.addEventListener('click', () => loadWorkspace());
   el.publishBtn.addEventListener('click', () => handlePublish());
   el.revertBtn.addEventListener('click', () => {
-    if (!confirm('Hủy toàn bộ thay đổi chưa xuất bản và quay về bản đang live?')) return;
+    if (!confirm('Hủy toàn bộ thay đổi chưa xuất bản và quay về bản đang hiển thị?')) return;
     state.working = T.cloneConfig(state.published);
     state.targetErrors.clear();
     clearLocalDraft();
@@ -1379,7 +1379,7 @@ window.addEventListener('DOMContentLoaded', () => {
   el.applyDefaultBtn.addEventListener('click', () => {
     const num = Math.floor(Number(el.defaultTargetInput.value));
     if (!Number.isFinite(num) || num < 1 || num > 9999) {
-      return setBanner('Mục tiêu mặc định phải từ 1 đến 9999.', 'err');
+      return setBanner('Giới hạn mặc định phải từ 1 đến 9999.', 'err');
     }
     state.working.defaultTarget = num;
     saveLocalDraft();
@@ -1387,7 +1387,7 @@ window.addEventListener('DOMContentLoaded', () => {
     renderTargetsTable();
     renderExpandChampionSelect();
     renderMinigamePreview();
-    setBanner(`Đã đặt mục tiêu mặc định = ${num} trong bản nháp.`, 'warn');
+    setBanner(`Đã đặt giới hạn mặc định = ${num} trong bản nháp.`, 'warn');
   });
 
   el.targetSearch.addEventListener('input', (e) => { state.targetQuery = e.target.value; renderTargetsTable(); });
@@ -1409,7 +1409,7 @@ window.addEventListener('DOMContentLoaded', () => {
   el.bulkApplyBtn.addEventListener('click', () => {
     const num = Math.floor(Number(el.bulkTargetInput.value));
     if (!Number.isFinite(num) || num < 1 || num > 9999) {
-      return setBanner('Số mục tiêu hàng loạt phải từ 1 đến 9999.', 'err');
+      return setBanner('Số giới hạn hàng loạt phải từ 1 đến 9999.', 'err');
     }
     for (const name of state.selectedChars) setCharacterTarget(name, num);
     renderTargetsTable();
@@ -1560,7 +1560,7 @@ window.addEventListener('DOMContentLoaded', () => {
         state.mgDraft = T.normalizeMinigame(promoted, 0);
         setStatus(
           el.mgFormStatus,
-          wasPromoted ? 'Nhiệm vụ này đã đạt KPI và tự chuyển sang trạng thái Đã đạt.' : '',
+          wasPromoted ? 'Thử thách này đã đạt mục tiêu và tự chuyển sang trạng thái Đã đạt.' : '',
           wasPromoted ? 'ok' : ''
         );
         syncDraftToForm();
@@ -1573,7 +1573,7 @@ window.addEventListener('DOMContentLoaded', () => {
       const found = state.working.minigames.find((m) => m.id === dupBtn.getAttribute('data-mg-dup'));
       if (found) {
         const copy = T.normalizeMinigame(
-          { ...found, id: uniqueMinigameId(`${found.title} copy`, ''), title: `${found.title} (Bản sao)` },
+          { ...found, id: uniqueMinigameId(`${found.title} ban sao`, ''), title: `${found.title} (Bản sao)` },
           state.working.minigames.length
         );
         state.working.minigames.push(copy);
@@ -1588,7 +1588,7 @@ window.addEventListener('DOMContentLoaded', () => {
     if (delBtn) {
       const id = delBtn.getAttribute('data-mg-del');
       const found = state.working.minigames.find((m) => m.id === id);
-      if (!found || !confirm(`Xóa minigame "${found.title}"?`)) return;
+      if (!found || !confirm(`Xóa thử thách "${found.title}"?`)) return;
       state.working.minigames = state.working.minigames.filter((m) => m.id !== id);
       if (state.editingMgId === id) resetMinigameForm();
       saveLocalDraft();
@@ -1729,7 +1729,7 @@ window.addEventListener('DOMContentLoaded', () => {
       if (found) {
         const nowIso = new Date().toISOString();
         const copy = T.normalizeBulletin(
-          { ...found, id: uniqueBulletinId(`${found.title} copy`, ''), title: `${found.title} (Bản sao)`, createdAt: nowIso, updatedAt: nowIso },
+          { ...found, id: uniqueBulletinId(`${found.title} ban sao`, ''), title: `${found.title} (Bản sao)`, createdAt: nowIso, updatedAt: nowIso },
           state.working.bulletins.length
         );
         state.working.bulletins.push(copy);
@@ -1761,7 +1761,7 @@ window.addEventListener('DOMContentLoaded', () => {
       await completeLogin(saved, false);
       setStatus(el.authStatus, '', '');
     } catch {
-      setStatus(el.authStatus, 'Phiên đã lưu không còn hợp lệ. Vui lòng đăng nhập lại bằng GitHub PAT.', 'warn');
+      setStatus(el.authStatus, 'Phiên đã lưu không còn hợp lệ. Vui lòng đăng nhập lại bằng mã truy cập GitHub.', 'warn');
     }
   })();
 });

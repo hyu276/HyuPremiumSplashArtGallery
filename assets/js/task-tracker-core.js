@@ -25,7 +25,7 @@
   const BULLETIN_TONE_LABELS = {
     info: 'Thông báo',
     event: 'Sự kiện',
-    reward: 'Mở rộng Limit',
+    reward: 'Mở rộng giới hạn',
     alert: 'Lưu ý'
   };
 
@@ -126,7 +126,7 @@
       normCategory: norm(category),
       rank: String(row.rank || 'Chưa xếp hạng').trim(),
       rankOrder: Number(row.rankOrder) || 0,
-      credit: String(row.credit || '').trim() || 'Chưa có credit',
+      credit: String(row.credit || '').trim() || 'Chưa ghi tác giả',
       isVietnameseSkin: Boolean(row.isVietnameseSkin),
       updatedMs: ms,
       thumb: thumb640(row)
@@ -135,7 +135,7 @@
 
   function buildCatalogueModel(source) {
     if (!source || source.ready !== true || !Array.isArray(source.items)) {
-      throw new Error('Dữ liệu catalogue không hợp lệ.');
+      throw new Error('Dữ liệu danh mục không hợp lệ.');
     }
 
     const byChar = new Map();
@@ -589,7 +589,7 @@
 
   function formatCompactProgress(resolved) {
     if (resolved.isMultiChampion) {
-      return `${resolved.completedChampions}/${resolved.totalChampions} tướng · ${resolved.current}/${resolved.target} skin (${resolved.percent}%)`;
+      return `${resolved.completedChampions}/${resolved.totalChampions} tướng · ${resolved.current}/${resolved.target} trang phục (${resolved.percent}%)`;
     }
     return `${resolved.current}/${resolved.target} (${resolved.rawPercent}%)`;
   }
@@ -597,7 +597,7 @@
   function formatRewardLabel(minigame) {
     if (isExpandRewardActive(minigame)) {
       const r = minigame.expandReward;
-      return minigame.rewardTitle || `+${r.amount} slot giới hạn cho ${r.champion}`;
+      return minigame.rewardTitle || `+${r.amount} suất giới hạn cho ${r.champion}`;
     }
     return minigame?.rewardTitle || 'Đang cập nhật';
   }
@@ -668,7 +668,7 @@
   function renderBulletinActionHtml(bulletin, interactive) {
     const url = sanitizeSafeUrl(bulletin.linkUrl);
     if (!url) return '';
-    const label = bulletin.linkLabel || (url === '#minigames' ? 'Xem Minigame KPI' : url === '#roster' ? 'Xem danh sách tướng' : 'Mở liên kết');
+    const label = bulletin.linkLabel || (url === '#minigames' ? 'Xem thử thách' : url === '#roster' ? 'Xem danh sách nhân vật' : 'Mở liên kết');
     if (url === '#minigames' || url === '#roster') {
       if (!interactive) return `<span class="bb-action">${esc(label)} →</span>`;
       const attr = url === '#minigames' ? 'data-goto-minigames="1"' : 'data-goto-roster="1"';
@@ -714,7 +714,7 @@
     const hiddenCount = Math.max(0, list.length - collapsedLimit);
 
     return `
-      <section class="bb-board" aria-label="Bảng tin GR VIP">
+      <section class="bb-board" aria-label="Bảng tin chung">
         <div class="bb-head">
           <div class="bb-head-left">
             <span class="bb-dot" aria-hidden="true"></span>
@@ -750,14 +750,14 @@
     if (minigame.countMode === 'delta') {
       chips.push(
         resolved.isMultiChampion
-          ? '<span class="mg-chip is-meta">Tính skin mới từ mốc từng tướng</span>'
+          ? '<span class="mg-chip is-meta">Tính trang phục mới từ mốc từng tướng</span>'
           : `<span class="mg-chip is-meta">Tính từ mốc ${minigame.baselineCount}</span>`
       );
     }
     const f = minigame.filters || {};
-    if (f.vietnameseOnly) chips.push('<span class="mg-chip is-meta">Skin Việt Nam</span>');
+    if (f.vietnameseOnly) chips.push('<span class="mg-chip is-meta">Trang phục Việt Nam</span>');
     if (f.rank) chips.push(`<span class="mg-chip is-meta">Hạng ${esc(f.rank)}</span>`);
-    if (f.credit) chips.push(`<span class="mg-chip is-meta">Credit: ${esc(f.credit)}</span>`);
+    if (f.credit) chips.push(`<span class="mg-chip is-meta">Tác giả: ${esc(f.credit)}</span>`);
     return chips.join('');
   }
 
@@ -781,7 +781,7 @@
         return `<div class="mg-champ-kpi${c.achieved ? ' is-done' : ''}">${inner}</div>`;
       })
       .join('');
-    return `<div class="mg-champ-kpis" aria-label="Tiến độ KPI từng nhân vật">${rows}</div>`;
+    return `<div class="mg-champ-kpis" aria-label="Tiến độ từng nhân vật">${rows}</div>`;
   }
 
   function computeExpandPreviewNumbers(minigame, status, config, limitMap) {
@@ -818,25 +818,25 @@
       : mg.expandReward.autoApply !== false
         ? '<span class="mg-expand-state is-auto">Tự động mở rộng khi đạt</span>'
         : '<span class="mg-expand-state">Mở rộng thủ công</span>';
-    const extraTitle = mg.rewardTitle && norm(mg.rewardTitle) !== norm(`+${nums.amount} slot cho ${champ}`) ? mg.rewardTitle : '';
+    const extraTitle = mg.rewardTitle && norm(mg.rewardTitle) !== norm(`+${nums.amount} suất cho ${champ}`) && norm(mg.rewardTitle) !== norm(`+${nums.amount} slot cho ${champ}`) ? mg.rewardTitle : '';
 
     return `
       <div class="mg-reward is-expand${nums.applied ? ' is-applied' : ''}">
         ${thumbHtml}
         <div class="mg-reward-copy">
           <div class="mg-reward-head">
-            <span class="mg-reward-label">Expand Limit</span>
-            <span class="mg-expand-delta">+${nums.amount} slot</span>
+            <span class="mg-reward-label">Mở rộng giới hạn</span>
+            <span class="mg-expand-delta">+${nums.amount} suất</span>
             ${mg.rewardTag ? `<span class="mg-reward-tag">${esc(mg.rewardTag)}</span>` : ''}
             ${stateTag}
           </div>
           <div class="mg-expand-main">
             ${champHtml}
-            <span class="mg-expand-eq" aria-label="Giới hạn tăng từ ${nums.before} lên ${nums.after} skin">
+            <span class="mg-expand-eq" aria-label="Giới hạn tăng từ ${nums.before} lên ${nums.after} trang phục">
               <span>${nums.before}</span>
               <span class="mg-expand-arrow" aria-hidden="true">→</span>
               <strong>${nums.after}</strong>
-              <small>skin</small>
+              <small>trang phục</small>
             </span>
           </div>
           ${extraTitle ? `<p class="mg-reward-extra">${esc(extraTitle)}</p>` : ''}
@@ -873,19 +873,19 @@
     const champKpisHtml = renderPerChampionKpiList(resolved, interactive);
 
     const ratioHtml = resolved.isMultiChampion
-      ? `<span class="mg-ratio"><strong>${resolved.completedChampions}</strong><span class="mg-sep">/</span><span>${resolved.totalChampions}</span> <small>tướng đạt mốc ${resolved.perTarget} skin</small></span>`
-      : `<span class="mg-ratio"><strong>${resolved.current}</strong><span class="mg-sep">/</span><span>${resolved.target}</span> <small>skin</small></span>`;
+      ? `<span class="mg-ratio"><strong>${resolved.completedChampions}</strong><span class="mg-sep">/</span><span>${resolved.totalChampions}</span> <small>tướng đạt mốc ${resolved.perTarget} trang phục</small></span>`
+      : `<span class="mg-ratio"><strong>${resolved.current}</strong><span class="mg-sep">/</span><span>${resolved.target}</span> <small>trang phục</small></span>`;
 
     const pctValue = resolved.isMultiChampion ? resolved.percent : resolved.rawPercent;
     const caption = resolved.isMultiChampion
       ? resolved.completedChampions === resolved.totalChampions && resolved.totalChampions > 0
-        ? `Tất cả ${resolved.totalChampions} tướng đều đã đạt tối thiểu ${resolved.perTarget} skin`
+        ? `Tất cả ${resolved.totalChampions} tướng đều đã đạt tối thiểu ${resolved.perTarget} trang phục`
         : resolved.achieved
-          ? `Đã đánh dấu hoàn thành · Hiện đạt ${resolved.completedChampions}/${resolved.totalChampions} tướng (${resolved.current}/${resolved.target} skin)`
-          : `Cộng dồn ${resolved.current}/${resolved.target} skin · Còn thiếu ${resolved.remaining} skin (mỗi tướng đủ ${resolved.perTarget} skin)`
+          ? `Đã đánh dấu hoàn thành · Hiện đạt ${resolved.completedChampions}/${resolved.totalChampions} tướng (${resolved.current}/${resolved.target} trang phục)`
+          : `Cộng dồn ${resolved.current}/${resolved.target} trang phục · Còn thiếu ${resolved.remaining} trang phục (mỗi tướng đủ ${resolved.perTarget} trang phục)`
       : resolved.achieved
         ? `Đã hoàn thành mục tiêu${resolved.overflow > 0 ? ` (+${resolved.overflow} vượt mốc)` : ''}`
-        : `Còn ${resolved.remaining} skin nữa để mở phần thưởng`;
+        : `Còn ${resolved.remaining} trang phục nữa để mở phần thưởng`;
 
     const rewardHtml = isExpandRewardActive(mg)
       ? renderExpandLimitRewardHtml(resolved, status, opts)
@@ -910,7 +910,7 @@
               ${ratioHtml}
               <span class="mg-pct">${pctValue}%</span>
             </div>
-            <div class="mg-track" role="progressbar" aria-label="Tiến độ ${esc(mg.title || 'minigame')}" aria-valuemin="0" aria-valuemax="${resolved.target}" aria-valuenow="${Math.min(resolved.current, resolved.target)}">
+            <div class="mg-track" role="progressbar" aria-label="Tiến độ ${esc(mg.title || 'thử thách')}" aria-valuemin="0" aria-valuemax="${resolved.target}" aria-valuenow="${Math.min(resolved.current, resolved.target)}">
               <i class="mg-fill is-${esc(status)}" style="width:${resolved.percent}%"></i>
             </div>
             <p class="mg-caption">${esc(caption)}</p>
@@ -925,7 +925,7 @@
     for (const url of urls) {
       try {
         const res = await fetch(url, { cache: cacheMode || 'no-cache' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) throw new Error(`Mã lỗi ${res.status}`);
         return await res.json();
       } catch (error) {
         lastError = error;

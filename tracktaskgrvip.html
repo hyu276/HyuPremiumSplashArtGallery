@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%23080908%27/%3E%3Ctext x=%2716%27 y=%2721%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-weight=%27900%27 font-size=%2714%27 fill=%27%2343dcff%27%3EHYU%3C/text%3E%3C/svg%3E">
-  <title>Hyu Premium · Số Artwork &amp; Minigame KPI</title>
-  <meta name="description" content="Theo dõi số lượng artwork theo mục tiêu xxx/100 và tiến độ minigame KPI của từng nhân vật, đồng bộ trực tiếp với web Hyu Premium trên Vercel.">
+  <title>Hyu Premium · Số Trang Phục &amp; Thử Thách</title>
+  <meta name="description" content="Theo dõi số lượng trang phục theo giới hạn và tiến độ thử thách của từng nhân vật, đồng bộ trực tiếp với thư viện Hyu Premium.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -1516,13 +1516,13 @@
   <div class="wrap">
     <header class="header">
       <div>
-        <span class="brand-kicker">Hyu Premium · Track Task GR VIP</span>
-        <h1>Số artwork &amp; Minigame KPI</h1>
-        <p class="meta-line" id="summary-line" role="status" aria-live="polite">Đang đồng bộ dữ liệu từ web Vercel...</p>
+        <span class="brand-kicker">Hyu Premium · Theo Dõi Nhiệm Vụ Nhóm VIP</span>
+        <h1>Số trang phục &amp; Thử thách</h1>
+        <p class="meta-line" id="summary-line" role="status" aria-live="polite">Đang đồng bộ dữ liệu từ thư viện chính...</p>
       </div>
       <div class="header-actions">
         <button type="button" class="btn-ghost" id="refresh-btn">Làm mới</button>
-        <a class="btn-ghost" href="https://hyupremium.vercel.app/champions" target="_blank" rel="noopener noreferrer">Web Vercel ↗</a>
+        <a class="btn-ghost" href="https://hyupremium.vercel.app/champions" target="_blank" rel="noopener noreferrer">Thư viện chính ↗</a>
       </div>
     </header>
 
@@ -1534,7 +1534,7 @@
         <span class="tab-count" id="tab-roster-count">0</span>
       </button>
       <button type="button" class="view-tab" role="tab" id="tab-minigames" aria-selected="false" aria-controls="panel-minigames">
-        <span>Minigame KPI</span>
+        <span>Thử thách</span>
         <span class="tab-count" id="tab-minigames-count">0</span>
       </button>
     </div>
@@ -1548,30 +1548,30 @@
             <input id="search-input" type="search" placeholder="Tìm tên nhân vật..." autocomplete="off">
           </div>
           <div class="sort-pills" role="group" aria-label="Sắp xếp danh sách">
-            <button type="button" id="sort-most-btn" aria-pressed="true">Nhiều skin</button>
+            <button type="button" id="sort-most-btn" aria-pressed="true">Nhiều trang phục</button>
             <button type="button" id="sort-progress-btn" aria-pressed="false">Gần đạt mốc</button>
             <button type="button" id="sort-az-btn" aria-pressed="false">A → Z</button>
           </div>
         </div>
         <div class="list-head" aria-hidden="true">
           <span>Nhân vật</span>
-          <span>Tiến độ (hiện có / mục tiêu)</span>
+          <span>Tiến độ (hiện có / giới hạn)</span>
         </div>
         <div id="list-container">
-          <div class="state-msg">Đang tải dữ liệu catalogue...</div>
+          <div class="state-msg">Đang tải danh sách nhân vật...</div>
         </div>
       </section>
 
       <section id="panel-minigames" role="tabpanel" aria-labelledby="tab-minigames" hidden>
         <div class="mg-toolbar">
           <div>
-            <h2 class="mg-toolbar-title">Minigame &amp; Thử thách KPI</h2>
-            <p class="mg-toolbar-sub">Tiến độ tự động cập nhật theo số artwork công khai trên Hyu Premium.</p>
+            <h2 class="mg-toolbar-title">Thử thách &amp; Phần thưởng</h2>
+            <p class="mg-toolbar-sub">Tiến độ tự động cập nhật theo số trang phục công khai trên Hyu Premium.</p>
           </div>
-          <div class="mg-filters" id="mg-filters" role="group" aria-label="Lọc minigame"></div>
+          <div class="mg-filters" id="mg-filters" role="group" aria-label="Lọc thử thách"></div>
         </div>
         <div id="minigames-container">
-          <div class="state-msg">Đang tải danh sách minigame...</div>
+          <div class="state-msg">Đang tải danh sách thử thách...</div>
         </div>
       </section>
     </main>
@@ -1590,7 +1590,7 @@
     </div>
   </div>
 
-  <script src="./assets/js/task-tracker-core.js?v=20261228-1" defer></script>
+  <script src="./assets/js/task-tracker-core.js?v=20261228-2" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       'use strict';
@@ -1680,7 +1680,7 @@
               </div>
               <span class="mg-banner-sub">Phần thưởng: ${T.esc(rewardText)}${T.esc(extra)}</span>
             </div>
-            <button type="button" class="mg-banner-cta" id="open-minigames-btn">Xem minigame →</button>
+            <button type="button" class="mg-banner-cta" id="open-minigames-btn">Xem thử thách →</button>
           </div>`;
         const btn = document.getElementById('open-minigames-btn');
         if (btn) btn.addEventListener('click', () => switchTab('minigames', true));
@@ -1716,9 +1716,9 @@
         }
         const rev = T.formatTime(state.generatedAt);
         el.summary.textContent =
-          `${activeCount}/${state.characters.length} nhân vật · ${state.totalSkins.toLocaleString('vi-VN')} artwork` +
+          `${activeCount}/${state.characters.length} nhân vật · ${state.totalSkins.toLocaleString('vi-VN')} trang phục` +
           ` · ${achievedCount} đạt mốc${overCount ? ` · ${overCount} vượt mốc` : ''}` +
-          `${expandedCount ? ` · ${expandedCount} mở rộng limit` : ''}${rev ? ` · Cập nhật ${rev}` : ''}`;
+          `${expandedCount ? ` · ${expandedCount} mở rộng giới hạn` : ''}${rev ? ` · Cập nhật ${rev}` : ''}`;
         el.tabRosterCount.textContent = String(state.characters.length);
 
         if (!rows.length) {
@@ -1742,7 +1742,7 @@
               : '<div class="row-thumb row-thumb-empty" aria-hidden="true">0</div>';
             const stateClass = c.count === 0 ? ' is-zero' : p.overflow > 0 ? ' is-over' : p.achieved ? ' is-achieved' : '';
             const expandBadge = p.expandBonus > 0
-              ? `<span class="row-badge-expand" title="Giới hạn gốc ${p.baseTarget} + ${p.expandBonus} slot từ minigame đã hoàn thành">+${p.expandBonus}</span>`
+              ? `<span class="row-badge-expand" title="Giới hạn gốc ${p.baseTarget} + ${p.expandBonus} suất từ thử thách đã hoàn thành">+${p.expandBonus}</span>`
               : '';
             const statusBadge = p.overflow > 0
               ? `<span class="row-badge-over">Vượt mốc +${p.overflow}</span>`
@@ -1754,12 +1754,12 @@
               ${thumbHtml}
               <button type="button" class="row-name-btn" data-char="${T.esc(c.name)}">${T.esc(c.name)}</button>
               <div class="row-progress">
-                <span class="row-count${stateClass}" aria-label="${c.count} trên ${p.target} artwork">
+                <span class="row-count${stateClass}" aria-label="${c.count} trên ${p.target} trang phục">
                   <strong class="row-current">${c.count}</strong><span class="row-sep">/</span><span class="row-target">${p.target}</span>${expandBadge}${statusBadge}
                 </span>
                 <span class="row-bar" aria-hidden="true"><i class="row-bar-fill${stateClass}" style="width:${p.percent}%"></i></span>
               </div>
-              <a class="row-ext" href="${T.VERCEL_URL}/champions/${T.esc(c.slug)}" target="_blank" rel="noopener noreferrer" aria-label="Mở ${T.esc(c.name)} trên Vercel">↗</a>
+              <a class="row-ext" href="${T.VERCEL_URL}/champions/${T.esc(c.slug)}" target="_blank" rel="noopener noreferrer" aria-label="Mở ${T.esc(c.name)} trên thư viện chính">↗</a>
             </li>`;
           })
           .join('');
@@ -1779,7 +1779,7 @@
 
         const filterDefs = [
           ['all', `Tất cả (${counts.all})`],
-          ['expand', `Expand Limit (${counts.expand})`],
+          ['expand', `Mở rộng giới hạn (${counts.expand})`],
           ['active', `Đang diễn ra (${counts.active})`],
           ['completed', `Đã đạt (${counts.completed})`],
           ['upcoming', `Sắp mở (${counts.upcoming})`]
@@ -1799,8 +1799,8 @@
         if (!all.length) {
           el.minigamesContainer.innerHTML = `
             <div class="state-msg">
-              <strong>Chưa có minigame KPI nào</strong>
-              <p>Các thử thách mở rộng giới hạn skin và phần thưởng sẽ sớm được cập nhật tại đây.</p>
+              <strong>Chưa có thử thách nào</strong>
+              <p>Các thử thách mở rộng giới hạn trang phục và phần thưởng sẽ sớm được cập nhật tại đây.</p>
             </div>`;
           return;
         }
@@ -1813,7 +1813,7 @@
 
         if (!visible.length) {
           el.minigamesContainer.innerHTML =
-            '<div class="state-msg"><p>Không có minigame nào ở trạng thái này.</p></div>';
+            '<div class="state-msg"><p>Không có thử thách nào ở trạng thái này.</p></div>';
           return;
         }
 
@@ -1863,16 +1863,16 @@
         const p = T.computeChampionProgress(ch.name, ch.count, state.config, state.limitMap);
         el.drawerTitle.textContent = ch.name;
         el.drawerSub.textContent =
-          `${ch.count} / ${p.target} artwork (${p.rawPercent}%)` +
+          `${ch.count} / ${p.target} trang phục (${p.rawPercent}%)` +
           `${p.expandBonus > 0 ? ` · Đã mở rộng +${p.expandBonus}` : ''}` +
-          `${p.overflow > 0 ? ` · Vượt mốc (+${p.overflow})` : p.achieved ? ' · Đạt mốc' : ''} trên web Vercel`;
+          `${p.overflow > 0 ? ` · Vượt mốc (+${p.overflow})` : p.achieved ? ' · Đạt mốc' : ''} trên thư viện chính`;
         el.drawerSub.classList.toggle('is-over', p.overflow > 0);
 
         const limitCardHtml = p.expandBonus > 0
           ? `<div class="drawer-limit-card">
-              <div class="drawer-limit-head"><span>Giới hạn đã tự động mở rộng</span><span>+${p.expandBonus} slot</span></div>
-              <div class="drawer-limit-eq">Gốc ${p.baseTarget} + ${p.expandBonus} từ Minigame = ${p.target} skin</div>
-              <ul class="drawer-limit-sources">${p.expandSources.map((s) => `<li>+${s.amount} slot · ${T.esc(s.title)}</li>`).join('')}</ul>
+              <div class="drawer-limit-head"><span>Giới hạn đã tự động mở rộng</span><span>+${p.expandBonus} suất</span></div>
+              <div class="drawer-limit-eq">Gốc ${p.baseTarget} + ${p.expandBonus} từ thử thách = ${p.target} trang phục</div>
+              <ul class="drawer-limit-sources">${p.expandSources.map((s) => `<li>+${s.amount} suất · ${T.esc(s.title)}</li>`).join('')}</ul>
             </div>`
           : '';
 
@@ -1882,9 +1882,9 @@
           .map(
             (r) => `
             <button type="button" class="drawer-kpi is-reward-target" data-goto-minigames="1">
-              <span class="drawer-kpi-top"><span>Thưởng mở rộng +${r.minigame.expandReward.amount} slot cho ${T.esc(ch.name)}</span><span>${T.esc(T.formatCompactProgress(r))} →</span></span>
+              <span class="drawer-kpi-top"><span>Thưởng mở rộng +${r.minigame.expandReward.amount} suất cho ${T.esc(ch.name)}</span><span>${T.esc(T.formatCompactProgress(r))} →</span></span>
               <span class="drawer-kpi-title">${T.esc(r.minigame.title)}</span>
-              <span class="drawer-kpi-meta">Đạt KPI sẽ nâng giới hạn ${p.target} → ${p.target + r.minigame.expandReward.amount} skin</span>
+              <span class="drawer-kpi-meta">Đạt mục tiêu sẽ nâng giới hạn ${p.target} → ${p.target + r.minigame.expandReward.amount} trang phục</span>
             </button>`
           )
           .join('');
@@ -1894,7 +1894,7 @@
           .map(
             (r) => `
             <button type="button" class="drawer-kpi" data-goto-minigames="1">
-              <span class="drawer-kpi-top"><span>Minigame KPI đang chạy</span><span>${T.esc(T.formatCompactProgress(r))} →</span></span>
+              <span class="drawer-kpi-top"><span>Thử thách đang diễn ra</span><span>${T.esc(T.formatCompactProgress(r))} →</span></span>
               <span class="drawer-kpi-title">${T.esc(r.minigame.title)}</span>
               <span class="drawer-kpi-meta">Thưởng: ${T.esc(T.formatRewardLabel(r.minigame))}</span>
             </button>`
@@ -1914,7 +1914,7 @@
                 </a>`;
               })
               .join('')
-          : '<div class="state-msg">Nhân vật này hiện chưa có artwork công khai trên web.</div>';
+          : '<div class="state-msg">Nhân vật này hiện chưa có trang phục công khai trên thư viện.</div>';
 
         el.drawerBody.innerHTML = limitCardHtml + expandTargetHtml + kpiHtml + listHtml;
         el.drawerBackdrop.hidden = false;
@@ -1945,7 +1945,7 @@
         } catch (err) {
           el.refreshBtn.disabled = false;
           el.summary.textContent = 'Không thể đồng bộ dữ liệu';
-          el.listContainer.innerHTML = `<div class="state-msg is-error"><p>Lỗi tải catalogue: ${T.esc(err?.message || 'Không rõ')}</p><button type="button" class="btn-ghost" id="retry-btn">Thử lại</button></div>`;
+          el.listContainer.innerHTML = `<div class="state-msg is-error"><p>Lỗi tải danh mục: ${T.esc(err?.message || 'Không rõ')}</p><button type="button" class="btn-ghost" id="retry-btn">Thử lại</button></div>`;
           const retryBtn = document.getElementById('retry-btn');
           if (retryBtn) retryBtn.addEventListener('click', () => loadData(true));
         }
