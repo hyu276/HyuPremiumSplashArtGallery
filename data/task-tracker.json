@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T05:16:59.842Z",
+  "updatedAt": "2026-12-28T06:49:11.238Z",
   "defaultTarget": 100,
   "championTargets": {},
   "minigames": [
@@ -162,7 +162,7 @@
       "countMode": "total",
       "baselineCount": 0,
       "championBaselines": {},
-      "target": 16,
+      "target": 25,
       "filters": {
         "vietnameseOnly": false,
         "rank": "",
@@ -200,7 +200,7 @@
       "countMode": "total",
       "baselineCount": 0,
       "championBaselines": {},
-      "target": 32,
+      "target": 36,
       "filters": {
         "vietnameseOnly": false,
         "rank": "",
