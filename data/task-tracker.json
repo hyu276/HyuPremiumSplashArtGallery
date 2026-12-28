@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T06:49:11.238Z",
+  "updatedAt": "2026-12-28T10:51:15.622Z",
   "defaultTarget": 100,
   "championTargets": {},
   "minigames": [
@@ -219,6 +219,57 @@
       "pinned": false,
       "deadline": "",
       "sortOrder": 6
+    },
+    {
+      "id": "20-slot-cho-dieu-thuyen-max-120-skins",
+      "title": "+20 slot cho Điêu Thuyền > Max 120 skins",
+      "description": "",
+      "scopeType": "champions",
+      "champions": [
+        "Richter",
+        "Dirak",
+        "Fennik",
+        "Gildur",
+        "Ignis",
+        "Mganga",
+        "Nakroth",
+        "Ormarr",
+        "Slimz",
+        "Thorne",
+        "Wisp",
+        "Xeniel",
+        "Biron",
+        "Bright",
+        "Kil'Groth",
+        "Lindis",
+        "Lumburr",
+        "Moren",
+        "Quillen",
+        "Zata",
+        "Ata"
+      ],
+      "countMode": "total",
+      "baselineCount": 0,
+      "championBaselines": {},
+      "target": 35,
+      "filters": {
+        "vietnameseOnly": false,
+        "rank": "",
+        "credit": ""
+      },
+      "rewardType": "expand_limit",
+      "expandReward": {
+        "champion": "Azzen'ka",
+        "amount": 20,
+        "autoApply": true
+      },
+      "rewardTitle": "",
+      "rewardDetail": "",
+      "rewardTag": "",
+      "status": "active",
+      "pinned": false,
+      "deadline": "",
+      "sortOrder": 7
     }
   ],
   "bulletins": [
