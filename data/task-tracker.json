@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T15:22:17.024Z",
+  "updatedAt": "2026-12-28T15:39:54.595Z",
   "defaultTarget": 100,
   "championTargets": {},
   "minigames": [
@@ -35,10 +35,10 @@
       "rewardDetail": "",
       "rewardTag": "",
       "status": "active",
+      "difficulty": "easy",
       "pinned": false,
       "deadline": "",
-      "sortOrder": 1,
-      "difficulty": "easy"
+      "sortOrder": 1
     },
     {
       "id": "1-slot-cho-dieu-thuyen-max-101-skins",
@@ -72,10 +72,10 @@
       "rewardDetail": "",
       "rewardTag": "",
       "status": "active",
+      "difficulty": "easy",
       "pinned": false,
       "deadline": "",
-      "sortOrder": 2,
-      "difficulty": "easy"
+      "sortOrder": 2
     },
     {
       "id": "1-slot-cho-azzen-ka-max-101-skins",
@@ -109,10 +109,10 @@
       "rewardDetail": "",
       "rewardTag": "",
       "status": "active",
+      "difficulty": "easy",
       "pinned": false,
       "deadline": "",
-      "sortOrder": 3,
-      "difficulty": "easy"
+      "sortOrder": 3
     },
     {
       "id": "5-slot-cho-marja-max-105-skins",
@@ -146,10 +146,10 @@
       "rewardDetail": "",
       "rewardTag": "",
       "status": "active",
+      "difficulty": "medium",
       "pinned": false,
       "deadline": "",
-      "sortOrder": 4,
-      "difficulty": "medium"
+      "sortOrder": 4
     },
     {
       "id": "10-slot-cho-dolia-max-110-slots",
@@ -182,10 +182,10 @@
       "rewardDetail": "",
       "rewardTag": "",
       "status": "active",
+      "difficulty": "medium",
       "pinned": false,
       "deadline": "",
-      "sortOrder": 5,
-      "difficulty": "medium"
+      "sortOrder": 5
     },
     {
       "id": "10-slot-cho-liliana-max-110-slots",
@@ -221,10 +221,10 @@
       "rewardDetail": "",
       "rewardTag": "",
       "status": "active",
+      "difficulty": "hard",
       "pinned": false,
       "deadline": "",
-      "sortOrder": 6,
-      "difficulty": "hard"
+      "sortOrder": 6
     },
     {
       "id": "20-slot-cho-dieu-thuyen-max-120-skins",
@@ -273,10 +273,10 @@
       "rewardDetail": "",
       "rewardTag": "",
       "status": "active",
+      "difficulty": "hard",
       "pinned": true,
       "deadline": "",
-      "sortOrder": 7,
-      "difficulty": "hard"
+      "sortOrder": 7
     },
     {
       "id": "50-slot-cho-azzen-ka-max-150-skins",
@@ -336,10 +336,10 @@
       "rewardDetail": "",
       "rewardTag": "",
       "status": "active",
+      "difficulty": "hell",
       "pinned": false,
       "deadline": "",
-      "sortOrder": 8,
-      "difficulty": "hell"
+      "sortOrder": 8
     },
     {
       "id": "10-slot-cho-dieu-thuyen-max-110-skins",
@@ -362,18 +362,18 @@
       },
       "rewardType": "expand_limit",
       "expandReward": {
-        "champion": "Aya",
+        "champion": "Điêu Thuyền",
         "amount": 10,
         "autoApply": true
       },
       "rewardTitle": "",
       "rewardDetail": "",
       "rewardTag": "",
-      "status": "active",
+      "status": "completed",
+      "difficulty": "medium",
       "pinned": false,
       "deadline": "",
-      "sortOrder": 9,
-      "difficulty": "medium"
+      "sortOrder": 9
     },
     {
       "id": "200-slot-cho-ilumia-max-300-skins",
@@ -473,10 +473,10 @@
       "rewardDetail": "",
       "rewardTag": "",
       "status": "active",
+      "difficulty": "hell",
       "pinned": false,
       "deadline": "",
-      "sortOrder": 10,
-      "difficulty": "hell"
+      "sortOrder": 10
     }
   ],
   "bulletins": [
