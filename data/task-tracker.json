@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T11:20:50.241Z",
+  "updatedAt": "2026-12-28T14:05:53.429Z",
   "defaultTarget": 100,
   "championTargets": {},
   "minigames": [
@@ -332,6 +332,39 @@
       "pinned": false,
       "deadline": "",
       "sortOrder": 8
+    },
+    {
+      "id": "10-slot-cho-dieu-thuyen-max-110-skins",
+      "title": "+10 slot cho Điêu Thuyền > Max 110 skins",
+      "description": "",
+      "scopeType": "champions",
+      "champions": [
+        "Billow",
+        "Goverra",
+        "Annette"
+      ],
+      "countMode": "total",
+      "baselineCount": 0,
+      "championBaselines": {},
+      "target": 42,
+      "filters": {
+        "vietnameseOnly": false,
+        "rank": "",
+        "credit": ""
+      },
+      "rewardType": "expand_limit",
+      "expandReward": {
+        "champion": "Aya",
+        "amount": 10,
+        "autoApply": true
+      },
+      "rewardTitle": "",
+      "rewardDetail": "",
+      "rewardTag": "",
+      "status": "active",
+      "pinned": false,
+      "deadline": "",
+      "sortOrder": 9
     }
   ],
   "bulletins": [
