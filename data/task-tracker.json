@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T17:22:06.986Z",
+  "updatedAt": "2026-12-28T04:45:03.278Z",
   "defaultTarget": 100,
   "championTargets": {},
   "minigames": [
@@ -25,7 +25,13 @@
         "rank": "",
         "credit": ""
       },
-      "rewardTitle": "+1 slot cho Marja",
+      "rewardType": "expand_limit",
+      "expandReward": {
+        "champion": "Ilumia",
+        "amount": 1,
+        "autoApply": true
+      },
+      "rewardTitle": "",
       "rewardDetail": "",
       "rewardTag": "",
       "status": "active",
@@ -55,7 +61,13 @@
         "rank": "",
         "credit": ""
       },
-      "rewardTitle": "+1 slot cho Ilumia > Max 101 skins",
+      "rewardType": "expand_limit",
+      "expandReward": {
+        "champion": "Điêu Thuyền",
+        "amount": 2,
+        "autoApply": true
+      },
+      "rewardTitle": "",
       "rewardDetail": "",
       "rewardTag": "",
       "status": "active",
@@ -85,7 +97,13 @@
         "rank": "",
         "credit": ""
       },
-      "rewardTitle": "+1 slot cho Ilumia > Max 101 skins",
+      "rewardType": "expand_limit",
+      "expandReward": {
+        "champion": "Azzen'ka",
+        "amount": 1,
+        "autoApply": true
+      },
+      "rewardTitle": "",
       "rewardDetail": "",
       "rewardTag": "",
       "status": "active",
@@ -114,13 +132,36 @@
         "rank": "",
         "credit": ""
       },
-      "rewardTitle": "+5 slot cho Marja > Max 105 skins",
+      "rewardType": "expand_limit",
+      "expandReward": {
+        "champion": "Marja",
+        "amount": 5,
+        "autoApply": true
+      },
+      "rewardTitle": "",
       "rewardDetail": "",
       "rewardTag": "",
       "status": "active",
       "pinned": true,
       "deadline": "",
       "sortOrder": 4
+    }
+  ],
+  "bulletins": [
+    {
+      "id": "dieu-chinh-gioi-han-khi-web-dat-2000-skins",
+      "title": "ĐIỀU CHỈNH GIỚI HẠN KHI WEB ĐẠT 2000 SKINS",
+      "body": "Hạ limit skin của tất cả các tướng đi 60 đơn vị",
+      "tone": "alert",
+      "tag": "",
+      "pinned": false,
+      "active": true,
+      "expiresAt": "",
+      "linkLabel": "Xem số skin của các tướng",
+      "linkUrl": "#roster",
+      "createdAt": "2026-12-28T04:43:42.751Z",
+      "updatedAt": "2026-12-28T04:43:42.751Z",
+      "sortOrder": 1
     }
   ]
 }
