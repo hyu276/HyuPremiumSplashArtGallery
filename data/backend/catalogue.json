@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-28T06:37:00.120Z",
+  "generatedAt": "2026-12-29T18:21:33.805Z",
   "items": [
     {
       "id": "anh-ao-kiem-vu",
@@ -51167,7 +51167,7 @@
     {
       "id": "be-boi-tuoi-mat-7",
       "name": "Bể Bơi Tươi Mát",
-      "category": "Lauriel",
+      "category": "Ilumia",
       "rank": "S+",
       "credit": "Kerrie",
       "universes": [],
@@ -51207,7 +51207,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-21T17:26:23.513Z"
+      "updatedAt": "2026-12-29T18:21:33.805Z"
     },
     {
       "id": "giang-sinh-2026-3",
@@ -51538,7 +51538,7 @@
       "id": "co-lua-huong-que",
       "name": "Cỏ Lúa Hương Quê",
       "description": "",
-      "category": "Lauriel",
+      "category": "Ilumia",
       "rank": "S+",
       "rankOrder": 2,
       "credit": "Kerrie",
@@ -51579,7 +51579,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": true,
-      "updatedAt": "2026-12-18T11:42:38.589Z"
+      "updatedAt": "2026-12-29T18:21:33.805Z"
     },
     {
       "id": "di-yeu-nga-quy",
@@ -51726,7 +51726,7 @@
       "id": "vu-khuc-sa-mac",
       "name": "Vũ Khúc Sa Mạc",
       "description": "",
-      "category": "Lauriel",
+      "category": "Ilumia",
       "rank": "S+",
       "rankOrder": 2,
       "credit": "Kerrie",
@@ -51767,7 +51767,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-11T17:07:40.342Z"
+      "updatedAt": "2026-12-29T18:21:33.805Z"
     },
     {
       "id": "hoa-diem-ly-trach",
@@ -51820,7 +51820,7 @@
       "id": "huyen-khuc-mi-anh",
       "name": "Huyễn Khúc Mị Ảnh",
       "description": "",
-      "category": "Lauriel",
+      "category": "Marja",
       "rank": "SS",
       "rankOrder": 3,
       "credit": "Nhie",
@@ -51861,7 +51861,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-12T17:10:17.586Z"
+      "updatedAt": "2026-12-29T18:21:33.805Z"
     },
     {
       "id": "huyen-nguyet-song-than",
@@ -52008,7 +52008,7 @@
       "id": "nguyet-ho-linh-ca",
       "name": "Nguyệt Hồ Linh Ca",
       "description": "",
-      "category": "Lauriel",
+      "category": "Ilumia",
       "rank": "SS",
       "rankOrder": 3,
       "credit": "Magnus",
@@ -52049,7 +52049,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-13T17:01:46.195Z"
+      "updatedAt": "2026-12-29T18:21:33.805Z"
     },
     {
       "id": "phuong-vu-linh-ngu",
@@ -52243,7 +52243,7 @@
       "id": "ty-muoi-thien-hoa-2",
       "name": "Tỷ muội thiên hoa",
       "description": "",
-      "category": "Lauriel",
+      "category": "Ilumia",
       "rank": "SS",
       "rankOrder": 3,
       "credit": "Yokyn",
@@ -52256,7 +52256,7 @@
       "tags": [],
       "hidden": false,
       "isVietnameseSkin": false,
-      "updatedAt": "2026-12-05T15:11:59.122Z",
+      "updatedAt": "2026-12-29T18:21:33.805Z",
       "expanded": {
         "url": "https://hyu-premium-media.csquocnguyen.workers.dev/media/artworks/expanded/ty-muoi-thien-hoa-2-afc4f5c4a43ecf19.jpg",
         "width": 2752,
