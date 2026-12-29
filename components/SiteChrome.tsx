@@ -117,6 +117,12 @@ const HEADER_HIDE_THRESHOLD = 72;
 const SCROLL_DOWN_DELTA = 10;
 const SCROLL_UP_DELTA = -8;
 const HOVER_CLOSE_DELAY_MS = 130;
+const DMCA_STATUS_URL =
+  'https://www.dmca.com/Protection/Status.aspx?ID=07830616-d953-4cbb-952f-7754192a0ac0';
+const DMCA_BADGE_IMAGE_URL =
+  'https://images.dmca.com/Badges/dmca-badge-w250-2x1-04.png?ID=07830616-d953-4cbb-952f-7754192a0ac0';
+const DMCA_HELPER_SCRIPT_URL =
+  'https://images.dmca.com/Badges/DMCABadgeHelper.min.js';
 
 function isActivePath(pathname: string, prefixes: readonly string[]): boolean {
   return prefixes.some(
@@ -664,11 +670,34 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const pathname = usePathname() || '/homepage';
+  const [dmcaHref, setDmcaHref] = useState(DMCA_STATUS_URL);
+
+  useEffect(() => {
+    setDmcaHref(`${DMCA_STATUS_URL}&refurl=${encodeURIComponent(window.location.href)}`);
+  }, [pathname]);
+
   return (
     <footer>
       <Link className="wordmark" href="/homepage">
         HYU <span>PREMIUM</span>
       </Link>
+      <a
+        href={dmcaHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        title="DMCA.com Protection Status"
+        className="dmca-badge"
+      >
+        <img
+          src={DMCA_BADGE_IMAGE_URL}
+          width={250}
+          height={125}
+          alt="DMCA.com Protection Status"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
       <div className="footer-links">
         <Link href="/homepage">Trang chủ</Link>
         <Link href="/champions">Tướng</Link>
@@ -676,6 +705,7 @@ export function SiteFooter() {
         <Link href="/artworks">Danh mục tác phẩm</Link>
         <a href="#top">Lên đầu trang ↑</a>
       </div>
+      <script src={DMCA_HELPER_SCRIPT_URL} async />
     </footer>
   );
 }
