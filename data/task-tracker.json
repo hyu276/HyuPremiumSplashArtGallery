@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T15:39:54.595Z",
+  "updatedAt": "2026-12-31T07:39:01.848Z",
   "defaultTarget": 100,
   "championTargets": {},
   "minigames": [
@@ -477,6 +477,48 @@
       "pinned": false,
       "deadline": "",
       "sortOrder": 10
+    },
+    {
+      "id": "10-slot-dieu-thuyen",
+      "title": "+10 slot Điêu Thuyền",
+      "description": "",
+      "scopeType": "champions",
+      "champions": [
+        "Baldum",
+        "Dirak",
+        "Ignis",
+        "Mganga",
+        "Ormarr",
+        "Slimz",
+        "Wisp",
+        "Xeniel",
+        "Biron",
+        "Bright",
+        "Kil'Groth"
+      ],
+      "countMode": "total",
+      "baselineCount": 0,
+      "championBaselines": {},
+      "target": 7,
+      "filters": {
+        "vietnameseOnly": false,
+        "rank": "",
+        "credit": ""
+      },
+      "rewardType": "expand_limit",
+      "expandReward": {
+        "champion": "Điêu Thuyền",
+        "amount": 10,
+        "autoApply": true
+      },
+      "rewardTitle": "",
+      "rewardDetail": "",
+      "rewardTag": "",
+      "status": "active",
+      "difficulty": "medium",
+      "pinned": false,
+      "deadline": "",
+      "sortOrder": 11
     }
   ],
   "bulletins": [
