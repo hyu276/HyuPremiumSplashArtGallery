@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T07:43:04.762Z",
+  "updatedAt": "2026-12-31T07:45:42.245Z",
   "defaultTarget": 115,
   "championTargets": {},
   "minigames": [
@@ -534,6 +534,21 @@
       "createdAt": "2026-12-28T04:43:42.751Z",
       "updatedAt": "2026-12-28T11:20:48.898Z",
       "sortOrder": 1
+    },
+    {
+      "id": "li-xi-ca-team-nam-2027",
+      "title": "LÌ XÌ CẢ TEAM NĂM 2027",
+      "body": "+15 đơn vị limit cho tất cả các tướng",
+      "tone": "reward",
+      "tag": "",
+      "pinned": true,
+      "active": true,
+      "expiresAt": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "createdAt": "2026-12-31T07:45:39.223Z",
+      "updatedAt": "2026-12-31T07:45:39.223Z",
+      "sortOrder": 2
     }
   ]
 }
