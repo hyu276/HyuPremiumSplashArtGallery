@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T07:39:01.848Z",
+  "updatedAt": "2026-12-31T07:40:39.983Z",
   "defaultTarget": 100,
   "championTargets": {},
   "minigames": [
@@ -488,10 +488,8 @@
         "Dirak",
         "Ignis",
         "Mganga",
-        "Ormarr",
         "Slimz",
         "Wisp",
-        "Xeniel",
         "Biron",
         "Bright",
         "Kil'Groth"
