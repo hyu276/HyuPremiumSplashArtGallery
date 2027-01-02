@@ -859,6 +859,12 @@
       color: var(--warn);
     }
 
+    .mg-chip.is-other {
+      border-color: rgba(162, 184, 255, 0.44);
+      background: rgba(153, 184, 255, 0.1);
+      color: #dce4ff;
+    }
+
     .mg-champ-kpis {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -948,6 +954,67 @@
 
     .mg-champ-kpi-fill.is-done { background: var(--ok); }
     .mg-champ-kpi-fill.is-zero { background: var(--danger); }
+
+    .mg-custom-req {
+      padding: 12px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(162, 184, 255, 0.28);
+      background: rgba(153, 184, 255, 0.06);
+      display: grid;
+      gap: 6px;
+    }
+
+    .mg-custom-req-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #c7d6ff;
+    }
+
+    .mg-custom-req-text {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .mg-custom-req-empty {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .mg-custom-status {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface-raised);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .mg-custom-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand);
+      flex: none;
+    }
+
+    .mg-custom-status.is-completed {
+      border-color: var(--ok-border);
+      background: rgba(88, 214, 141, 0.08);
+      color: #a6f7c8;
+    }
+
+    .mg-custom-status.is-completed .mg-custom-status-dot { background: var(--ok); }
+    .mg-custom-status.is-upcoming .mg-custom-status-dot { background: var(--text-muted); }
 
     .mg-meter-block {
       margin-top: auto;
@@ -1752,7 +1819,7 @@
     </div>
   </div>
 
-  <script src="./assets/js/task-tracker-core.js?v=20261228-3" defer></script>
+  <script src="./assets/js/task-tracker-core.js?v=20270102-1" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       'use strict';
@@ -1937,12 +2004,13 @@
 
       function renderMinigames() {
         const all = state.publicMinigames;
-        const counts = { all: all.length, active: 0, completed: 0, upcoming: 0, expand: 0 };
+        const counts = { all: all.length, active: 0, completed: 0, upcoming: 0, expand: 0, other: 0 };
         const diffCounts = { all: all.length, easy: 0, medium: 0, hard: 0, hell: 0 };
         for (const r of all) {
           const st = T.effectiveCardStatus(r);
           if (counts[st] !== undefined) counts[st] += 1;
           if (T.isExpandRewardActive(r.minigame)) counts.expand += 1;
+          if (r.minigame.scopeType === 'other') counts.other += 1;
           if (diffCounts[r.minigame.difficulty] !== undefined) diffCounts[r.minigame.difficulty] += 1;
         }
         el.tabMinigamesCount.textContent = String(counts.active || all.length);
@@ -1950,6 +2018,7 @@
         const filterDefs = [
           ['all', `Tất cả (${counts.all})`],
           ['expand', `Mở rộng giới hạn (${counts.expand})`],
+          ['other', `Yêu cầu khác (${counts.other})`],
           ['active', `Đang diễn ra (${counts.active})`],
           ['completed', `Đã đạt (${counts.completed})`],
           ['upcoming', `Sắp mở (${counts.upcoming})`]
@@ -2000,7 +2069,9 @@
           ? [...all]
           : state.mgFilter === 'expand'
             ? all.filter((r) => T.isExpandRewardActive(r.minigame))
-            : all.filter((r) => T.effectiveCardStatus(r) === state.mgFilter);
+            : state.mgFilter === 'other'
+              ? all.filter((r) => r.minigame.scopeType === 'other')
+              : all.filter((r) => T.effectiveCardStatus(r) === state.mgFilter);
 
         if (state.mgDiffFilter !== 'all') {
           visible = visible.filter((r) => r.minigame.difficulty === state.mgDiffFilter);
@@ -2064,7 +2135,7 @@
           if (T.isExpandRewardActive(r.minigame) && T.norm(r.minigame.expandReward.champion) === key) {
             asExpandTarget.push(r);
           }
-          if (r.minigame.scopeType === 'global' || r.minigame.champions.some((n) => T.norm(n) === key)) {
+          if (r.minigame.scopeType === 'global' || (r.minigame.scopeType === 'champions' && r.minigame.champions.some((n) => T.norm(n) === key))) {
             asKpi.push(r);
           }
         }

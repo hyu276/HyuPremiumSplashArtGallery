@@ -46,6 +46,7 @@ window.addEventListener('DOMContentLoaded', () => {
         title: '',
         description: '',
         scopeType: 'champions',
+        customRequirement: '',
         champions: [],
         countMode: 'total',
         baselineCount: 0,
@@ -146,7 +147,13 @@ window.addEventListener('DOMContentLoaded', () => {
     mgDiffHint: document.getElementById('mg-diff-hint'),
     mgPinnedInput: document.getElementById('mg-pinned-input'),
     mgScopeSelect: document.getElementById('mg-scope-select'),
+    mgModeField: document.getElementById('mg-mode-field'),
     mgModeSelect: document.getElementById('mg-mode-select'),
+    mgCustomReqField: document.getElementById('mg-custom-req-field'),
+    mgCustomReqInput: document.getElementById('mg-custom-req-input'),
+    mgTargetField: document.getElementById('mg-target-field'),
+    mgSummaryField: document.getElementById('mg-summary-field'),
+    mgFiltersDetails: document.getElementById('mg-filters-details'),
     mgChampionsField: document.getElementById('mg-champions-field'),
     mgSelectedChips: document.getElementById('mg-selected-chips'),
     mgChampSearch: document.getElementById('mg-champ-search'),
@@ -788,6 +795,7 @@ window.addEventListener('DOMContentLoaded', () => {
     el.mgDeadlineInput.value = d.deadline;
     el.mgPinnedInput.checked = Boolean(d.pinned);
     el.mgScopeSelect.value = d.scopeType;
+    if (el.mgCustomReqInput) el.mgCustomReqInput.value = d.customRequirement || '';
     el.mgModeSelect.value = d.countMode;
     el.mgBaselineInput.value = String(d.baselineCount);
     el.mgTargetInput.value = String(d.target);
@@ -816,6 +824,7 @@ window.addEventListener('DOMContentLoaded', () => {
       deadline: el.mgDeadlineInput.value,
       pinned: el.mgPinnedInput.checked,
       scopeType: el.mgScopeSelect.value,
+      customRequirement: el.mgCustomReqInput ? el.mgCustomReqInput.value : '',
       countMode: el.mgModeSelect.value,
       baselineCount: T.sanitizeNonNegativeInt(el.mgBaselineInput.value, 0),
       target: T.sanitizePositiveInt(el.mgTargetInput.value, 100),
@@ -854,11 +863,18 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateMinigameConditionalFields() {
+    const isOther = state.mgDraft.scopeType === 'other';
     const isGlobal = state.mgDraft.scopeType === 'global';
-    const isMultiChamp = !isGlobal && (state.mgDraft.champions || []).length > 1;
-    el.mgChampionsField.hidden = isGlobal;
-    el.mgBaselineField.hidden = state.mgDraft.countMode !== 'delta' || isMultiChamp;
-    if (el.mgTargetLabel) {
+    const isMultiChamp = !isGlobal && !isOther && (state.mgDraft.champions || []).length > 1;
+    if (el.mgCustomReqField) el.mgCustomReqField.hidden = !isOther;
+    if (el.mgModeField) el.mgModeField.hidden = isOther;
+    if (el.mgTargetField) el.mgTargetField.hidden = isOther;
+    if (el.mgSummaryField) el.mgSummaryField.hidden = isOther;
+    if (el.mgFiltersDetails) el.mgFiltersDetails.hidden = isOther;
+    if (el.mgTargetInput) el.mgTargetInput.required = !isOther;
+    el.mgChampionsField.hidden = isGlobal || isOther;
+    el.mgBaselineField.hidden = isOther || state.mgDraft.countMode !== 'delta' || isMultiChamp;
+    if (el.mgTargetLabel && !isOther) {
       el.mgTargetLabel.innerHTML = isGlobal
         ? 'Mục tiêu toàn thư viện (tổng trang phục) <span class="tt-req">*</span>'
         : 'Mục tiêu mỗi tướng (trang phục / tướng) <span class="tt-req">*</span>';
@@ -913,7 +929,9 @@ window.addEventListener('DOMContentLoaded', () => {
       limitMap: workingLimitMap(),
       charactersByNorm: state.charactersByNorm
     });
-    if (resolved.isMultiChampion) {
+    if (resolved.isCustomRequirement) {
+      el.mgLiveKpiSummary.textContent = '';
+    } else if (resolved.isMultiChampion) {
       el.mgLiveKpiSummary.textContent =
         `Mỗi tướng cần ${resolved.perTarget} trang phục · Đạt ${resolved.completedChampions}/${resolved.totalChampions} tướng · ` +
         `Cộng dồn ${resolved.current} / ${resolved.target} trang phục (${resolved.percent}%)` +
@@ -997,11 +1015,15 @@ window.addEventListener('DOMContentLoaded', () => {
     readFormIntoDraft();
     const d = state.mgDraft;
     if (!d.title.trim()) return setStatus(el.mgFormStatus, 'Vui lòng nhập tên thử thách.', 'err');
-    if (d.scopeType === 'champions' && !d.champions.length) {
-      return setStatus(el.mgFormStatus, 'Vui lòng chọn ít nhất 1 tướng hoặc chuyển sang Toàn bộ thư viện.', 'err');
+    const isOther = d.scopeType === 'other';
+    if (isOther && !String(d.customRequirement || '').trim()) {
+      return setStatus(el.mgFormStatus, 'Vui lòng nhập nội dung yêu cầu khác.', 'err');
     }
-    const targetNum = Math.floor(Number(el.mgTargetInput.value));
-    if (!Number.isFinite(targetNum) || targetNum < 1) {
+    if (d.scopeType === 'champions' && !d.champions.length) {
+      return setStatus(el.mgFormStatus, 'Vui lòng chọn ít nhất 1 tướng hoặc chuyển sang Toàn bộ thư viện / Khác.', 'err');
+    }
+    const targetNum = isOther ? 1 : Math.floor(Number(el.mgTargetInput.value));
+    if (!isOther && (!Number.isFinite(targetNum) || targetNum < 1)) {
       return setStatus(el.mgFormStatus, 'Mục tiêu phải là số nguyên lớn hơn 0.', 'err');
     }
     if (d.rewardType === 'expand_limit') {
@@ -1230,7 +1252,9 @@ window.addEventListener('DOMContentLoaded', () => {
     const bodyLines = [];
     if (mg.difficulty && T.DIFFICULTY_LABELS[mg.difficulty]) bodyLines.push(`Độ khó: ${T.DIFFICULTY_LABELS[mg.difficulty]}.`);
     if (mg.description) bodyLines.push(mg.description);
-    if (mg.scopeType === 'champions' && mg.champions.length) {
+    if (mg.scopeType === 'other') {
+      if (mg.customRequirement) bodyLines.push(`Yêu cầu: ${mg.customRequirement}`);
+    } else if (mg.scopeType === 'champions' && mg.champions.length) {
       bodyLines.push(`Nhân vật áp dụng: ${mg.champions.join(', ')} (mục tiêu ${mg.target} trang phục/tướng).`);
     } else {
       bodyLines.push(`Mục tiêu toàn thư viện: ${mg.target} trang phục.`);
@@ -1533,8 +1557,12 @@ window.addEventListener('DOMContentLoaded', () => {
       updateDifficultyPickerUi();
       renderMinigamePreview();
       if (el.mgDiffHint) {
-        const scopeNote = state.mgDraft.scopeType === 'global' ? `${rec.totalReq} trang phục toàn thư viện` : `${rec.champCount} tướng · tổng ${rec.totalReq.toLocaleString('vi-VN')} trang phục`;
-        el.mgDiffHint.textContent = `Đã gợi ý: ${rec.label} (${scopeNote}). Bạn vẫn có thể đổi thủ công bất cứ lúc nào.`;
+        if (rec.isCustom) {
+          el.mgDiffHint.textContent = 'Yêu cầu dạng "Khác" không tính theo số trang phục nên gợi ý tạm mức Vừa — bạn hãy tự chọn độ khó phù hợp.';
+        } else {
+          const scopeNote = state.mgDraft.scopeType === 'global' ? `${rec.totalReq} trang phục toàn thư viện` : `${rec.champCount} tướng · tổng ${rec.totalReq.toLocaleString('vi-VN')} trang phục`;
+          el.mgDiffHint.textContent = `Đã gợi ý: ${rec.label} (${scopeNote}). Bạn vẫn có thể đổi thủ công bất cứ lúc nào.`;
+        }
       }
     });
   }

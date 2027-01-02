@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/admin-tasktrack.css?v=20261228-5">
+  <link rel="stylesheet" href="./assets/css/admin-tasktrack.css?v=20270102-1">
 </head>
 <body>
   <div class="tt-shell">
@@ -235,19 +235,26 @@
                   <legend>Cấu hình theo dõi tiến độ</legend>
                   <div class="tt-form-grid">
                     <div class="tt-field">
-                      <label for="mg-scope-select" class="tt-label">Phạm vi đếm trang phục</label>
+                      <label for="mg-scope-select" class="tt-label">Loại yêu cầu nhiệm vụ</label>
                       <select id="mg-scope-select" class="tt-select">
                         <option value="champions">Theo tướng được chỉ định (1 hoặc nhiều)</option>
                         <option value="global">Toàn bộ thư viện Hyu Premium</option>
+                        <option value="other">Khác (yêu cầu tùy biến bằng văn bản)</option>
                       </select>
                     </div>
 
-                    <div class="tt-field">
+                    <div class="tt-field" id="mg-mode-field">
                       <label for="mg-mode-select" class="tt-label">Cách tính tiến độ</label>
                       <select id="mg-mode-select" class="tt-select">
                         <option value="total">Tổng số trang phục hiện có</option>
                         <option value="delta">Số trang phục làm thêm từ mốc khởi điểm</option>
                       </select>
+                    </div>
+
+                    <div class="tt-field is-full" id="mg-custom-req-field" hidden>
+                      <label for="mg-custom-req-input" class="tt-label">Nội dung yêu cầu khác <span class="tt-req">*</span></label>
+                      <textarea id="mg-custom-req-input" class="tt-textarea" rows="4" maxlength="1000" placeholder="Ví dụ: Hoàn thành bình chọn chủ đề tuần này trong nhóm VIP và đạt tối thiểu 50 lượt tương tác..."></textarea>
+                      <small class="tt-hint">Mục này chỉ điền văn bản mô tả yêu cầu (không tự đếm trang phục). Khi xong, hãy đổi Trạng thái sang <strong>Đã đạt</strong> để hoàn tất và tự áp dụng phần thưởng mở rộng nếu có.</small>
                     </div>
 
                     <div class="tt-field is-full" id="mg-champions-field">
@@ -273,17 +280,17 @@
                       </div>
                     </div>
 
-                    <div class="tt-field">
+                    <div class="tt-field" id="mg-target-field">
                       <label for="mg-target-input" id="mg-target-label" class="tt-label">Mục tiêu mỗi tướng (trang phục / tướng) <span class="tt-req">*</span></label>
                       <input id="mg-target-input" class="tt-input is-num" type="number" min="1" max="99999" value="100" required>
                     </div>
 
-                    <div class="tt-field is-full">
+                    <div class="tt-field is-full" id="mg-summary-field">
                       <p class="tt-live-summary" id="mg-live-kpi-summary">Chọn tướng hoặc phạm vi để xem số liệu thật.</p>
                     </div>
                   </div>
 
-                  <details class="tt-details">
+                  <details class="tt-details" id="mg-filters-details">
                     <summary>Bộ lọc nâng cao (tùy chọn: Trang phục Việt Nam, Hạng, Tác giả)</summary>
                     <div class="tt-form-grid tt-details-body">
                       <div class="tt-field is-full">
@@ -500,7 +507,7 @@
     </main>
   </div>
 
-  <script src="./assets/js/task-tracker-core.js?v=20261228-3" defer></script>
-  <script src="./assets/js/admin-tasktrack.js?v=20261228-3" defer></script>
+  <script src="./assets/js/task-tracker-core.js?v=20270102-1" defer></script>
+  <script src="./assets/js/admin-tasktrack.js?v=20270102-1" defer></script>
 </body>
 </html>
