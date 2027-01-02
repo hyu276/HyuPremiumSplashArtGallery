@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T09:48:14.571Z",
+  "updatedAt": "2027-01-02T09:54:18.049Z",
   "defaultTarget": 100,
   "championTargets": {},
   "minigames": [
@@ -493,7 +493,7 @@
       "title": "+15 slots tự chọn",
       "description": "Tự chọn mở rộng slots mong muốn, tổng 15 slots",
       "scopeType": "other",
-      "customRequirement": "Làm 50 skin Tết Đinh Mùi.\nYêu cầu skin Tết phải thỏa mãn 3 điểm như sau :\n1. Có con Dê\n2. Thể hiện được màu sắc sặc sỡ, tươi sáng\n3. Thể hiện được ít nhất 1 trong các điểm sau\n- Không khí/lễ hội/văn hóa/hành động ngày Tết\n- Trang phục lễ Âm Lịch Đông Á\n- Phong cách nghệ thuật hướng thần thoại/truyền thuyết Đông Á",
+      "customRequirement": "Làm 50 skin Tết Đinh Mùi.\nYêu cầu skin Tết phải thỏa mãn 3 điểm như sau :\n1. Có con Dê\n2. Thể hiện được màu sắc sặc sỡ, tươi sáng\n3. Thể hiện được ít nhất 1 trong các điểm sau\n- Không khí/lễ hội/văn hóa/hành động ngày Tết\n- Trang phục lễ Âm Lịch Đông (Nam) Á\n- Phong cách nghệ thuật hướng thần thoại/truyền thuyết Đông (Nam) Á",
       "champions": [],
       "countMode": "total",
       "baselineCount": 0,
