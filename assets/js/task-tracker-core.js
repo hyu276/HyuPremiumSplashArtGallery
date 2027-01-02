@@ -268,7 +268,7 @@
     const src = raw && typeof raw === 'object' ? raw : {};
     const status = VALID_STATUSES.has(src.status) ? src.status : 'active';
     const difficulty = VALID_DIFFICULTIES.has(src.difficulty) ? src.difficulty : '';
-    const scopeType = src.scopeType === 'global' ? 'global' : 'champions';
+    const scopeType = src.scopeType === 'global' ? 'global' : src.scopeType === 'other' ? 'other' : 'champions';
     const countMode = src.countMode === 'delta' ? 'delta' : 'total';
     const fallbackId = `minigame-${index + 1}`;
     const rawId = slug(src.id || src.title || fallbackId);
@@ -285,10 +285,11 @@
       title: String(src.title || '').trim(),
       description: String(src.description || '').trim(),
       scopeType,
-      champions: scopeType === 'global' ? [] : normalizeMinigameChampions(src.champions),
+      customRequirement: scopeType === 'other' ? String(src.customRequirement || '').trim() : '',
+      champions: scopeType === 'champions' ? normalizeMinigameChampions(src.champions) : [],
       countMode,
       baselineCount: sanitizeNonNegativeInt(src.baselineCount, 0),
-      championBaselines: scopeType === 'global' ? {} : normalizeChampionBaselines(src.championBaselines),
+      championBaselines: scopeType === 'champions' ? normalizeChampionBaselines(src.championBaselines) : {},
       target: sanitizePositiveInt(src.target, DEFAULT_TARGET),
       filters: normalizeMinigameFilters(src.filters),
       rewardType,
@@ -462,6 +463,27 @@
   }
 
   function resolveMinigameProgress(minigame, items) {
+    if (minigame.scopeType === 'other') {
+      const achieved = minigame.status === 'completed';
+      return {
+        minigame,
+        isCustomRequirement: true,
+        isMultiChampion: false,
+        perChampion: [],
+        completedChampions: 0,
+        totalChampions: 0,
+        perTarget: 1,
+        totalMatched: 0,
+        current: achieved ? 1 : 0,
+        target: 1,
+        percent: achieved ? 100 : 0,
+        rawPercent: achieved ? 100 : 0,
+        remaining: achieved ? 0 : 1,
+        overflow: 0,
+        achieved
+      };
+    }
+
     const perTarget = sanitizePositiveInt(minigame.target, DEFAULT_TARGET);
     if (minigame.scopeType === 'champions') {
       const perChampion = resolvePerChampionBreakdown(minigame, items);
@@ -598,6 +620,10 @@
   }
 
   function formatCompactProgress(resolved) {
+    if (resolved.isCustomRequirement) {
+      if (resolved.minigame.status === 'upcoming') return 'Yêu cầu khác · Sắp mở';
+      return resolved.achieved ? 'Yêu cầu khác · Đã đạt' : 'Yêu cầu khác · Chờ hoàn thành';
+    }
     if (resolved.isMultiChampion) {
       return `${resolved.completedChampions}/${resolved.totalChampions} tướng · ${resolved.current}/${resolved.target} trang phục (${resolved.percent}%)`;
     }
@@ -650,6 +676,9 @@
 
   function suggestMinigameDifficulty(minigame) {
     const mg = minigame || {};
+    if (mg.scopeType === 'other') {
+      return { level: 'medium', label: DIFFICULTY_LABELS.medium, totalReq: 0, champCount: 0, effort: 0, isCustom: true };
+    }
     const target = sanitizePositiveInt(mg.target, DEFAULT_TARGET);
     const champCount = mg.scopeType === 'global' ? 1 : Math.max(1, (mg.champions || []).length);
     const totalReq = mg.scopeType === 'global' ? target : champCount * target;
@@ -771,6 +800,9 @@
   function renderScopeChips(resolved, interactive) {
     const minigame = resolved.minigame;
     const chips = [];
+    if (minigame.scopeType === 'other') {
+      return '<span class="mg-chip is-other">Yêu cầu khác</span>';
+    }
     if (!resolved.isMultiChampion) {
       if (minigame.scopeType === 'global') {
         chips.push('<span class="mg-chip is-scope">Toàn bộ thư viện</span>');
@@ -913,6 +945,19 @@
     const chipsHtml = renderScopeChips(resolved, interactive);
     const champKpisHtml = renderPerChampionKpiList(resolved, interactive);
 
+    const customReqHtml = resolved.isCustomRequirement
+      ? `<div class="mg-custom-req">
+          <span class="mg-custom-req-label">Yêu cầu cần hoàn thành</span>
+          <p class="mg-custom-req-text">${mg.customRequirement ? formatMultilineHtml(mg.customRequirement) : '<span class="mg-custom-req-empty">Chưa nhập nội dung yêu cầu.</span>'}</p>
+        </div>`
+      : '';
+
+    const customStatusText = status === 'completed'
+      ? 'Đã xác nhận hoàn thành yêu cầu'
+      : status === 'upcoming'
+        ? 'Sắp mở · Chưa bắt đầu đánh giá'
+        : 'Chờ xác nhận thủ công khi đạt yêu cầu';
+
     const ratioHtml = resolved.isMultiChampion
       ? `<span class="mg-ratio"><strong>${resolved.completedChampions}</strong><span class="mg-sep">/</span><span>${resolved.totalChampions}</span> <small>tướng đạt mốc ${resolved.perTarget} trang phục</small></span>`
       : `<span class="mg-ratio"><strong>${resolved.current}</strong><span class="mg-sep">/</span><span>${resolved.target}</span> <small>trang phục</small></span>`;
@@ -951,17 +996,23 @@
           <h3 class="mg-title">${esc(mg.title || 'Thử thách mới')}</h3>
           ${mg.description ? `<p class="mg-desc">${esc(mg.description)}</p>` : ''}
           ${chipsHtml ? `<div class="mg-chips">${chipsHtml}</div>` : ''}
+          ${customReqHtml}
           ${champKpisHtml}
-          <div class="mg-meter-block">
-            <div class="mg-meter-readout">
-              ${ratioHtml}
-              <span class="mg-pct">${pctValue}%</span>
-            </div>
-            <div class="mg-track" role="progressbar" aria-label="Tiến độ ${esc(mg.title || 'thử thách')}" aria-valuemin="0" aria-valuemax="${resolved.target}" aria-valuenow="${Math.min(resolved.current, resolved.target)}">
-              <i class="mg-fill is-${esc(status)}" style="width:${resolved.percent}%"></i>
-            </div>
-            <p class="mg-caption">${esc(caption)}</p>
-          </div>
+          ${resolved.isCustomRequirement
+            ? `<div class="mg-custom-status is-${esc(status)}">
+                <span class="mg-custom-status-dot" aria-hidden="true"></span>
+                <span>${esc(customStatusText)}</span>
+              </div>`
+            : `<div class="mg-meter-block">
+                <div class="mg-meter-readout">
+                  ${ratioHtml}
+                  <span class="mg-pct">${pctValue}%</span>
+                </div>
+                <div class="mg-track" role="progressbar" aria-label="Tiến độ ${esc(mg.title || 'thử thách')}" aria-valuemin="0" aria-valuemax="${resolved.target}" aria-valuenow="${Math.min(resolved.current, resolved.target)}">
+                  <i class="mg-fill is-${esc(status)}" style="width:${resolved.percent}%"></i>
+                </div>
+                <p class="mg-caption">${esc(caption)}</p>
+              </div>`}
         </div>
         ${rewardHtml}
       </article>`;
