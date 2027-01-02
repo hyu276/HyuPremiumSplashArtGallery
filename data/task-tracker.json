@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T07:45:42.245Z",
-  "defaultTarget": 115,
+  "updatedAt": "2027-01-02T09:48:14.571Z",
+  "defaultTarget": 100,
   "championTargets": {},
   "minigames": [
     {
@@ -9,6 +9,7 @@
       "title": "+1 slot cho Ilumia > Max 101 skins",
       "description": "Số skin trên web của những tướng sau đạt",
       "scopeType": "champions",
+      "customRequirement": "",
       "champions": [
         "Fennik",
         "Dirak",
@@ -45,6 +46,7 @@
       "title": "+2 slot cho Điêu Thuyền > Max 102 skins",
       "description": "Số skin trên web của những tướng sau đạt",
       "scopeType": "champions",
+      "customRequirement": "",
       "champions": [
         "Fennik",
         "Richter",
@@ -82,6 +84,7 @@
       "title": "+1 slot cho Azzen'ka > Max 101 skins",
       "description": "Số skin trên web của những tướng sau đạt",
       "scopeType": "champions",
+      "customRequirement": "",
       "champions": [
         "Thane",
         "Zata",
@@ -108,7 +111,7 @@
       "rewardTitle": "",
       "rewardDetail": "",
       "rewardTag": "",
-      "status": "active",
+      "status": "completed",
       "difficulty": "easy",
       "pinned": false,
       "deadline": "",
@@ -119,6 +122,7 @@
       "title": "+5 slot cho Marja > Max 105 skins",
       "description": "Số skin trên web của những tướng sau đạt",
       "scopeType": "champions",
+      "customRequirement": "",
       "champions": [
         "Zata",
         "Flowborn",
@@ -156,6 +160,7 @@
       "title": "+10 slot cho Dolia > Max 110 slots",
       "description": "",
       "scopeType": "champions",
+      "customRequirement": "",
       "champions": [
         "Flowborn",
         "Kaine",
@@ -192,6 +197,7 @@
       "title": "+10 slot cho Liliana> Max 110 slots",
       "description": "",
       "scopeType": "champions",
+      "customRequirement": "",
       "champions": [
         "Alice",
         "Bonnie",
@@ -231,6 +237,7 @@
       "title": "+20 slot cho Azzen'ka > Max 120 skins",
       "description": "",
       "scopeType": "champions",
+      "customRequirement": "",
       "champions": [
         "Richter",
         "Dirak",
@@ -283,6 +290,7 @@
       "title": "+50 slot cho Azzen'ka > Max 150 skins",
       "description": "",
       "scopeType": "champions",
+      "customRequirement": "",
       "champions": [
         "Aleister",
         "Elando'rr",
@@ -346,6 +354,7 @@
       "title": "+10 slot cho Điêu Thuyền > Max 110 skins",
       "description": "",
       "scopeType": "champions",
+      "customRequirement": "",
       "champions": [
         "Billow",
         "Goverra",
@@ -380,6 +389,7 @@
       "title": "+ 200 slot cho Ilumia > Max 300 skins",
       "description": "",
       "scopeType": "champions",
+      "customRequirement": "",
       "champions": [
         "Richter",
         "Dirak",
@@ -479,37 +489,28 @@
       "sortOrder": 10
     },
     {
-      "id": "10-slot-dieu-thuyen",
-      "title": "+10 slot Điêu Thuyền",
-      "description": "",
-      "scopeType": "champions",
-      "champions": [
-        "Baldum",
-        "Dirak",
-        "Ignis",
-        "Mganga",
-        "Slimz",
-        "Wisp",
-        "Biron",
-        "Bright",
-        "Kil'Groth"
-      ],
+      "id": "15-slots-tu-chon",
+      "title": "+15 slots tự chọn",
+      "description": "Tự chọn mở rộng slots mong muốn, tổng 15 slots",
+      "scopeType": "other",
+      "customRequirement": "Làm 50 skin Tết Đinh Mùi.\nYêu cầu skin Tết phải thỏa mãn 3 điểm như sau :\n1. Có con Dê\n2. Thể hiện được màu sắc sặc sỡ, tươi sáng\n3. Thể hiện được ít nhất 1 trong các điểm sau\n- Không khí/lễ hội/văn hóa/hành động ngày Tết\n- Trang phục lễ Âm Lịch Đông Á\n- Phong cách nghệ thuật hướng thần thoại/truyền thuyết Đông Á",
+      "champions": [],
       "countMode": "total",
       "baselineCount": 0,
       "championBaselines": {},
-      "target": 7,
+      "target": 1,
       "filters": {
         "vietnameseOnly": false,
         "rank": "",
         "credit": ""
       },
-      "rewardType": "expand_limit",
+      "rewardType": "other",
       "expandReward": {
-        "champion": "Điêu Thuyền",
-        "amount": 10,
+        "champion": "",
+        "amount": 1,
         "autoApply": true
       },
-      "rewardTitle": "",
+      "rewardTitle": "+15 slots tự chọn",
       "rewardDetail": "",
       "rewardTag": "",
       "status": "active",
@@ -534,21 +535,6 @@
       "createdAt": "2026-12-28T04:43:42.751Z",
       "updatedAt": "2026-12-28T11:20:48.898Z",
       "sortOrder": 1
-    },
-    {
-      "id": "li-xi-ca-team-nam-2027",
-      "title": "LÌ XÌ CẢ TEAM NĂM 2027",
-      "body": "+15 đơn vị limit cho tất cả các tướng",
-      "tone": "reward",
-      "tag": "",
-      "pinned": true,
-      "active": true,
-      "expiresAt": "",
-      "linkLabel": "",
-      "linkUrl": "",
-      "createdAt": "2026-12-31T07:45:39.223Z",
-      "updatedAt": "2026-12-31T07:45:39.223Z",
-      "sortOrder": 2
     }
   ]
 }
